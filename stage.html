@@ -115,6 +115,10 @@
   .rollHead{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim);margin-bottom:3px}
   .rollHead b{color:#fff;font-size:13px;letter-spacing:.3px}
   .rollHead .sub{font-size:10px;color:#a391c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bpmOrb{display:flex;align-items:center;gap:5px;margin-left:6px;font-size:9px;color:#cbbce6;letter-spacing:.5px;white-space:nowrap}
+  .bpmOrb i{width:9px;height:9px;border-radius:50%;background:#ff5edb;box-shadow:0 0 10px #ff5edb;display:inline-block}
+  .bpmOrb.hit i{animation:beatHit .28s ease-out}
+  @keyframes beatHit{0%{transform:scale(1.7);background:#fff;box-shadow:0 0 18px #fff,0 0 26px #ff5edb}100%{transform:scale(1);background:#ff5edb;box-shadow:0 0 10px #ff5edb}}
   .shareBar{display:flex;gap:4px;height:22px;margin:2px 0 4px;flex:0 0 auto}
   .shareSeg{position:relative;display:flex;align-items:center;gap:4px;min-width:26px;padding:0 6px;border-radius:6px;overflow:hidden;
     background:linear-gradient(90deg, color-mix(in srgb, var(--c) 46%, #150a2b), color-mix(in srgb, var(--c) 18%, #150a2b));
@@ -141,6 +145,9 @@
   .trackHead .thProvider{font-size:13px;font-weight:800;color:var(--c,#fff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
   .trackHead .thMeta{font-size:9px;color:rgba(255,255,255,.58);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .canvasWrap{position:relative;flex:1;min-width:0;min-height:0}
+  .specWrap{position:relative;flex:0 0 42px;height:42px;margin-top:4px;border-radius:8px;overflow:hidden;background:rgba(6,3,14,.42);border:1px solid rgba(255,255,255,.06)}
+  #spectrum{width:100%;height:100%;display:block}
+  .specLabel{position:absolute;left:7px;top:3px;font-size:8px;letter-spacing:1.4px;color:rgba(255,255,255,.42);pointer-events:none}
   #roll{width:100%;height:100%;display:block;border-radius:12px}
   .rollFoot{font-size:10px;color:#b3a2cf;line-height:1.45;padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rollFoot b{color:#ffb0ec}
@@ -258,6 +265,7 @@
           <div class="rollHead">
             <b>🎛 多轨音频台</b>
             <span class="sub" id="rollState">待机</span>
+            <span class="bpmOrb" id="bpmOrb"><i></i><b id="bpmTxt">90 BPM</b></span>
             <div class="beatDots" id="beatDots"><i></i><i></i><i></i><i></i></div>
           </div>
           <div id="shareBar" class="shareBar"></div>
@@ -265,6 +273,7 @@
             <div class="trackHeads" id="trackHeads"></div>
             <div class="canvasWrap"><canvas id="roll"></canvas></div>
           </div>
+          <div class="specWrap"><canvas id="spectrum"></canvas><span class="specLabel">MASTER · SPECTRUM</span></div>
           <div class="rollFoot" id="rollFoot">—</div>
         </div>
         <div class="lineup right" id="lineupR"></div>
@@ -385,7 +394,11 @@
       this.master = this.ctx.createGain(); this.master.gain.value = 0.9;
       this.comp = this.ctx.createDynamicsCompressor();
       this.comp.threshold.value = -14; this.comp.knee.value = 18; this.comp.ratio.value = 5; this.comp.attack.value = 0.004; this.comp.release.value = 0.2;
-      this.master.connect(this.comp); this.comp.connect(this.ctx.destination);
+      this.masterAnalyser = this.ctx.createAnalyser();
+      this.masterAnalyser.fftSize = 2048; this.masterAnalyser.smoothingTimeConstant = 0.8;
+      this.specBytes = new Uint8Array(this.masterAnalyser.frequencyBinCount);
+      this.specPeaks = new Float32Array(64);
+      this.master.connect(this.masterAnalyser); this.masterAnalyser.connect(this.comp); this.comp.connect(this.ctx.destination);
       for (const id of AUDIO_IDS) {
         const gain = this.ctx.createGain(); gain.gain.value = 0;
         const analyser = this.ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.75;
@@ -598,6 +611,7 @@
       // 大羁绊（K/DA、心之钢、五杀摇滚、真实伤害）按官方激活档位提高占比；其他羁绊不按档位额外加权
       const tierMult = big ? BIG_MULT[Math.min(3, ti)] : 1;
       let bonus = 0;
+      if (t.breakpoints.length === 1) bonus = 1000;      // 单独弈子羁绊（1 人档）优先占自己提供的层
       if (t.id === 'maestro') bonus = 1000;
       if (t.id === 'illbeats') bonus = 1000;
       if (t.id === 'mixmaster') bonus = 900;
@@ -610,11 +624,16 @@
     const total = activeList.reduce((s, x) => s + x.score, 0) || 1;
     activeList.forEach(x => { x.share = x.score / total; });
     out.activeMusic = activeList;
+    const usedLayers = new Set();
     for (const L of ['top','chords','drums']) {
       const list = Object.values(cand[L]);
       if (!list.length) { out[L] = null; out.missing++; continue; }
       list.sort((a,b) => b.score - a.score || b.count - a.count || MUSIC.indexOf(a.trait) - MUSIC.indexOf(b.trait));
-      out[L] = Object.assign({ share: list[0].score / total }, list[0]);
+      const topScore = list[0].score;
+      // 同分时优先让尚未占层的羁绊出任，尽量让多个羁绊同时被听到（尤其是多个单独弈子羁绊同时在场时）
+      const pick = list.find(x => x.score === topScore && !usedLayers.has(x.trait.name)) || list[0];
+      usedLayers.add(pick.trait.name);
+      out[L] = Object.assign({ share: pick.score / total }, pick);
     }
     return out;
   }
@@ -960,13 +979,68 @@
       }
     }
 
-    // 播放头
-    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 2; ctx.shadowColor = '#ff5edb'; ctx.shadowBlur = 14;
+    // 播放头（带拍点脉冲）
+    const beatFrac = ((beat % 1) + 1) % 1;
+    const pulse = 1 - beatFrac;
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,120,230,' + (0.26 * pulse).toFixed(3) + ')';
+    roundRect(ctx, left, RULER_H + 2, areaW, H - RULER_H - 4, 8); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 2 + pulse * 0.8; ctx.shadowColor = '#ff5edb'; ctx.shadowBlur = 12 + pulse * 16;
     ctx.beginPath(); ctx.moveTo(xPlay, 2); ctx.lineTo(xPlay, H - 2); ctx.stroke(); ctx.restore();
     ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(xPlay - 5, 2); ctx.lineTo(xPlay + 5, 2); ctx.lineTo(xPlay, 10); ctx.closePath(); ctx.fill();
     if (S.started) {
+      ctx.save(); ctx.strokeStyle = 'rgba(255,160,235,' + (0.55 * pulse).toFixed(3) + ')'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(xPlay, 8, 4 + beatFrac * 16, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+    if (S.started) {
       const ph = (((beat % 4) + 4) % 4) / 4;
       ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(xPlay - 4, 2, 8, H - 4);
+    }
+  }
+
+  /* ===================== 主输出频谱 ===================== */
+  const specCanvas = $('spectrum');
+  const specCtx = specCanvas.getContext('2d');
+  let specW = 0, specH = 0, specDpr = 1;
+  function resizeSpectrum() {
+    const wrap = specCanvas.parentElement; const w = wrap.clientWidth, h = wrap.clientHeight;
+    if (w < 20 || h < 10) return;
+    specDpr = Math.min(2, window.devicePixelRatio || 1);
+    specW = w; specH = h; specCanvas.width = Math.round(w * specDpr); specCanvas.height = Math.round(h * specDpr);
+  }
+  window.addEventListener('resize', resizeSpectrum);
+  function drawSpectrum() {
+    if (!specW || !specH) { resizeSpectrum(); if (!specW) return; }
+    const ctx = specCtx, W = specW, H = specH;
+    ctx.setTransform(specDpr, 0, 0, specDpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 1;
+    for (let i = 1; i < 4; i++) { const y = H * i / 4; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    if (!S.started || !Audio.ctx || !Audio.masterAnalyser) {
+      ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.font = '700 10px "Microsoft YaHei"'; ctx.textAlign = 'center';
+      ctx.fillText('点击任意位置开启声音 · 频谱待机', W / 2, H * 0.6);
+      return;
+    }
+    const data = Audio.specBytes;
+    try { Audio.masterAnalyser.getByteFrequencyData(data); } catch (e) {}
+    const BARS = 64, gap = 2, bw = Math.max(2, (W - (BARS - 1) * gap) / BARS);
+    const sr = Audio.ctx.sampleRate || 48000, nyq = sr / 2, binW = nyq / data.length;
+    const fMin = 40, fMax = 16000, maxH = H - 6;
+    for (let i = 0; i < BARS; i++) {
+      const f0 = fMin * Math.pow(fMax / fMin, i / BARS), f1 = fMin * Math.pow(fMax / fMin, (i + 1) / BARS);
+      const b0 = Math.max(0, Math.floor(f0 / binW)), b1 = Math.min(data.length, Math.max(b0 + 1, Math.ceil(f1 / binW)));
+      let m = 0;
+      for (let b = b0; b < b1; b++) { if (data[b] > m) m = data[b]; }
+      let v = Math.pow(m / 255, 1.35);
+      const decay = v < Audio.specPeaks[i] ? 0.94 : 1;
+      Audio.specPeaks[i] = Math.max(v, Audio.specPeaks[i] * decay);
+      const x = i * (bw + gap), bh = Math.max(1, v * maxH);
+      const hue = 285 - (i / BARS) * 200;
+      ctx.fillStyle = 'hsla(' + hue.toFixed(0) + ',95%,65%,0.85)';
+      ctx.fillRect(x, H - 2 - bh, bw, bh);
+      const ph = Audio.specPeaks[i] * maxH;
+      ctx.fillStyle = 'hsla(' + hue.toFixed(0) + ',100%,82%,0.85)';
+      ctx.fillRect(x, H - 2 - ph - 1, bw, 1.5);
     }
   }
 
@@ -979,8 +1053,11 @@
       S.lastBeatInt = bi;
       const dots = $('beatDots').children;
       for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i === ((bi % 4) + 4) % 4);
+      const orb = $('bpmOrb');
+      if (orb) { orb.classList.remove('hit'); void orb.offsetWidth; orb.classList.add('hit'); }
     }
     drawRoll();
+    drawSpectrum();
     requestAnimationFrame(frame);
   }
 
@@ -1000,6 +1077,7 @@
   if (D.uiTitle) $('bpmPill').textContent = D.uiTitle;
   if (D.sourceLabel) $('sourcePill').textContent = D.sourceLabel;
   if (D.pageTitle) document.title = D.pageTitle;
+  $('bpmTxt').textContent = D.bpm + ' BPM';
   $('champSearch').addEventListener('input', e => { S.query = e.target.value; renderPalette(); });
   $('pauseBtn').addEventListener('click', () => { if (!S.started) return; const st = Audio.togglePause(); $('pauseBtn').textContent = st === 'paused' ? '▶' : '⏸'; });
   $('helpBtn').addEventListener('click', () => $('help').classList.remove('hidden'));
@@ -1037,19 +1115,19 @@
     $('helpBox').innerHTML = '<h2>玩法说明（S19 预览版）</h2>' +
       '<h3>界面与操作</h3><ul>' +
       '<li>顶部 <b>S10 / S19</b> 按钮可随时切换棋组（切换会重新载入该棋组的音频与数据）。</li>' +
-      '<li>底部弈子库：S19 精选 8 个音乐羁绊共 40 个弈子；点卡片加入舞台（可重复），最多 10 个；搜索 / 羁绊筛选 / 清空舞台。</li>' +
+      '<li>底部弈子库：S19 精选 <b>16 个音乐羁绊共 48 个弈子</b>（7 个多人音乐羁绊 + 9 个单独弈子羁绊）；点卡片加入舞台（可重复），最多 10 个；搜索 / 羁绊筛选 / 清空舞台。</li>' +
       '<li>舞台两侧各 5 枚令牌，点击移除；空格暂停/继续；<b>↻ 重新开始</b>：清空舞台、节拍与播放头归零，从头播放 Base。</li>' +
       '</ul><h3>S19 音乐规则</h3><ul>' +
       '<li>三层：Top 主旋律 / Chord 和声 / Bottom 低音·节奏；每层由已激活且提供该层的羁绊中权重最高者出任；未覆盖的层由 Base（bottom）垫底；完全未激活时播放 Base。</li>' +
-      '<li>官方门槛（选入的 8 个）：高能流行 2/3/4/5、K/DA 3/5/7/10/13/15、心之钢 1/3/5/7、五杀摇滚 3/5/7、真实伤害 3/5、国风 2/3/4、电子舞曲 2、8比特 1。</li>' +
+      '<li>多人门槛：高能流行 2/3/4/5、K/DA 3/5/7/10/13/15、心之钢 1/3/5/7、五杀摇滚 3/5/7、真实伤害 3/5、国风 2/3/4、电子舞曲 2。单独弈子羁绊（1 人档）：8比特（厄运小姐）、哥特（婕莉）、探戈（崔斯特）、迪斯科（努努和威朗普）、制作人（娑娜）、乡村音乐（阿利斯塔）、情绪摇滚（阿木木）、一怪乐团（纳什男爵）、合成电音（盖伦）；它们会优先占住自己提供的层。</li>' +
       '<li>大羁绊（K/DA、心之钢、五杀摇滚、真实伤害）按官方激活档位提高在音乐中的占比；本预览的权重/音量倍率与 S10 相同（权重 1.0/1.5/2.2/3.0，音量 1.00/1.10/1.20/1.32），精确配比官方未公开。</li>' +
       '<li>中间的四轨音频时间线显示真实分轨波形（离线峰值）+ 时间标尺 + 播放头 + 轨道头增益；顶部占比条展示所有已激活音乐羁绊的权重份额。</li>' +
       '</ul><h3>S19 预览限制</h3><ul>' +
-      '<li>只实装 8 个音乐羁绊（其他 S19 音乐羁绊与 94 个完整弈子名单未实装）；未实装弈子费用/职业/解锁任务。</li>' +
+      '<li>只实装 16 个音乐羁绊 / 48 个精选弈子（其他 S19 音乐羁绊与 94 个完整弈子名单未实装）；未实装弈子费用/职业/解锁任务。单独弈子羁绊中：乡村音乐/情绪摇滚只提供和声层，一怪乐团只提供低音层，合成电音只提供主旋律层，其余层由 Base 垫底。</li>' +
       '<li>只使用 Act1 Battle <b>Gold</b> 档分层（没有 bronze/silver 变体），BPM 94、80 小节原文件；循环取第 33–80 小节（48 小节 / 122.55s）以跳过前奏。</li>' +
       '<li>Base 只有 bottom 层（没有 base chord/top），以单条 Base bottom 垫底近似。</li>' +
       '<li>未实装 S19 的备战/战斗双态、Early/Act2、D 牌/解锁等玩法；Boost/Shop 等已按之前要求隐藏。</li>' +
-      '<li>音源：Filarh/tft-remix-stems 的 set19 act1 battle gold 分层；羁绊/弈子名单来自官方 S19 概览（2026-11-17），非商用粉丝资源。</li>' +
+      '<li>音源：Filarh/tft-remix-stems 的 set19 act1 battle gold 分层（16 个音乐羁绊共 40 条 + Base bottom）；羁绊/弈子名单来自官方 S19 概览（2026-11-17），非商用粉丝资源。</li>' +
       '</ul><div class="closeRow"><button class="btn primary" id="helpClose2">知道了</button></div>';
     $('helpClose2').addEventListener('click', () => $('help').classList.add('hidden'));
   }
@@ -1059,7 +1137,8 @@
   renderAll();
   setStateCaption();
   resizeCanvas();
-  requestAnimationFrame(() => { resizeCanvas(); requestAnimationFrame(frame); });
+  resizeSpectrum();
+  requestAnimationFrame(() => { resizeCanvas(); resizeSpectrum(); requestAnimationFrame(frame); });
 
   window.__stage = { S, Audio, computeMix, renderAll, addChampion, removeUnit, clearBoard, restartAll, traitCounts, tierIndexOf, tierLabel, D, MAX_BOARD, drawRoll, nowBeat, SET_KEY };
 })();

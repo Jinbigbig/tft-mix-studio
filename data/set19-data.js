@@ -4,7 +4,7 @@ window.SET19 = {
  "title": "TFT 混音舞台 · S19 棱彩音乐盛典",
  "pageTitle": "TFT 混音舞台 · S19 棱彩音乐 | 自由编排",
  "uiTitle": "S19 · 94 BPM · Act1 Battle Gold 预览",
- "sourceLabel": "8 音乐羁绊 · Act1 黄金档分层",
+ "sourceLabel": "16 音乐羁绊 · Act1 黄金档分层",
  "version": "S19 preview (official overview + xset act1 battle gold)",
  "bpm": 94,
  "barSeconds": 2.5531914893617023,
@@ -36,7 +36,15 @@ window.SET19 = {
   "truedamage": "⚡",
   "guofeng": "🏮",
   "edm": "🎛️",
-  "8bit": "🎮"
+  "8bit": "🎮",
+  "goth": "🦇",
+  "tango": "💃",
+  "disco": "🪩",
+  "djsona": "🎧",
+  "alistar": "🐮",
+  "emo": "🖤",
+  "baron": "👹",
+  "garen": "⚙️"
  },
  "layersMeta": [
   {
@@ -295,6 +303,182 @@ window.SET19 = {
     },
     "drums": {
      "id": "a_music_me_set19_8bit_bottom_act1_battle_gold_a",
+     "gainDb": 0
+    }
+   }
+  },
+  {
+   "name": "哥特",
+   "id": "goth",
+   "color": "#d98cff",
+   "music": true,
+   "breakpoints": [
+    1
+   ],
+   "styles": [
+    1
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_goth_top_act1_battle_gold_a",
+     "gainDb": 0
+    },
+    "chords": {
+     "id": "a_music_me_set19_goth_chord_act1_battle_gold_a",
+     "gainDb": 0
+    },
+    "drums": {
+     "id": "a_music_me_set19_goth_bottom_act1_battle_gold_a",
+     "gainDb": 0
+    }
+   }
+  },
+  {
+   "name": "探戈",
+   "id": "tango",
+   "color": "#ff8a6b",
+   "music": true,
+   "breakpoints": [
+    1
+   ],
+   "styles": [
+    1
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_tango_top_act1_battle_gold_a",
+     "gainDb": 0
+    },
+    "chords": {
+     "id": "a_music_me_set19_tango_chord_act1_battle_gold_a",
+     "gainDb": 0
+    },
+    "drums": {
+     "id": "a_music_me_set19_tango_bottom_act1_battle_gold_a",
+     "gainDb": 0
+    }
+   }
+  },
+  {
+   "name": "迪斯科",
+   "id": "disco",
+   "color": "#ff70d9",
+   "music": true,
+   "breakpoints": [
+    1
+   ],
+   "styles": [
+    1
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_disco_top_act1_battle_gold_a",
+     "gainDb": 0
+    },
+    "chords": {
+     "id": "a_music_me_set19_disco_chord_act1_battle_gold_a",
+     "gainDb": 0
+    },
+    "drums": {
+     "id": "a_music_me_set19_disco_bottom_act1_battle_gold_a",
+     "gainDb": 0
+    }
+   }
+  },
+  {
+   "name": "制作人",
+   "id": "djsona",
+   "color": "#6ff3ff",
+   "music": true,
+   "breakpoints": [
+    1
+   ],
+   "styles": [
+    1
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_djsona_top_act1_battle_gold_a",
+     "gainDb": 0
+    },
+    "chords": {
+     "id": "a_music_me_set19_djsona_chord_act1_battle_gold_a",
+     "gainDb": 0
+    },
+    "drums": {
+     "id": "a_music_me_set19_djsona_bottom_act1_battle_gold_a",
+     "gainDb": 0
+    }
+   }
+  },
+  {
+   "name": "乡村音乐",
+   "id": "alistar",
+   "color": "#e3a95a",
+   "music": true,
+   "breakpoints": [
+    1
+   ],
+   "styles": [
+    1
+   ],
+   "layers": {
+    "chords": {
+     "id": "a_music_me_set19_alistar_chord_act1_battle_gold_a",
+     "gainDb": 0
+    }
+   }
+  },
+  {
+   "name": "情绪摇滚",
+   "id": "emo",
+   "color": "#b58cff",
+   "music": true,
+   "breakpoints": [
+    1
+   ],
+   "styles": [
+    1
+   ],
+   "layers": {
+    "chords": {
+     "id": "a_music_me_set19_emo_chord_act1_battle_gold_a",
+     "gainDb": 0
+    }
+   }
+  },
+  {
+   "name": "一怪乐团",
+   "id": "baron",
+   "color": "#c084fc",
+   "music": true,
+   "breakpoints": [
+    1
+   ],
+   "styles": [
+    1
+   ],
+   "layers": {
+    "drums": {
+     "id": "a_music_me_set19_baron_bottom_act1_battle_gold_a",
+     "gainDb": 0
+    }
+   }
+  },
+  {
+   "name": "合成电音",
+   "id": "garen",
+   "color": "#ffd166",
+   "music": true,
+   "breakpoints": [
+    1
+   ],
+   "styles": [
+    1
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_garen_melody_act1_battle_gold_a",
      "gainDb": 0
     }
    }
@@ -740,6 +924,94 @@ window.SET19 = {
    "music": "8比特",
    "color": "#7fe3b0",
    "tag": "8bit"
+  },
+  {
+   "id": "TFT19_41",
+   "name": "婕莉",
+   "cost": 0,
+   "traits": [
+    "哥特"
+   ],
+   "music": "哥特",
+   "color": "#d98cff",
+   "tag": "goth"
+  },
+  {
+   "id": "TFT19_42",
+   "name": "崔斯特",
+   "cost": 0,
+   "traits": [
+    "探戈"
+   ],
+   "music": "探戈",
+   "color": "#ff8a6b",
+   "tag": "tango"
+  },
+  {
+   "id": "TFT19_43",
+   "name": "努努和威朗普",
+   "cost": 0,
+   "traits": [
+    "迪斯科"
+   ],
+   "music": "迪斯科",
+   "color": "#ff70d9",
+   "tag": "disco"
+  },
+  {
+   "id": "TFT19_44",
+   "name": "娑娜",
+   "cost": 0,
+   "traits": [
+    "制作人"
+   ],
+   "music": "制作人",
+   "color": "#6ff3ff",
+   "tag": "djsona"
+  },
+  {
+   "id": "TFT19_45",
+   "name": "阿利斯塔",
+   "cost": 0,
+   "traits": [
+    "乡村音乐"
+   ],
+   "music": "乡村音乐",
+   "color": "#e3a95a",
+   "tag": "alistar"
+  },
+  {
+   "id": "TFT19_46",
+   "name": "阿木木",
+   "cost": 0,
+   "traits": [
+    "情绪摇滚"
+   ],
+   "music": "情绪摇滚",
+   "color": "#b58cff",
+   "tag": "emo"
+  },
+  {
+   "id": "TFT19_47",
+   "name": "纳什男爵",
+   "cost": 0,
+   "traits": [
+    "一怪乐团"
+   ],
+   "music": "一怪乐团",
+   "color": "#c084fc",
+   "tag": "baron"
+  },
+  {
+   "id": "TFT19_48",
+   "name": "盖伦",
+   "cost": 0,
+   "traits": [
+    "合成电音"
+   ],
+   "music": "合成电音",
+   "color": "#ffd166",
+   "tag": "garen"
   }
  ]
 };
