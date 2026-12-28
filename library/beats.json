@@ -1,0 +1,452 @@
+{
+ "S10/1": {
+  "bpm": 100.0,
+  "offset": 0.273,
+  "barPhase": 3,
+  "conf": 11.549
+ },
+ "S10/2": {
+  "bpm": 140.0,
+  "offset": 0.284,
+  "barPhase": 2,
+  "conf": 11.008
+ },
+ "S10/3": {
+  "bpm": 140.0,
+  "offset": 0.29,
+  "barPhase": 0,
+  "conf": 6.834
+ },
+ "S10/4": {
+  "bpm": 140.0,
+  "offset": 0.29,
+  "barPhase": 1,
+  "conf": 12.159
+ },
+ "S10/5": {
+  "bpm": 120.0,
+  "offset": 0.447,
+  "barPhase": 3,
+  "conf": 8.365
+ },
+ "S10/6": {
+  "bpm": 90.0,
+  "offset": 0.29,
+  "barPhase": 3,
+  "conf": 11.879
+ },
+ "S10/7": {
+  "bpm": 140.0,
+  "offset": 0.284,
+  "barPhase": 1,
+  "conf": 9.194
+ },
+ "S10/8": {
+  "bpm": 120.0,
+  "offset": 0.104,
+  "barPhase": 1,
+  "conf": 9.482
+ },
+ "S10/9": {
+  "bpm": 140.0,
+  "offset": 0.261,
+  "barPhase": 2,
+  "conf": 10.778
+ },
+ "S10/10": {
+  "bpm": 90.0,
+  "offset": 0.377,
+  "barPhase": 1,
+  "conf": 11.144
+ },
+ "S10/11": {
+  "bpm": 120.0,
+  "offset": 0.464,
+  "barPhase": 1,
+  "conf": 10.58
+ },
+ "S10/12": {
+  "bpm": 90.0,
+  "offset": 0.29,
+  "barPhase": 0,
+  "conf": 7.495
+ },
+ "S10/13": {
+  "bpm": 140.0,
+  "offset": 0.296,
+  "barPhase": 2,
+  "conf": 11.762
+ },
+ "S10/14": {
+  "bpm": 90.0,
+  "offset": 0.284,
+  "barPhase": 1,
+  "conf": 12.364
+ },
+ "S10/15": {
+  "bpm": 140.0,
+  "offset": 0.29,
+  "barPhase": 2,
+  "conf": 10.122
+ },
+ "S10/16": {
+  "bpm": 90.0,
+  "offset": 0.615,
+  "barPhase": 1,
+  "conf": 13.133
+ },
+ "S10/17": {
+  "bpm": 140.0,
+  "offset": 0.308,
+  "barPhase": 2,
+  "conf": 11.418
+ },
+ "S10/18": {
+  "bpm": 140.0,
+  "offset": 0.284,
+  "barPhase": 3,
+  "conf": 11.203
+ },
+ "S10/19": {
+  "bpm": 90.0,
+  "offset": 0.354,
+  "barPhase": 1,
+  "conf": 8.806
+ },
+ "S10/20": {
+  "bpm": 140.0,
+  "offset": 0.296,
+  "barPhase": 2,
+  "conf": 10.825
+ },
+ "S10/21": {
+  "bpm": 120.0,
+  "offset": 0.284,
+  "barPhase": 0,
+  "conf": 7.67
+ },
+ "S10/22": {
+  "bpm": 140.0,
+  "offset": 0.279,
+  "barPhase": 2,
+  "conf": 10.375
+ },
+ "S10/23": {
+  "bpm": 140.0,
+  "offset": 0.29,
+  "barPhase": 2,
+  "conf": 12.447
+ },
+ "S10/24": {
+  "bpm": 120.0,
+  "offset": 0.273,
+  "barPhase": 0,
+  "conf": 10.297
+ },
+ "S10/25": {
+  "bpm": 90.0,
+  "offset": 0.267,
+  "barPhase": 1,
+  "conf": 19.739
+ },
+ "S10/26": {
+  "bpm": 140.0,
+  "offset": 0.308,
+  "barPhase": 2,
+  "conf": 9.996
+ },
+ "S10/27": {
+  "bpm": 140.0,
+  "offset": 0.064,
+  "barPhase": 2,
+  "conf": 11.805
+ },
+ "S10/28": {
+  "bpm": 90.0,
+  "offset": 0.261,
+  "barPhase": 3,
+  "conf": 9.299
+ },
+ "S10/29": {
+  "bpm": 100.0,
+  "offset": 0.551,
+  "barPhase": 2,
+  "conf": 10.442
+ },
+ "S19/1": {
+  "bpm": 94.0,
+  "offset": 0.075,
+  "barPhase": 3,
+  "conf": 14.547
+ },
+ "S19/2": {
+  "bpm": 94.0,
+  "offset": 0.122,
+  "barPhase": 2,
+  "conf": 12.891
+ },
+ "S19/3": {
+  "bpm": 94.0,
+  "offset": 0.308,
+  "barPhase": 1,
+  "conf": 3.629
+ },
+ "S19/4": {
+  "bpm": 124.0,
+  "offset": 0.383,
+  "barPhase": 1,
+  "conf": 2.957
+ },
+ "S19/5": {
+  "bpm": 188.0,
+  "offset": 0.296,
+  "barPhase": 0,
+  "conf": 4.474
+ },
+ "S19/6": {
+  "bpm": 125.0,
+  "offset": 0.232,
+  "barPhase": 1,
+  "conf": 1.47
+ },
+ "S19/7": {
+  "bpm": 115.0,
+  "offset": 0.226,
+  "barPhase": 2,
+  "conf": 6.853
+ },
+ "S19/8": {
+  "bpm": 91.0,
+  "offset": 0.168,
+  "barPhase": 3,
+  "conf": 1.57
+ },
+ "S19/9": {
+  "bpm": 94.0,
+  "offset": 0.128,
+  "barPhase": 3,
+  "conf": 9.321
+ },
+ "S19/10": {
+  "bpm": 124.0,
+  "offset": 0.447,
+  "barPhase": 2,
+  "conf": 10.953
+ },
+ "S19/11": {
+  "bpm": 94.0,
+  "offset": 0.128,
+  "barPhase": 3,
+  "conf": 11.274
+ },
+ "S19/12": {
+  "bpm": 124.0,
+  "offset": 0.418,
+  "barPhase": 2,
+  "conf": 12.16
+ },
+ "S19/13": {
+  "bpm": 94.0,
+  "offset": 0.284,
+  "barPhase": 0,
+  "conf": 12.765
+ },
+ "S19/14": {
+  "bpm": 124.0,
+  "offset": 0.447,
+  "barPhase": 1,
+  "conf": 12.559
+ },
+ "S19/15": {
+  "bpm": 125.0,
+  "offset": 0.238,
+  "barPhase": 1,
+  "conf": 1.622
+ },
+ "S19/16": {
+  "bpm": 124.0,
+  "offset": 0.441,
+  "barPhase": 3,
+  "conf": 5.2
+ },
+ "S19/17": {
+  "bpm": 94.0,
+  "offset": 0.279,
+  "barPhase": 1,
+  "conf": 10.689
+ },
+ "S19/18": {
+  "bpm": 124.0,
+  "offset": 0.447,
+  "barPhase": 2,
+  "conf": 10.513
+ },
+ "S19/19": {
+  "bpm": 94.0,
+  "offset": 0.464,
+  "barPhase": 3,
+  "conf": 11.942
+ },
+ "S19/20": {
+  "bpm": 124.0,
+  "offset": 0.47,
+  "barPhase": 2,
+  "conf": 12.949
+ },
+ "S19/21": {
+  "bpm": 94.0,
+  "offset": 0.569,
+  "barPhase": 1,
+  "conf": 16.805
+ },
+ "S19/22": {
+  "bpm": 124.0,
+  "offset": 0.337,
+  "barPhase": 1,
+  "conf": 11.383
+ },
+ "S19/23": {
+  "bpm": 94.0,
+  "offset": 0.511,
+  "barPhase": 3,
+  "conf": 9.043
+ },
+ "S19/24": {
+  "bpm": 124.0,
+  "offset": 0.395,
+  "barPhase": 3,
+  "conf": 9.539
+ },
+ "S19/25": {
+  "bpm": 94.0,
+  "offset": 0.226,
+  "barPhase": 0,
+  "conf": 15.758
+ },
+ "S19/26": {
+  "bpm": 124.0,
+  "offset": 0.273,
+  "barPhase": 2,
+  "conf": 12.836
+ },
+ "S19/27": {
+  "bpm": 94.0,
+  "offset": 0.279,
+  "barPhase": 3,
+  "conf": 9.499
+ },
+ "S19/28": {
+  "bpm": 124.0,
+  "offset": 0.273,
+  "barPhase": 2,
+  "conf": 9.89
+ },
+ "S19/29": {
+  "bpm": 94.0,
+  "offset": 0.441,
+  "barPhase": 0,
+  "conf": 12.034
+ },
+ "S19/30": {
+  "bpm": 124.0,
+  "offset": 0.041,
+  "barPhase": 1,
+  "conf": 9.678
+ },
+ "S19/31": {
+  "bpm": 94.0,
+  "offset": 0.557,
+  "barPhase": 3,
+  "conf": 11.112
+ },
+ "S19/32": {
+  "bpm": 124.0,
+  "offset": 0.046,
+  "barPhase": 3,
+  "conf": 12.141
+ },
+ "S19/33": {
+  "bpm": 94.0,
+  "offset": 0.377,
+  "barPhase": 2,
+  "conf": 9.113
+ },
+ "S19/34": {
+  "bpm": 124.0,
+  "offset": 0.203,
+  "barPhase": 1,
+  "conf": 10.041
+ },
+ "S19/35": {
+  "bpm": 94.0,
+  "offset": 0.099,
+  "barPhase": 1,
+  "conf": 4.409
+ },
+ "S19/36": {
+  "bpm": 124.0,
+  "offset": 0.453,
+  "barPhase": 3,
+  "conf": 4.703
+ },
+ "S19/37": {
+  "bpm": 94.0,
+  "offset": 0.604,
+  "barPhase": 3,
+  "conf": 7.631
+ },
+ "S19/38": {
+  "bpm": 124.0,
+  "offset": 0.11,
+  "barPhase": 0,
+  "conf": 7.103
+ },
+ "S19/39": {
+  "bpm": 94.0,
+  "offset": 0.604,
+  "barPhase": 1,
+  "conf": 10.693
+ },
+ "S19/40": {
+  "bpm": 124.0,
+  "offset": 0.47,
+  "barPhase": 1,
+  "conf": 16.305
+ },
+ "S19/41": {
+  "bpm": 94.0,
+  "offset": 0.424,
+  "barPhase": 0,
+  "conf": 13.543
+ },
+ "S19/42": {
+  "bpm": 124.0,
+  "offset": 0.012,
+  "barPhase": 3,
+  "conf": 10.157
+ },
+ "S19/43": {
+  "bpm": 94.0,
+  "offset": 0.534,
+  "barPhase": 1,
+  "conf": 11.878
+ },
+ "S19/44": {
+  "bpm": 124.0,
+  "offset": 0.145,
+  "barPhase": 0,
+  "conf": 8.975
+ },
+ "S19/45": {
+  "bpm": 94.0,
+  "offset": 0.598,
+  "barPhase": 3,
+  "conf": 18.076
+ },
+ "S19/46": {
+  "bpm": 124.0,
+  "offset": 0.035,
+  "barPhase": 1,
+  "conf": 14.998
+ }
+}

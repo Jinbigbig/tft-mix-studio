@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>合拍台 · TFT Beat Sync Studio</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#08090b; --bg2:#0b0d11; --panel:#0f1216; --panel2:#14181e; --panel3:#181d24;
+  --line:rgba(255,255,255,.062); --line2:rgba(255,255,255,.12); --line3:rgba(255,255,255,.2);
+  --txt:#e9eef4; --dim:#8d97a5; --dim2:#5c6675; --dim3:#414a57;
+  --acc:#5fe3c8; --acc2:#2fb8a2; --accg:rgba(95,227,200,.13);
+  --warn:#ffb454; --bad:#ff6b6b; --pink:#ff64c8;
+  --r:11px;
+  --f:"Inter","SF Pro Display","Helvetica Neue","Microsoft YaHei UI","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --num:"SF Mono","JetBrains Mono",ui-monospace,"Consolas",monospace;
+}
+html,body{height:100%}
+body{
+  margin:0;font-family:var(--f);color:var(--txt);background:
+    radial-gradient(1200px 640px at 10% -12%,rgba(95,227,200,.06),transparent 60%),
+    radial-gradient(920px 560px at 98% -6%,rgba(255,100,200,.04),transparent 58%),
+    linear-gradient(180deg,#0a0c0f,#07080a 64%);
+  font-size:13px;-webkit-font-smoothing:antialiased;overflow:hidden;
+  display:grid;grid-template-rows:46px minmax(0,1fr) 86px;
+  grid-template-areas:"top" "main" "tp";
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.03'/></svg>");}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+input,select{font:inherit;color:inherit}
+canvas{display:block}
+::selection{background:rgba(95,227,200,.26)}
+
+/* ================= top : 46px 窄条 ================= */
+#top{grid-area:top;position:relative;z-index:8;display:flex;align-items:center;gap:10px;
+  padding:0 14px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(19,23,29,.96),rgba(10,12,15,.9));
+  backdrop-filter:blur(12px)}
+#top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(95,227,200,.22) 22%,rgba(95,227,200,.05) 60%,transparent)}
+.brand{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.brand i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--acc),#27806f);color:#04211b;font-style:normal;font-weight:800;font-size:10.5px;
+  box-shadow:0 0 0 1px rgba(95,227,200,.34),0 5px 16px -7px rgba(95,227,200,.8)}
+.brand .bt{display:flex;flex-direction:column;line-height:1.12}
+.brand b{font-size:12.5px;letter-spacing:.03em;font-weight:650}
+.brand span{font-size:8.5px;color:var(--dim3);letter-spacing:.17em}
+
+.seg{display:flex;align-items:center;gap:2px;padding:2px;border-radius:8px;
+  background:rgba(255,255,255,.028);border:1px solid var(--line)}
+.seg button{padding:4px 9px;border-radius:6px;font-size:11px;color:var(--dim);white-space:nowrap;
+  transition:background .15s,color .15s;font-family:var(--f)}
+.seg button:hover{color:var(--txt);background:rgba(255,255,255,.05)}
+.seg button.on{background:rgba(95,227,200,.15);color:#c8fff4;box-shadow:inset 0 0 0 1px rgba(95,227,200,.3)}
+.seg.sm button{padding:3px 8px;font-size:10.5px}
+#top .sep{width:1px;height:18px;background:var(--line);flex:0 0 auto}
+
+.iconbtn{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;border:1px solid var(--line);
+  color:var(--dim);transition:.15s;flex:0 0 auto}
+.iconbtn:hover{color:var(--txt);border-color:var(--line2);background:rgba(255,255,255,.06)}
+.iconbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+#statusText{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto;max-width:min(30vw,340px);padding-right:6px}
+#statusText i{width:5px;height:5px;border-radius:50%;background:var(--acc);flex:0 0 auto;box-shadow:0 0 8px var(--acc)}
+#statusText.warn i{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+#statusText.bad i{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+
+.bpm{position:relative;display:flex;align-items:center;gap:7px;flex:0 0 auto;padding-left:10px;border-left:1px solid var(--line)}
+.bpm-lab{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+.bpm-lab span{font-size:8.5px;letter-spacing:.16em;color:var(--dim3)}
+.bpm-lab b{font-size:8.5px;letter-spacing:.14em;color:var(--dim2);font-weight:600}
+#bpmBig{display:flex;align-items:baseline;gap:2px;font-family:var(--num);font-size:25px;font-weight:600;line-height:1;
+  letter-spacing:-.025em;color:#eafffb;padding:3px 8px 4px;border-radius:8px;border:1px solid transparent;
+  font-variant-numeric:tabular-nums;transition:.15s}
+#bpmBig:hover{border-color:rgba(95,227,200,.34);background:rgba(95,227,200,.07)}
+#bpmBig small{font-size:10px;color:var(--dim2);font-weight:500;letter-spacing:.09em;padding-left:3px}
+#bpmPop{position:absolute;top:40px;right:0;z-index:24;width:238px;padding:10px;border-radius:11px;
+  background:#11151a;border:1px solid var(--line2);box-shadow:0 26px 64px -22px #000;display:none}
+#bpmPop.on{display:block}
+#bpmPop .row{display:flex;gap:6px;align-items:center}
+#bpmPop .row+.row{margin-top:8px}
+#bpmPop button.mini{flex:1;padding:5px 0;border-radius:6px;border:1px solid var(--line);font-family:var(--num);font-size:11px;color:var(--dim)}
+#bpmPop button.mini:hover{border-color:rgba(95,227,200,.4);color:var(--txt);background:rgba(95,227,200,.08)}
+#bpmIn{width:100%;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:#0a0d11;font-family:var(--num);font-size:12px}
+#bpmIn:focus{outline:none;border-color:rgba(95,227,200,.5)}
+
+/* ================= main ================= */
+#main{grid-area:main;display:flex;min-height:0;position:relative;z-index:3}
+#libPanel{flex:0 0 0;width:0;overflow:hidden;border-right:1px solid var(--line);
+  background:linear-gradient(180deg,#0e1115,#090b0e);display:flex;flex-direction:column;
+  transition:flex-basis .22s cubic-bezier(.4,0,.2,1),width .22s cubic-bezier(.4,0,.2,1)}
+#libPanel.on{flex:0 0 346px;width:346px}
+#libPanel .lp-head{padding:11px 12px 9px;border-bottom:1px solid var(--line);flex:0 0 auto;
+  background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+#libPanel .lp-t{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+#libPanel .lp-t b{font-size:12px;font-weight:650;letter-spacing:.03em}
+#libCount{font-size:10px;color:var(--dim2);font-family:var(--num)}
+.lp-tip{font-size:10px;color:var(--dim3);margin-top:7px;line-height:1.5}
+#filter{width:100%;padding:6px 9px;border-radius:7px;border:1px solid var(--line);background:#090b0e;font-size:12px}
+#filter::placeholder{color:var(--dim3)}
+#filter:focus{outline:none;border-color:rgba(95,227,200,.45);background:#0b0e12}
+#libList{flex:1;overflow-y:auto;padding:6px}
+.librow{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:7px;align-items:center;
+  padding:6px 8px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:.13s}
+.librow:hover{background:rgba(95,227,200,.07);border-color:rgba(95,227,200,.22)}
+.librow .lno{font-family:var(--num);font-size:10px;color:var(--dim3);text-align:right}
+.librow .lt{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.librow .ls{font-size:9.5px;color:var(--dim3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.librow .rbpm{font-family:var(--num);font-size:10.5px;color:var(--dim);text-align:right;line-height:1.25}
+.librow .rbpm em{display:block;font-style:normal;font-size:9px;color:var(--dim3)}
+.librow.used{opacity:.38}
+.librow.lowconf .rbpm{color:var(--warn)}
+
+.deck{flex:1;min-width:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:11px 14px 14px}
+.deck-head{display:flex;align-items:center;gap:9px;margin-bottom:9px;padding:0 2px;flex:0 0 auto}
+.deck-head .dt{font-size:10px;letter-spacing:.16em;color:var(--dim2);text-transform:uppercase}
+#activeCount{font-family:var(--num);font-size:10.5px;color:var(--dim);padding:1px 6px;border-radius:5px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.deck-head .sp{flex:1}
+.hint{font-size:10.5px;color:var(--dim3)}
+
+#cards{display:flex;flex-direction:column;gap:9px;flex:0 0 auto}
+.empty{padding:70px 20px;text-align:center;color:var(--dim3);font-size:12px;line-height:2}
+.empty b{display:block;color:var(--dim);font-size:15px;font-weight:600;margin-bottom:7px;letter-spacing:.01em}
+
+/* ================= track card ================= */
+.card{position:relative;display:grid;grid-template-columns:50px minmax(0,1fr) 118px;
+  gap:12px;align-items:stretch;
+  height:clamp(150px,20.5vh,180px);flex:0 0 auto;
+  padding:10px 12px 11px 10px;border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.032),rgba(255,255,255,.012));
+  transition:border-color .16s,background .16s,box-shadow .16s,height .18s;cursor:pointer;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent;transition:background .16s}
+.card:hover{border-color:var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018))}
+.card.sel{border-color:rgba(95,227,200,.5);
+  background:linear-gradient(180deg,rgba(95,227,200,.08),rgba(95,227,200,.02));
+  box-shadow:inset 0 0 0 1px rgba(95,227,200,.16),0 0 0 1px rgba(95,227,200,.08),0 20px 46px -32px rgba(95,227,200,.85);
+  height:auto;min-height:clamp(150px,20.5vh,180px)}
+.card.sel::before{background:linear-gradient(180deg,var(--acc),rgba(95,227,200,0))}
+.card.entering{border-color:rgba(255,180,84,.48)}
+.card.ended{opacity:.45}
+
+/* 左侧序号徽标 */
+.card .no{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.card .no .nn{font-family:var(--num);font-size:15px;font-weight:600;color:var(--dim2);
+  width:34px;height:34px;display:grid;place-items:center;border-radius:10px;
+  border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
+  font-variant-numeric:tabular-nums;transition:.16s}
+.card:hover .no .nn{color:var(--txt);border-color:var(--line3)}
+.card.sel .no .nn{color:#062420;background:linear-gradient(160deg,var(--acc),var(--acc2));border-color:transparent;
+  box-shadow:0 6px 18px -10px rgba(95,227,200,.95)}
+.card .no .bar{width:14px;height:2px;border-radius:2px;background:var(--dim3)}
+.card.sel .no .bar{background:var(--acc);opacity:.7}
+
+/* 中部 */
+.card .mid{min-width:0;min-height:0;display:flex;flex-direction:column;gap:7px}
+.card .head{display:flex;align-items:center;gap:7px;min-width:0;flex:0 0 auto;padding-left:1px}
+.card .ttl{font-size:13.5px;font-weight:650;letter-spacing:.01em;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;color:#eef4fa;max-width:min(46%,420px);flex:0 1 auto}
+.pill{font-size:9px;letter-spacing:.05em;padding:1.5px 6px;border-radius:99px;border:1px solid var(--line2);
+  color:var(--dim);white-space:nowrap;flex:0 0 auto;background:rgba(255,255,255,.02)}
+.pill.acc{color:#a9f6e6;border-color:rgba(95,227,200,.36);background:rgba(95,227,200,.1);font-family:var(--num)}
+.pill.warn{color:#ffd39b;border-color:rgba(255,180,84,.42);background:rgba(255,180,84,.1)}
+.pill.bad{color:#ffb3b3;border-color:rgba(255,107,107,.42);background:rgba(255,107,107,.1)}
+.card .meta{font-family:var(--num);font-size:10.5px;color:var(--dim3);white-space:nowrap;overflow:hidden;
+  margin-left:auto;flex:0 0 auto;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+
+/* 波形区 */
+.wave{position:relative;flex:1 1 auto;min-height:72px;border-radius:8px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(0,0,0,.3)),#07090c;
+  border:1px solid rgba(255,255,255,.055);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.card.sel .wave{border-color:rgba(95,227,200,.2)}
+.wave canvas{position:absolute;inset:0;width:100%;height:100%}
+.wave .wmeta{position:absolute;left:8px;top:5px;display:flex;gap:10px;align-items:center;pointer-events:none}
+.wave .wlab{font-family:var(--num);font-size:8.5px;color:rgba(255,255,255,.3);letter-spacing:.11em}
+.wave .wlegend{display:flex;align-items:center;gap:3px;font-size:8.5px;color:rgba(95,227,200,.62);letter-spacing:.06em}
+.wave .wlegend i{width:1.5px;height:8px;background:rgba(95,227,200,.85);border-radius:1px;display:block}
+
+/* 右侧竖列 */
+.card .right{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:1px 0 0;
+  border-left:1px solid var(--line);padding-left:11px}
+.card .jrow{display:flex;flex-direction:column;gap:2px;flex:0 0 auto}
+.joint{font-family:var(--num);font-size:11.5px;color:var(--dim);white-space:nowrap;letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;line-height:1.3}
+.joint.ok{color:var(--acc)}
+.joint.warn{color:var(--warn)}
+.joint.bad{color:var(--bad)}
+.volcol{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-height:44px}
+.volcol .vol{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:none;appearance:none;
+  flex:1 1 auto;width:14px;height:100%;background:transparent;cursor:pointer;margin:0}
+.volcol .vol::-webkit-slider-runnable-track{width:3px;height:100%;border-radius:2px;
+  background:linear-gradient(180deg,var(--acc),rgba(255,255,255,.14))}
+.volcol .vol::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;
+  background:#eafffb;box-shadow:0 0 0 2px rgba(95,227,200,.42),0 2px 6px rgba(0,0,0,.65);margin:0 0 0 -4px}
+.volcol .vol:focus{outline:none}
+.volnum{font-family:var(--num);font-size:9.5px;color:var(--dim3);width:20px;text-align:center;
+  font-variant-numeric:tabular-nums;flex:0 0 auto}
+.cbtns{display:flex;gap:4px;flex:0 0 auto;justify-content:space-between}
+.cb{flex:1 1 0;height:22px;border-radius:6px;border:1px solid var(--line);font-size:10px;font-weight:700;
+  color:var(--dim2);display:grid;place-items:center;transition:.13s;font-family:var(--num)}
+.cb:hover{color:var(--txt);border-color:var(--line2);background:rgba(255,255,255,.07)}
+.cb.on{color:#06221d;background:var(--acc);border-color:transparent}
+.cb.on.mute{background:var(--bad);color:#2a0505}
+.cb.on.solo{background:var(--warn);color:#2a1a02}
+.cb.on.loop{background:var(--pink);color:#2a0420}
+.cb.rm:hover{color:var(--bad);border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.12)}
+
+/* 展开细节 */
+.card .detail{grid-column:1/-1;display:none;gap:12px;margin-top:10px;padding-top:10px;
+  border-top:1px dashed var(--line2);grid-template-columns:repeat(4,minmax(0,1fr))}
+.card.sel .detail{display:grid}
+.dcell{display:flex;flex-direction:column;gap:4px;min-width:0}
+.dcell label{font-size:9px;letter-spacing:.11em;color:var(--dim3);text-transform:uppercase;
+  display:flex;justify-content:space-between;gap:6px}
+.dcell label i{font-style:normal;font-family:var(--num);color:var(--dim);letter-spacing:0;text-transform:none}
+.dcell .drow{display:flex;align-items:center;gap:6px}
+.dcell .mini{font-size:10px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.dcell .mini:hover{color:var(--txt);border-color:rgba(95,227,200,.4);background:rgba(95,227,200,.08)}
+
+/* 倒计时徽标 */
+.cd{position:absolute;right:142px;top:9px;font-family:var(--num);font-size:10px;color:#ffd39b;
+  padding:2px 8px;border-radius:99px;background:rgba(255,180,84,.15);border:1px solid rgba(255,180,84,.42);
+  display:none;box-shadow:0 0 16px -6px rgba(255,180,84,.9);letter-spacing:.02em}
+.card.entering .cd{display:block}
+
+/* range 通用（横向） */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--acc) var(--p,50%),rgba(255,255,255,.12) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4px;
+  border-radius:50%;background:#eafffb;box-shadow:0 0 0 2px rgba(95,227,200,.45),0 2px 6px rgba(0,0,0,.6)}
+input[type=range]:focus{outline:none}
+
+/* ================= transport ================= */
+#tp{grid-area:tp;position:relative;z-index:7;display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  gap:18px;align-items:center;padding:0 16px;border-top:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(17,21,27,.97),rgba(8,10,13,.99));backdrop-filter:blur(12px)}
+#tp::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(95,227,200,.2),transparent)}
+.tp-l{display:flex;align-items:center;gap:12px}
+#playAll{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(160deg,#7ff3db,var(--acc2));color:#04241e;
+  box-shadow:0 0 0 1px rgba(95,227,200,.55),0 12px 30px -14px rgba(95,227,200,.95);
+  transition:transform .12s,filter .12s,box-shadow .15s}
+#playAll:hover{filter:brightness(1.07)}
+#playAll:active{transform:scale(.94)}
+#playAll svg{width:19px;height:19px;fill:currentColor;stroke:none}
+#playAll.playing{background:linear-gradient(160deg,#fff,#d6fff7);
+  box-shadow:0 0 0 1px rgba(95,227,200,.7),0 12px 34px -12px rgba(95,227,200,1)}
+.tp-time{display:flex;align-items:baseline;gap:5px;font-family:var(--num);font-size:13px;color:var(--dim2);
+  white-space:nowrap;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.tp-time b{color:#f1f7fc;font-weight:600;font-size:14px}
+.tp-time span{color:var(--dim3)}
+.tp-beats{display:flex;flex-direction:column;gap:5px;padding-left:12px;border-left:1px solid var(--line)}
+#beatDots{display:flex;gap:5px;align-items:center}
+#beatDots i{width:7px;height:7px;border-radius:2px;background:rgba(255,255,255,.13);transition:background .06s,box-shadow .06s,transform .06s}
+#beatDots i.on{background:var(--acc);box-shadow:0 0 10px rgba(95,227,200,.9);transform:scale(1.18)}
+#beatDots i.on:first-child{background:#fff;box-shadow:0 0 12px rgba(255,255,255,.9)}
+#pulseState{font-family:var(--num);font-size:10px;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.tp-c{display:flex;flex-direction:column;gap:7px;min-width:0}
+#seekWrap{position:relative;height:18px;cursor:pointer}
+#seekTrack{position:absolute;left:0;right:0;top:7px;height:4px;border-radius:3px;
+  background:rgba(255,255,255,.09);overflow:visible}
+#seekFill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;
+  background:linear-gradient(90deg,var(--acc2),var(--acc));box-shadow:0 0 12px -2px rgba(95,227,200,.8)}
+#seekFill::after{content:"";position:absolute;right:-4px;top:-3px;width:10px;height:10px;border-radius:50%;
+  background:#eafffb;box-shadow:0 0 0 2px rgba(95,227,200,.5),0 2px 8px rgba(0,0,0,.7)}
+#seekTicks{position:absolute;inset:0;pointer-events:none}
+#seekTicks i{position:absolute;top:5px;width:1px;height:8px;background:rgba(255,255,255,.14)}
+#seekTicks i.bar{top:3px;height:12px;background:rgba(255,255,255,.26)}
+.tp-sub{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--dim3);white-space:nowrap;overflow:hidden}
+#gridState{font-family:var(--num);color:var(--dim2)}
+.tp-sub .tip{color:var(--dim3)}
+.tp-r{display:flex;align-items:center;gap:8px}
+.tp-r .grp{display:flex;align-items:center;gap:4px;padding-right:8px;border-right:1px solid var(--line)}
+.tp-r .grp:last-child{border:0;padding-right:0}
+.btn{padding:5px 10px;border-radius:7px;border:1px solid var(--line);font-size:11px;color:var(--dim);
+  white-space:nowrap;transition:.13s;display:flex;align-items:center;gap:5px}
+.btn:hover{color:var(--txt);border-color:var(--line2);background:rgba(255,255,255,.06)}
+.btn.on{color:#06221d;background:var(--acc);border-color:transparent;font-weight:600}
+.btn.rec.on{background:var(--bad);color:#2a0505}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+select{background:#0a0d11;border:1px solid var(--line);border-radius:7px;padding:4px 6px;font-size:11px;color:var(--dim)}
+select:focus{outline:none;border-color:rgba(95,227,200,.45)}
+.mvol{display:flex;align-items:center;gap:6px;width:104px}
+.mvol span{font-size:9px;letter-spacing:.1em;color:var(--dim3);white-space:nowrap}
+
+/* ================= overlay / toast ================= */
+#overlay{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(6,8,10,.8);backdrop-filter:blur(4px)}
+#overlay.on{display:grid}
+#overlay .box{padding:22px 26px;border-radius:12px;background:#12161b;border:1px solid var(--line2);text-align:center;min-width:220px}
+#overlay .box b{display:block;font-size:13px;margin-bottom:6px}
+#overlay .box p{margin:0;font-size:11.5px;color:var(--dim)}
+#toast{position:fixed;left:50%;bottom:102px;transform:translate(-50%,10px);z-index:50;padding:8px 14px;border-radius:9px;
+  background:rgba(18,22,27,.97);border:1px solid var(--line2);font-size:12px;color:var(--txt);
+  box-shadow:0 18px 44px -20px #000;opacity:0;pointer-events:none;transition:.22s;max-width:min(80vw,620px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.bad{border-color:rgba(255,107,107,.5);color:#ffc9c9}
+
+/* scrollbar */
+.deck::-webkit-scrollbar,#libList::-webkit-scrollbar{width:9px}
+.deck::-webkit-scrollbar-thumb,#libList::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:9px;border:2px solid transparent;background-clip:padding-box}
+.deck::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.18);background-clip:padding-box}
+.deck::-webkit-scrollbar-track{background:transparent}
+
+/* 窄屏 / 矮屏适配 */
+@media (max-width:1500px){
+  .card{grid-template-columns:44px minmax(0,1fr) 108px;gap:10px}
+  .cd{right:132px}
+}
+@media (max-width:1240px){
+  #statusText{display:none}
+  .bpm-lab{display:none}
+  .card .meta{display:none}
+  .tp-sub .tip{display:none}
+  .tp-r .grp.pr{display:none}
+  .card .ttl{max-width:60%}
+}
+@media (max-height:820px){
+  body{grid-template-rows:44px minmax(0,1fr) 78px}
+  .card{height:clamp(132px,19.5vh,160px);min-height:132px}
+  .card.sel{min-height:132px}
+  .wave{min-height:60px}
+  .deck{padding:9px 12px 11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- v5 补充 ---- */
+#statusText span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#statusText{min-width:0}
+.card .right .jlab{font-size:8.5px;letter-spacing:.13em;color:var(--dim3);font-weight:600}
+.card .right .joint{font-size:12px;font-weight:600}
+@media (max-width:1440px){
+  .tp-r .grp select{max-width:80px}
+  .btn{padding:4px 8px;font-size:10.5px}
+  .mvol{display:none}
+  #pulseState{max-width:150px}
+  #tp{gap:12px;padding:0 12px}
+}
+@media (max-width:1180px){
+  .tp-r .grp select{display:none}
+  .brand .bt span{display:none}
+}
+
+/* ---- v5 布局修复：行高约束 + 轨卡按可用高度均分、超出滚动 ---- */
+#cards{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:3px}
+.card{grid-template-rows:minmax(0,1fr);height:172px;flex:0 0 auto;min-height:0;max-height:none}
+.card .mid,.card .right,.card .no{min-height:0}
+.card.sel{flex:0 0 auto;max-height:none;height:auto;min-height:172px}
+.wave{min-height:52px}
+.card .volcol .vol{max-height:100%;min-height:0}
+@media (max-height:820px){
+  .card{height:150px;flex:0 0 auto;min-height:0;max-height:none}
+  .card.sel{height:auto;min-height:150px;max-height:none}
+  .wave{min-height:44px}
+}
+
+</style>
+</head>
+<body>
+<!-- top : 单行窄条 -->
+<header id="top">
+  <div class="brand">
+    <i>TFT</i>
+    <div class="bt">
+      <b>合拍台</b>
+      <span>BEAT SYNC STUDIO</span>
+    </div>
+  </div>
+
+  <div class="seg sm" id="seasonSeg" title="赛季筛选">
+    <button data-season="ALL" class="on">全部</button>
+    <button data-season="S10">S10</button>
+    <button data-season="S19">S19</button>
+  </div>
+
+  <button class="iconbtn" id="libToggle" title="曲库抽屉（L）">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  </button>
+
+  <div class="seg sm" id="quantSeg" title="插入量化档位">
+    <button data-q="beat">1 拍</button>
+    <button data-q="bar" class="on">1 小节</button>
+    <button data-q="off">立即</button>
+  </div>
+
+  <div id="statusText"><i></i><span id="statusTx">正在初始化曲库…</span></div>
+
+  <div class="bpm">
+    <div class="bpm-lab"><span>目标</span><b>BPM</b></div>
+    <button id="bpmBig">140.0<small>BPM</small></button>
+    <div id="bpmPop">
+      <div class="row">
+        <input id="bpmIn" type="number" step="0.1" min="40" max="260" value="140">
+        <button class="mini" id="bpmApply" style="flex:0 0 54px">应用</button>
+      </div>
+      <div class="row">
+        <button class="mini" data-d="-1">-1</button>
+        <button class="mini" data-d="-0.1">-0.1</button>
+        <button class="mini" data-d="0.1">+0.1</button>
+        <button class="mini" data-d="1">+1</button>
+      </div>
+      <div class="row">
+        <button class="mini" id="tapBtn">点拍校速</button>
+        <button class="mini" id="bpmFromSel">用所选曲 BPM</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- main -->
+<div id="main">
+  <aside id="libPanel">
+    <div class="lp-head">
+      <div class="lp-t">
+        <b>曲库</b>
+        <span id="libCount">0 首</span>
+      </div>
+      <input id="filter" placeholder="搜索曲名 / 流派…" autocomplete="off">
+      <div class="lp-tip">点曲即插入合拍 · 播放中自动排到下一小节</div>
+      <button class="btn" id="pickBtn" style="width:100%;justify-content:center;margin-top:8px">离线：指定曲库文件夹</button>
+    </div>
+    <div id="libList"></div>
+  </aside>
+
+  <section class="deck">
+    <div class="deck-head">
+      <span class="dt">合拍轨</span>
+      <span id="activeCount">0 / 6</span>
+      <span class="sp"></span>
+      <span class="hint" id="deckHint">所有轨道锁在同一条拍网格 · 播放中插轨会在小节边界进入</span>
+    </div>
+    <div id="cards"></div>
+  </section>
+</div>
+
+<!-- transport -->
+<footer id="tp">
+  <div class="tp-l">
+    <button id="playAll" title="播放 / 暂停（空格）">
+      <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
+    <div class="tp-time"><b id="tElapsed">0:00.0</b><span>/</span><b id="tTotal">0:00.0</b></div>
+    <div class="tp-beats">
+      <div id="beatDots"><i></i><i></i><i></i><i></i></div>
+      <span id="pulseState">已停止</span>
+    </div>
+  </div>
+
+  <div class="tp-c">
+    <div id="seekWrap" title="点击跳转到该小节">
+      <div id="seekTrack"><div id="seekFill"></div></div>
+      <div id="seekTicks"></div>
+    </div>
+    <div class="tp-sub">
+      <span id="gridState">拍网格 140.0 BPM · 4/4</span>
+      <span class="bar">｜</span>
+      <span class="tip">拖动时间轴可在小节处重排所有轨道</span>
+    </div>
+  </div>
+
+  <div class="tp-r">
+    <div class="grp">
+      <button class="btn" id="loopAll" title="整体循环">
+        <svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M7 21l-4-4 4-4M21 7H8a4 4 0 00-4 4M3 17h13a4 4 0 004-4"/></svg>
+        循环
+      </button>
+      <select id="presetSel" title="预设组合">
+        <option value="-1">预设…</option>
+        <option value="0">预设 A · 同拍</option>
+        <option value="1">预设 B · 主副</option>
+        <option value="2">预设 C · 快慢</option>
+      </select>
+    </div>
+    <div class="grp pr">
+      <div class="mvol"><span>主音量</span><input type="range" id="masterVol" min="0" max="1" step="0.01" value="0.9"></div>
+    </div>
+    <div class="grp">
+      <select id="wavSeg" title="导出长度">
+        <option value="30">导出 30s</option>
+        <option value="60" selected>导出 60s</option>
+        <option value="90">导出 90s</option>
+      </select>
+      <button class="btn" id="wavBtn">WAV</button>
+      <button class="btn rec" id="recBtn">录制</button>
+      <button class="btn" id="recStop" disabled>停止</button>
+      <button class="btn" id="stopAll">全停</button>
+      <button class="btn" id="clearAll">清空</button>
+    </div>
+  </div>
+</footer>
+
+<div id="overlay"><div class="box"><b id="ovT">正在处理</b><p id="ovP">请稍候…</p></div></div>
+<div id="toast"></div>
+<input type="file" id="pickDir" webkitdirectory directory multiple style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0">
+
+<script>
+var EMBEDDED_LIBRARY = {"version":2,"generated":"2026-12-27","mediaRoot":"library","notice":"原版 BGM 版权归 Riot Games，本地离线素材，仅个人非商用试听/混音练习。","seasons":[{"id":"S10","name":"强音争霸","sub":"官方原声带 · 29 首","note":"云顶之弈 S10 官方 OST（B站 BV12w411E7R2，含各羁绊/乐队原曲）","tracks":[{"index":1,"style":"主题曲","styleTag":"Remix Rumble","title":"Remix Rumble (Steve Aoki Remix)","file":"S10/01_主题曲_Remix Rumble (Steve Aoki Remix).mp3","bpm":100.0,"beatConf":11.549,"duration":218.0,"sizeMB":4.99,"color":"#ffffff","beatOffset":0.273,"barPhase":3},{"index":2,"style":"选秀","styleTag":"The Stage Is Set","title":"The Stage Is Set","file":"S10/02_选秀_The Stage Is Set.mp3","bpm":140.0,"beatConf":11.008,"duration":58.4,"sizeMB":1.34,"color":"#9aa4b2","beatOffset":0.284,"barPhase":2},{"index":3,"style":"基础","styleTag":"Follow the Music","title":"Follow the Music","file":"S10/03_基础_Follow the Music.mp3","bpm":140.0,"beatConf":6.834,"duration":205.0,"sizeMB":4.69,"color":"#9aa4b2","beatOffset":0.29,"barPhase":0},{"index":4,"style":"迪斯科","styleTag":"Disconauts","title":"Neon Nightlife","file":"S10/04_迪斯科_Neon Nightlife.mp3","bpm":140.0,"beatConf":12.159,"duration":204.4,"sizeMB":4.68,"color":"#ff62d0","beatOffset":0.29,"barPhase":1},{"index":5,"style":"电子舞曲","styleTag":"Tranceformer","title":"Pressure's on","file":"S10/05_电子舞曲_Pressure's on.mp3","bpm":120.0,"beatConf":8.365,"duration":172.7,"sizeMB":3.95,"color":"#7b5bff","beatOffset":0.447,"barPhase":3},{"index":6,"style":"真实伤害","styleTag":"True Damage","title":"Worldwide Hu$Tle","file":"S10/06_真实伤害_Worldwide HuSTle.mp3","bpm":90.0,"beatConf":11.879,"duration":167.5,"sizeMB":3.84,"color":"#31e0b0","beatOffset":0.29,"barPhase":3},{"index":7,"style":"乡村音乐","styleTag":"Desperado","title":"Dust and Grime","file":"S10/07_乡村音乐_Dust and Grime.mp3","bpm":140.0,"beatConf":9.194,"duration":206.6,"sizeMB":4.73,"color":"#c9a227","beatOffset":0.284,"barPhase":1},{"index":8,"style":"8比特","styleTag":"High-Score!","title":"Final Level","file":"S10/08_8比特_Final Level.mp3","bpm":120.0,"beatConf":9.482,"duration":159.1,"sizeMB":3.64,"color":"#5ad1ff","beatOffset":0.104,"barPhase":1},{"index":9,"style":"心之钢","styleTag":"Heartsteel","title":"No Chill","file":"S10/09_心之钢_No Chill.mp3","bpm":140.0,"beatConf":10.778,"duration":195.0,"sizeMB":4.47,"color":"#3d8bff","beatOffset":0.261,"barPhase":2},{"index":10,"style":"五杀摇滚","styleTag":"Pentakill","title":"Edge of Finality","file":"S10/10_五杀摇滚_Edge of Finality.mp3","bpm":90.0,"beatConf":11.144,"duration":163.1,"sizeMB":3.74,"color":"#e23b3b","beatOffset":0.377,"barPhase":1},{"index":11,"style":"K/DA","styleTag":"K/DA","title":"Out of Your League","file":"S10/11_K-DA_Out of Your League.mp3","bpm":120.0,"beatConf":10.58,"duration":162.6,"sizeMB":3.72,"color":"#b46bff","beatOffset":0.464,"barPhase":1},{"index":12,"style":"基础","styleTag":"Plan for the Moments","title":"Plan for the Moments","file":"S10/12_基础_Plan for the Moments.mp3","bpm":90.0,"beatConf":7.495,"duration":172.1,"sizeMB":3.94,"color":"#9aa4b2","beatOffset":0.29,"barPhase":0},{"index":13,"style":"高能流行","styleTag":"Glitterbomb","title":"XP.Gang","file":"S10/13_高能流行_XP.Gang.mp3","bpm":140.0,"beatConf":11.762,"duration":196.9,"sizeMB":4.51,"color":"#ff8ad6","beatOffset":0.296,"barPhase":2},{"index":14,"style":"迪斯科","styleTag":"Disconauts","title":"Slow Groovin","file":"S10/14_迪斯科_Slow Groovin.mp3","bpm":90.0,"beatConf":12.364,"duration":175.5,"sizeMB":4.02,"color":"#ff62d0","beatOffset":0.284,"barPhase":1},{"index":15,"style":"EMO","styleTag":"Big Sad","title":"Baroque Rejects","file":"S10/15_EMO_Baroque Rejects.mp3","bpm":140.0,"beatConf":10.122,"duration":206.0,"sizeMB":4.72,"color":"#8892b0","beatOffset":0.29,"barPhase":2},{"index":16,"style":"朋克","styleTag":"Anarchist","title":"No More Tears","file":"S10/16_朋克_No More Tears.mp3","bpm":90.0,"beatConf":13.133,"duration":168.8,"sizeMB":3.87,"color":"#ff5f1f","beatOffset":0.615,"barPhase":1},{"index":17,"style":"K/DA","styleTag":"K/DA","title":"Get Down, Get Down","file":"S10/17_K-DA_Get Down, Get Down.mp3","bpm":140.0,"beatConf":11.418,"duration":197.0,"sizeMB":4.51,"color":"#b46bff","beatOffset":0.308,"barPhase":2},{"index":18,"style":"8比特","styleTag":"High-Score!","title":"Pixel Power-Up","file":"S10/18_8比特_Pixel Power-Up.mp3","bpm":140.0,"beatConf":11.203,"duration":197.0,"sizeMB":4.51,"color":"#5ad1ff","beatOffset":0.284,"barPhase":3},{"index":19,"style":"乡村音乐","styleTag":"Desperado","title":"Duel Come Dawn","file":"S10/19_乡村音乐_Duel Come Dawn.mp3","bpm":90.0,"beatConf":8.806,"duration":161.0,"sizeMB":3.69,"color":"#c9a227","beatOffset":0.354,"barPhase":1},{"index":20,"style":"电子舞曲","styleTag":"Tranceformer","title":"Midnight Muse","file":"S10/20_电子舞曲_Midnight Muse.mp3","bpm":140.0,"beatConf":10.825,"duration":197.9,"sizeMB":4.53,"color":"#7b5bff","beatOffset":0.296,"barPhase":2},{"index":21,"style":"心之钢","styleTag":"Heartsteel","title":"Doing Too Much","file":"S10/21_心之钢_Doing Too Much.mp3","bpm":120.0,"beatConf":7.67,"duration":167.0,"sizeMB":3.82,"color":"#3d8bff","beatOffset":0.284,"barPhase":0},{"index":22,"style":"朋克","styleTag":"Anarchist","title":"The Anthem of Misfits","file":"S10/22_朋克_The Anthem of Misfits.mp3","bpm":140.0,"beatConf":10.375,"duration":195.5,"sizeMB":4.48,"color":"#ff5f1f","beatOffset":0.279,"barPhase":2},{"index":23,"style":"真实伤害","styleTag":"True Damage","title":"Turn It Up","file":"S10/23_真实伤害_Turn It Up.mp3","bpm":140.0,"beatConf":12.447,"duration":201.7,"sizeMB":4.62,"color":"#31e0b0","beatOffset":0.29,"barPhase":2},{"index":24,"style":"高能流行","styleTag":"Glitterbomb","title":"Hyperrrcarry","file":"S10/24_高能流行_Hyperrrcarry.mp3","bpm":120.0,"beatConf":10.297,"duration":170.0,"sizeMB":3.89,"color":"#ff8ad6","beatOffset":0.273,"barPhase":0},{"index":25,"style":"EMO","styleTag":"Big Sad","title":"Low Rollers","file":"S10/25_EMO_Low Rollers.mp3","bpm":90.0,"beatConf":19.739,"duration":176.0,"sizeMB":4.03,"color":"#8892b0","beatOffset":0.267,"barPhase":1},{"index":26,"style":"五杀摇滚","styleTag":"Pentakill","title":"The Collector of Souls","file":"S10/26_五杀摇滚_The Collector of Souls.mp3","bpm":140.0,"beatConf":9.996,"duration":200.0,"sizeMB":4.58,"color":"#e23b3b","beatOffset":0.308,"barPhase":2},{"index":27,"style":"爵士乐","styleTag":"Sax","title":"Attack of the Sax","file":"S10/27_爵士乐_Attack of the Sax.mp3","bpm":140.0,"beatConf":11.805,"duration":205.2,"sizeMB":4.7,"color":"#ffb347","beatOffset":0.064,"barPhase":2},{"index":28,"style":"管弦","styleTag":"Orchestral","title":"Orchestrated Chaos","file":"S10/28_管弦_Orchestrated Chaos.mp3","bpm":90.0,"beatConf":9.299,"duration":172.8,"sizeMB":3.96,"color":"#d8c39a","beatOffset":0.261,"barPhase":3},{"index":29,"style":"主题曲","styleTag":"Remix Rumble","title":"Remix Rumble","file":"S10/29_主题曲_Remix Rumble.mp3","bpm":100.0,"beatConf":10.442,"duration":219.7,"sizeMB":5.03,"color":"#ffffff","beatOffset":0.551,"barPhase":2}]},{"id":"S19","name":"棱彩音乐盛典","sub":"官方原声带 · Prismatic Tour","note":"官方 OST 46 首，按羁绊/风格成对收录（选秀与基础曲各 1 首）","tracks":[{"index":1,"style":"选秀","styleTag":"Carousel","title":"Pixel Slide","file":"S19/01_选秀_Pixel Slide.mp3","bpm":94.0,"beatConf":14.547,"duration":52.2,"sizeMB":0.8,"color":"#9aa4b2","beatOffset":0.075,"barPhase":3},{"index":2,"style":"基础","styleTag":"Base","title":"Prismatic Tour","file":"S19/02_基础_Prismatic Tour.mp3","bpm":94.0,"beatConf":12.891,"duration":174.4,"sizeMB":2.66,"color":"#9aa4b2","beatOffset":0.122,"barPhase":2},{"index":3,"style":"古典","styleTag":"Classical","title":"Bold Expedition","file":"S19/03_古典_Bold Expedition.mp3","bpm":94.0,"beatConf":3.629,"duration":152.0,"sizeMB":2.32,"color":"#d8c39a","beatOffset":0.308,"barPhase":1},{"index":4,"style":"古典","styleTag":"Classical","title":"Violence of the Violin","file":"S19/04_古典_Violence of the Violin.mp3","bpm":124.0,"beatConf":2.957,"duration":155.5,"sizeMB":2.37,"color":"#d8c39a","beatOffset":0.383,"barPhase":1},{"index":5,"style":"爵士","styleTag":"Jazz","title":"A Class Act","file":"S19/05_爵士_A Class Act.mp3","bpm":188.0,"beatConf":4.474,"duration":155.5,"sizeMB":2.37,"color":"#ffb347","beatOffset":0.296,"barPhase":0},{"index":6,"style":"爵士","styleTag":"Jazz","title":"Make It Snappy","file":"S19/06_爵士_Make It Snappy.mp3","bpm":125.0,"beatConf":1.47,"duration":154.8,"sizeMB":2.36,"color":"#ffb347","beatOffset":0.232,"barPhase":1},{"index":7,"style":"爵士舞台","styleTag":"Jammin’ Jazz Ensemble Arena","title":"Smooth 'n' Snazzy","file":"S19/07_爵士舞台_Smooth 'n' Snazzy.mp3","bpm":115.0,"beatConf":6.853,"duration":194.3,"sizeMB":2.97,"color":"#ffcf70","beatOffset":0.226,"barPhase":2},{"index":8,"style":"爵士舞台","styleTag":"Jammin’ Jazz Ensemble Arena","title":"Synergistic Swing","file":"S19/08_爵士舞台_Synergistic Swing.mp3","bpm":91.0,"beatConf":1.57,"duration":205.4,"sizeMB":3.14,"color":"#ffcf70","beatOffset":0.168,"barPhase":3},{"index":9,"style":"恶魔视界","styleTag":"Demonvision","title":"Grind It Down","file":"S19/09_恶魔视界_Grind It Down.mp3","bpm":94.0,"beatConf":9.321,"duration":152.5,"sizeMB":2.33,"color":"#a33bd1","beatOffset":0.128,"barPhase":3},{"index":10,"style":"恶魔视界","styleTag":"Demonvision","title":"Demonvision Quest","file":"S19/10_恶魔视界_Demonvision Quest.mp3","bpm":124.0,"beatConf":10.953,"duration":155.0,"sizeMB":2.37,"color":"#a33bd1","beatOffset":0.447,"barPhase":2},{"index":11,"style":"五杀摇滚","styleTag":"Pentakill","title":"Come Forth, Let Us Do Battle","file":"S19/11_五杀摇滚_Come Forth, Let Us Do Battle.mp3","bpm":94.0,"beatConf":11.274,"duration":153.4,"sizeMB":2.34,"color":"#e23b3b","beatOffset":0.128,"barPhase":3},{"index":12,"style":"五杀摇滚","styleTag":"Pentakill","title":"Fight for Glory","file":"S19/12_五杀摇滚_Fight for Glory.mp3","bpm":124.0,"beatConf":12.16,"duration":155.3,"sizeMB":2.37,"color":"#e23b3b","beatOffset":0.418,"barPhase":2},{"index":13,"style":"迪斯科","styleTag":"Disco","title":"Galaxy Groove","file":"S19/13_迪斯科_Galaxy Groove.mp3","bpm":94.0,"beatConf":12.765,"duration":148.4,"sizeMB":2.27,"color":"#ff62d0","beatOffset":0.284,"barPhase":0},{"index":14,"style":"迪斯科","styleTag":"Disco","title":"Spin That Disco Ball","file":"S19/14_迪斯科_Spin That Disco Ball.mp3","bpm":124.0,"beatConf":12.559,"duration":154.3,"sizeMB":2.36,"color":"#ff62d0","beatOffset":0.447,"barPhase":1},{"index":15,"style":"国风","styleTag":"Guo Feng","title":"Words in the Sky","file":"S19/15_国风_Words in the Sky.mp3","bpm":125.0,"beatConf":1.622,"duration":151.5,"sizeMB":2.31,"color":"#e05a5a","beatOffset":0.238,"barPhase":1},{"index":16,"style":"国风","styleTag":"Guo Feng","title":"Poetic Pursuit","file":"S19/16_国风_Poetic Pursuit.mp3","bpm":124.0,"beatConf":5.2,"duration":156.3,"sizeMB":2.39,"color":"#e05a5a","beatOffset":0.441,"barPhase":3},{"index":17,"style":"心之钢","styleTag":"HEARTSTEEL","title":"You Feel Me?","file":"S19/17_心之钢_You Feel Me.mp3","bpm":94.0,"beatConf":10.689,"duration":148.1,"sizeMB":2.26,"color":"#3d8bff","beatOffset":0.279,"barPhase":1},{"index":18,"style":"心之钢","styleTag":"HEARTSTEEL","title":"HEARTSTEEL Hype Up","file":"S19/18_心之钢_HEARTSTEEL Hype Up.mp3","bpm":124.0,"beatConf":10.513,"duration":158.7,"sizeMB":2.42,"color":"#3d8bff","beatOffset":0.447,"barPhase":2},{"index":19,"style":"离子火花","styleTag":"Ionic Spark","title":"Light Up the Sky","file":"S19/19_离子火花_Light Up the Sky.mp3","bpm":94.0,"beatConf":11.942,"duration":148.9,"sizeMB":2.27,"color":"#ffd43b","beatOffset":0.464,"barPhase":3},{"index":20,"style":"离子火花","styleTag":"Ionic Spark","title":"Ionic Evolution","file":"S19/20_离子火花_Ionic Evolution.mp3","bpm":124.0,"beatConf":12.949,"duration":154.6,"sizeMB":2.36,"color":"#ffd43b","beatOffset":0.47,"barPhase":2},{"index":21,"style":"KDA","styleTag":"K/DA","title":"Girlie-pop-pop","file":"S19/21_KDA_Girlie-pop-pop.mp3","bpm":94.0,"beatConf":16.805,"duration":153.8,"sizeMB":2.35,"color":"#b46bff","beatOffset":0.569,"barPhase":1},{"index":22,"style":"KDA","styleTag":"K/DA","title":"Encore! Encore!","file":"S19/22_KDA_Encore! Encore!.mp3","bpm":124.0,"beatConf":11.383,"duration":155.2,"sizeMB":2.37,"color":"#b46bff","beatOffset":0.337,"barPhase":1},{"index":23,"style":"哥特","styleTag":"Goth","title":"Riot Grrl","file":"S19/23_哥特_Riot Grrl.mp3","bpm":94.0,"beatConf":9.043,"duration":151.0,"sizeMB":2.31,"color":"#7a5aa8","beatOffset":0.511,"barPhase":3},{"index":24,"style":"哥特","styleTag":"Goth","title":"Grunge and Guitar","file":"S19/24_哥特_Grunge and Guitar.mp3","bpm":124.0,"beatConf":9.539,"duration":155.0,"sizeMB":2.37,"color":"#7a5aa8","beatOffset":0.395,"barPhase":3},{"index":25,"style":"真实伤害","styleTag":"True Damage","title":"Rewind","file":"S19/25_真实伤害_Rewind.mp3","bpm":94.0,"beatConf":15.758,"duration":150.2,"sizeMB":2.29,"color":"#31e0b0","beatOffset":0.226,"barPhase":0},{"index":26,"style":"真实伤害","styleTag":"True Damage","title":"Off the Record","file":"S19/26_真实伤害_Off the Record.mp3","bpm":124.0,"beatConf":12.836,"duration":152.8,"sizeMB":2.33,"color":"#31e0b0","beatOffset":0.273,"barPhase":2},{"index":27,"style":"DJ娑娜","styleTag":"DJ Sona","title":"One More Match","file":"S19/27_DJ娑娜_One More Match.mp3","bpm":94.0,"beatConf":9.499,"duration":150.3,"sizeMB":2.29,"color":"#00d4ff","beatOffset":0.279,"barPhase":3},{"index":28,"style":"DJ娑娜","styleTag":"DJ Sona","title":"Soaring Soundwaves","file":"S19/28_DJ娑娜_Soaring Soundwaves.mp3","bpm":124.0,"beatConf":9.89,"duration":154.9,"sizeMB":2.36,"color":"#00d4ff","beatOffset":0.273,"barPhase":2},{"index":29,"style":"电子舞曲","styleTag":"EDM","title":"COMMAND: DIGITIZE","file":"S19/29_电子舞曲_COMMAND DIGITIZE.mp3","bpm":94.0,"beatConf":12.034,"duration":150.2,"sizeMB":2.29,"color":"#7b5bff","beatOffset":0.441,"barPhase":0},{"index":30,"style":"电子舞曲","styleTag":"EDM","title":"COMMAND: JAM_ON","file":"S19/30_电子舞曲_COMMAND JAM_ON.mp3","bpm":124.0,"beatConf":9.678,"duration":154.9,"sizeMB":2.36,"color":"#7b5bff","beatOffset":0.041,"barPhase":1},{"index":31,"style":"8比特","styleTag":"8bit","title":"Beep Boop","file":"S19/31_8比特_Beep Boop.mp3","bpm":94.0,"beatConf":11.112,"duration":148.2,"sizeMB":2.26,"color":"#5ad1ff","beatOffset":0.557,"barPhase":3},{"index":32,"style":"8比特","styleTag":"8bit","title":"Coin Op and Ready to Go","file":"S19/32_8比特_Coin Op and Ready to Go.mp3","bpm":124.0,"beatConf":12.141,"duration":153.0,"sizeMB":2.34,"color":"#5ad1ff","beatOffset":0.046,"barPhase":3},{"index":33,"style":"闪爆","styleTag":"Glitterbomb","title":"g2g, bbs","file":"S19/33_闪爆_g2g, bbs.mp3","bpm":94.0,"beatConf":9.113,"duration":151.4,"sizeMB":2.31,"color":"#ff8ad6","beatOffset":0.377,"barPhase":2},{"index":34,"style":"闪爆","styleTag":"Glitterbomb","title":"glitter on the floor","file":"S19/34_闪爆_glitter on the floor.mp3","bpm":124.0,"beatConf":10.041,"duration":153.4,"sizeMB":2.34,"color":"#ff8ad6","beatOffset":0.203,"barPhase":1},{"index":35,"style":"马里亚奇","styleTag":"Mariachi","title":"Los Jaguares","file":"S19/35_马里亚奇_Los Jaguares.mp3","bpm":94.0,"beatConf":4.409,"duration":149.5,"sizeMB":2.28,"color":"#ff9f43","beatOffset":0.099,"barPhase":1},{"index":36,"style":"马里亚奇","styleTag":"Mariachi","title":"La Gloria","file":"S19/36_马里亚奇_La Gloria.mp3","bpm":124.0,"beatConf":4.703,"duration":152.8,"sizeMB":2.33,"color":"#ff9f43","beatOffset":0.453,"barPhase":3},{"index":37,"style":"探戈","styleTag":"Tango","title":"Twisted Tango","file":"S19/37_探戈_Twisted Tango.mp3","bpm":94.0,"beatConf":7.631,"duration":151.3,"sizeMB":2.31,"color":"#c0392b","beatOffset":0.604,"barPhase":3},{"index":38,"style":"探戈","styleTag":"Tango","title":"Dance of the Four Queens","file":"S19/38_探戈_Dance of the Four Queens.mp3","bpm":124.0,"beatConf":7.103,"duration":153.4,"sizeMB":2.34,"color":"#c0392b","beatOffset":0.11,"barPhase":0},{"index":39,"style":"节奏布鲁斯","styleTag":"R&B","title":"Charismatic Carry","file":"S19/39_节奏布鲁斯_Charismatic Carry.mp3","bpm":94.0,"beatConf":10.693,"duration":149.9,"sizeMB":2.29,"color":"#f0a6c8","beatOffset":0.604,"barPhase":1},{"index":40,"style":"节奏布鲁斯","styleTag":"R&B","title":"With All My Heart","file":"S19/40_节奏布鲁斯_With All My Heart.mp3","bpm":124.0,"beatConf":16.305,"duration":154.9,"sizeMB":2.36,"color":"#f0a6c8","beatOffset":0.47,"barPhase":1},{"index":41,"style":"病态节拍","styleTag":"Illbeats","title":"Boomwave","file":"S19/41_病态节拍_Boomwave.mp3","bpm":94.0,"beatConf":13.543,"duration":150.4,"sizeMB":2.3,"color":"#8fd14f","beatOffset":0.424,"barPhase":0},{"index":42,"style":"病态节拍","styleTag":"Illbeats","title":"Bassquake","file":"S19/42_病态节拍_Bassquake.mp3","bpm":124.0,"beatConf":10.157,"duration":154.6,"sizeMB":2.36,"color":"#8fd14f","beatOffset":0.012,"barPhase":3},{"index":43,"style":"海滩流行","styleTag":"Beach Pop","title":"Bubble-Up!","file":"S19/43_海滩流行_Bubble-Up!.mp3","bpm":94.0,"beatConf":11.878,"duration":151.8,"sizeMB":2.32,"color":"#4fd6d6","beatOffset":0.534,"barPhase":1},{"index":44,"style":"海滩流行","styleTag":"Beach Pop","title":"OK, Shore","file":"S19/44_海滩流行_OK, Shore.mp3","bpm":124.0,"beatConf":8.975,"duration":158.1,"sizeMB":2.41,"color":"#4fd6d6","beatOffset":0.145,"barPhase":0},{"index":45,"style":"巨兽乐团","styleTag":"One Monster Band","title":"Baron Shuffle","file":"S19/45_巨兽乐团_Baron Shuffle.mp3","bpm":94.0,"beatConf":18.076,"duration":115.9,"sizeMB":1.77,"color":"#6bcf20","beatOffset":0.598,"barPhase":3},{"index":46,"style":"巨兽乐团","styleTag":"One Monster Band","title":"Nashor's Notation","file":"S19/46_巨兽乐团_Nashor's Notation.mp3","bpm":124.0,"beatConf":14.998,"duration":79.4,"sizeMB":1.21,"color":"#6bcf20","beatOffset":0.035,"barPhase":1}]}],"beatAnalyzedAt":"2026-12-27","beatVersion":"acf-v3"};
+var EMBEDDED_WAVES = {"S10/1":"CBATFRQVFRIXFhgUFhgUFBgWGBcXFRUWFRQYNj49QUVCQ0FBQkNCQEE/PkFFRERDQEJDQURFSEdHRkRFRkRAQ0BDREhIRkdDRkVAQkNDOhxCPj0+QkNDP0FAQD9BQTo9O0FDQUJAQENAQkNCQkA+Pjo6Ojc6NTg6OT04ODQzNzM1MTIxJmFfV2BYWl5HVTtZUVZfXVxgWFxaU1A/W0xRXVlcX1leVlxNRFZAXF1ZX1teXFRbRVJSR1lPXmBcX15dW11cW15dXVRXVllaW1pkWlpiUjlVX11bXVxbW1laXVxbWVVUVVdXWF1dVl9cOjtAQT8/PT09Ozo5Ozk8Ozs9PD07Ozo5Ojg3OTg5Njg2NzgzNzI5Njc3Nzo1NzM3OjU2MzAoUlhdW1pbU1tJS1VEWFxaX1ldW1ddQVVSS1hPXl5ZXVhaXkpUQVdRVl9cW19VXVpSUzlbSk9TQEI8PTo3MjIwOzI1PTg0Ojw6MzM1Mzg7O0hRUE5NUUBNTkJOTEtRUU5EUVFHSlFIT05OUkY9PTg5MjI8Ozs0Nig0Qjo/OTksPzw+OjcwMkA9Ozw+PDg9Ozg+Ozs8PT06Pz07PTo7PDYsW1BKXk5aVVFaS1xXPVVMXFpRXUxRT1BeT09WSVNRWFdOVVZUW0xSS01bTFtVUVktW1hPVzNeXVdeWVteUFZFWlNNW1tZXlNZW1ZUQVxNUVxYXF5XXFZeUUlYR1hYWF5ZWlpSX0pTVEtZR0JDQDk3NjEvNjY3NzM2MTc2MTUzKTZAMS4xHA0JBgQDAgIBAQEAAAAAAAAA","S10/2":"AAAAAwYICgwOEBIUFhgZHh4hJCcyZCYhJSksMDc6PUVGSktERDQpHSsXHiwoFiwiGysdPGMlDjFeQB0fMyguOTpAR01LSkpIQiooIB4aMSEZLyEfKCUcIBYuElNUHB4yKiwxQDxDR0VLT0pOPS8qKSkjLjApLDYyLDYxMDEyQV1IQD9APT1BRUJCQkJcQUNCRUlKTElLSkpHRURJUFJTT01MYURcQD48PUE+NzZAPVlMRTkzOTY5NV8+ODlAOTo3QFwuLyxaW05NTUxOS0dEODpBVVFIRElFQkIzWkc6Oj06R05OQzo5P1JSQjs/PDs8PkI+R0NMVkI+P0VEVlNIPD45N0I9RDhcTjtBSlFBQj1AMTgzSlIxOTU+Nj1CWUtGQkNBRUtJXkdGSEpIRkZBU0lOTFdHS01RVEVDQFVIQEFKVUE8NWBRUFBPQTw7QFg6Pz1UTD88PUJLXVFMRkZRVk9LTE1TUF9TTldTUFRWQD4/WTxSRUhXLywoKSwsKS4rJygoJyQmJSQkJSAhJCUgIiIfISAmJCIlIyoeMCwmICEiHSIcIx0iGyYkJSEiHR8kIyEdHhwdIiEdIRsZIBkjHRsXGx8aGRkeFxsbGhkXFhUdGhYYGhkVFBMTFQ8SEBEREBUVFRUSFBMVFxgbGBgXGBcZGhkaGBgZGhkaGxoVGBUVFxQVFhQTEBAQDQwLDAwKCgkICQcHBwcGBQYFBQQEBAQDAwMDAgICAgICAgICAQEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","S10/3":"DhgRERMPEgsNCgkJCQkKCA8NGBsnS0M9ODQoIycpKUhFPjk2LCwsLTZLRT45MiciJScoRjswKC4oHxwdHk9KRDk3LScoKSlMSkM8RjkvLSk9S0pGPzgsJCcsLz4/OC00NDotJDBHSUY/Oi0iJihLSktEP0hAMytCPU1OTEA6MS8uLzM+Pzc9TEQ6Nj9VRE9RSEQ8Ny8nK0lRSEU6MisuOyxUZDtRQEo9MTk1WFhMR05IO0NGR0AfHRkhFBMPFSMtICoqLSIYQ0E+SFBINUhIQzRSQk9IOTs+SDswM0RLUEk9SElGPEhIQjVBQzxMPjE6Rz9ORz9ITUVAP0ZUUkk/PUM7Qz1XWFFLRVBMSD8+SlVIPEhKSUE1NlBBUEg+OzQlJikrNDs1KCYeJRgaFTYyNh0UKEEjJy1CSTs5NS4pIyMiITkpHiQoSTZLNStEQD8iHhwaGRMyNzglITc+MyogIUVEPzgtIyQpLDxCPz4lOkI3Q0ZZSVJaRU08PD4zOUxRTkFDODw5S1dZW01QTUZCP0NHTkVEU0tJSElLRVBORTlLR0FHSkg7PkpKSD8+RUBLT0pMQUA0KkNIUj83NThGRUBETkZHS0c2SUlFPERFX1BEUkNFP0dBRU1LRjdHSUU9RkxZUUZIUkxDN09EQ05JQz01KygyN0FJR0FAQT05VEZKSj87OEU/SE1RUlRLR0NBOEJAM09VQTcxRkNBVFFRSkFCQT5ENjQ5QFNFOj5JRTArLz1ZT0dFS0k+QUpaXE1EPTQzKSwuLi0pIhwYFxYVExINBwIAAAAA","S10/4":"AAEBAgMGBggMERQaGBgaFxUfSEpPLzAvMiwtMTAuLiwwLzAxLC4vKisvMjItLjAxLi0vLzEtLy1CQ1tYSVNEQ09LT0hIUUlWR0BUS1xGPlJIXUk+U0lSRkBaRVhIQVVIXEpPX1JgST9TRlBHRFRGVktJWENVTEtWTVdKS1JGUExNU0hTT0hTTFNQTFpRWFFMUUxOVE1STlVTSVFHSFVKUlJQVklTTE5TSk9HTFdQUVFVVlFVUVM1JSEiHx8oIigqJCYrHyQoKFk9IFNSWFVLVk1YUVFZV09ZUVdRTllaWExPVkdXTkxUVFlUUVdPXVBOVVM1OUVZR1lPU1hUV1VLW1BZUktXVlJRVVlIU09NV05XWE1cSFFPUFpQPy0tLConJSczXEtVQldNRlFGWEhNUkBaSUdZS1xSTlxBWEhSVkZcR0ZYR1VMTFZOWltFV0NXS0VWR1hLSlxJVElGWEhQT0tTR1BMSFFNUEpOV0VUU1ROQUdQQFZMSlBRUU1JVlBYSkpTTlBLR1lRWlBJVE1YSkpZTlRNTVhPWFVQU1JYUFBaTVhQWFlPXFZPXFRZVVBXVE5QU1tKUFBWWU5VVVFWWFVUUVpNTFZRVVRJU1lbTk5bSlVSTVVMV1dCVVFWT0JXUFpPUVhQVFBFWVpZUkgyNTQzMCsmKSUtWE5SUUtVTFNPU1pLUk9QU05UUlNaTE5OTVNPTlFRXUtKUk1VTklUUlJOTVRNVFBOV0xbTkZXS1dLQ1lKXFFGVkZWTkhYUVZMSFdGXFlVWFFdXGRKHAgDAgEAAAAAAAAA","S10/5":"AA4RERALCwsICBEXFRQSFxcWFhUYFhYRExAPDRATFxcYGB8qKzFNRDElO05FLCtFMDlBOS81NTM9NDEoJCMcMTMwOy87Ny0nLzU5QTU3MCguTVE2QTEvJygnMDVBO0IyMjU3MS9EM0pANz0yPzlLOEE4Nh0bNzgcMEw3QjY4Pzo2MDw7OxsyPzQtGj9FO0I2PT82Nzk7NDQgGDkyMSk6ODc8ND02PTM1OjwvNT06MyI4OjY0NDUzMygtQVFVW05aT1dSVFNKVEhRTVBSV0xGTkxLUEhQRFBNUFNNVklLTFJDQU09TkJGS0ZLRU9CSUxIUVFMR01MS1BGUUFSTk9SS1VFTFFORzFFNUpCMUYzTDM/QUVHOklNSjpBSUJKL0QyQ08yRjBJNjtLS0kvRTdJSC5HKlQ0PUJJTThDRk5OOSk/RD85Jzk+PD87Njs2KTg3RjIyJzQvLzQ1PC40MjA+I0lJRz0uPk86Nyw6PTo7PTgxPDZDNzsvKys0LS41QCw4Qjg7LTI+Ojc2Ixs6MzIqOjg4OzY/OD00ODo9MDY9PDYjNzg2NDU1NDMrLUFQVFpOWk5WUlVTSlRIUUxPUlVMRk9LTFBJUERQTVBSTVVJS0xRQkFNPk9BR0tHSkRPQklMSFFRS0ZNS0pPRlBAUk1PUUxVQ01QS05RWExVT1VQUldNVERWUWFdUUlES0ZKTUVPP09IW1hUWVJkUVtGRk1DTENKSkZNSVJKUVBNU0tYU1tRWVlSWE9XUlNMQ00/SEhIGBYSDw0LCQgGBQQDAwIBAQAAAAAAAAAA","S10/6":"AAIHCQkKBQsJCgYHDgsRCgoPDhEGDhUREQkXFBMPDRoSFw4YHxIWR0JBQD5ELCA+LDUYExI7I0xEPUtAQT9ARSwhPQ9MQjw4QzdBMEtNQ0VDQUcwJz4bPRQUEzAzRT46TENEQkJHMSc+HEpBPjgzPktNSURKUU5RQFRSUUlJVE9LNE5VSU47TVNMTkJRUk9OQVVSTDxHVUxRMkxVR1JJUFFHVEVNSUlQSE9FTElMVkJTSU5TSVlETk1VW05aTSAiUmNeVmJWYllXWVtfV1pZWV9SUVBUVVVTVlJUUlJbYFpaWltfVFtXYmJSYVtbXVFZWV9YWVxXX1lTUFFVUVFSTFRPT1RgWVhfVl1ZWlpeZFhcXFxhVFlQVVVUU1VTVldSS1BXS09LUVFLU2BbV19UXlhYWVxkWVpeW2NYVVdjYlVhXVtaGjE4IRkVOx4PPR09FhUSFD4VPhMSPhcVFjcoEDonPRkXERQ+GT9BSkpCQ0NFPCk0MTsdFxESPi5INEJMQ0FBPkMqHz06RkE7NkMyUUpCRVNMTExMWEJRSUpORVJISkhKU0VSS01OSldHVUpMVExYVFdWLyFAYmRRYV1bYFZYWV9ZWF5VXlhST1FVV1FQV1RWTlhgWlpeVl9XW1lcY1haXlljT1lWX1xWXlhbWVhSTlNXTVFNVFNOUF5eVV5ZWVtZWF9gXGJcX15dX1thVVhcW2NaYFxSUk5WUFNQUVZTWlNdVlhaWFlZUVRNV0tRT1BVUVtXWFtSX1hbVFpdWV1TWlRYV1ZRTFVRTE5MT1JEAAAAAAAA","S10/7":"AwwWF0MzGRcVSCUaHR9DLhsZGEwhEBYVRigZFiZFIhkcIEYoHR0zURwRPDZVPz03V2A2Ny02VDw6MFlgNTQ7QVdBPzpaXDk4MTVWNjQuWlwvM0JZXT49NV1aODczNlY6ODBeWzc3QDxXPT03XFE6OC01VzY2OlxNMDE6VlU/SkM+Sz5NRz5RSU5JRE5DS0dGTEhNRkNPSFBFQ1BRUk1DUkxVTlM6LSYjIyMhHyQiIiIfHyIjTFZWTlI+SjJVUjlHOUpSPUo1Wk9ARz1LUj9JMV1PPUg8T1FASDddSjpVU1NHP0owYkU8STtWSkNKOmFHPVdJU0k+Ry9kQz1HP1hAP0g9XU5LXEdYQT4yLikhGBUQWkUvJ0FiJBkYLVkyLyhDYiEbFB9aOTkwSFokGyMtWzw7M0NVJyMiIlc9SzBJWyw/JjJaPEYtUFQnPiQbWEBJNUpSIj8kLVg7RzNMUyg/IyBaNEE6Oko6QEJETkVMQDxHOkhGQUk/Sj48RzlIRD5UPkpOSllRVlRSV0BKNlBWPUg8QllCTDhQVT1JPEFVQ0g3VlI/RkBMUEFLPFVKVklTSVFCSTlXSkBIQExOQ0g/WU1CSUBOTERIO1xMQEhDVEpESTlXSFBLRFRBNzNCRVFcVE9URURLUFA8Okc/UEA/STtSO1BVRFNDRlFBUzs4SkZSQUZSQVE7OlJSUkJCSj1TPD9DP1ZBSkZLVztCREdWREtETlo8RT9IV0VOP1BYNkRLSldBQj43MjIwJx0XExERDgwLCggHBQQDAwICAQEBAQAAAAAAAAAA","S10/8":"AE4uVTxQRkRDQUdLD0oZRw4KS0JPVDVOLVQ6QEJCPFQ9TTJOPzw8PTlQNU4tTDo6PD8+VBxKEUkQQVlGSlExTjRNNzg3OTdRO002STZIQk05Vz1KM001ODk6OFI/SjhLPDRNOD9jNko9Szs2OTg2UDxKQUpHTV9FVkdESUFIPzg6PFFbR0g7RTU4S1JRQklCQEZCOTg7PUFPR0pHOE9CQFMyV0xPVlVPSFFXV1FMU1RVUE9SUVhOR05TUk9OTlFWT0xNUllNTVNTV1FRSVNZTVVFVltOTUtVVE9WTlJRT0tGVlNSS0VVVFFKRVZST0pTVk9VT01aU1lLRVlNXERAVUlTUUxSSldFRVBHV0RGTUtYSVBQTldIV1FUVlNQUlRVUlBSS1A5NzFPQUkVGhU8SkM3RzYtLjEzRkQDAgICAQwdUV1LPEREOzAyMi8+TDJIQTwqKiwuKlAqTj8/LC4wMT9JCQIBAQFIYVhTTjZMLE4wKyssLVMvTSVNLUs2SklJPVI1Tzw6P0RAVD1NME4/QVJBT1pATz9PQkJBQkFXTklMTkpFUEBLTE5WV0RcSk5XVFlJTFdQWE9WU05aRUxRTFlDU1VPVklXVFBWSVhQUldQUkhZV01WTV9VTkxOV1BUVUxVUk1KSFZQTk1QWE1SR05WT1RPTlFSVVBRVFNSTVZUVVRNU1ZTUE5VVFZOSEpSU0xMRVFXS0RCTlNKR09PVFBLUFBVTFBFU1VMS0ZVU09PRlVTPlZUUlBWYWRjTlVRUVlRVEpOWFNTU1UqFg4IBQMBAAAAAAAA","S10/9":"GCQkKBUZIyQpKCwoHRgqDB0nJyUwGyMjKSEeJSotLC8vIyovICkwLD5CQVFOSygrHUE8PThMMks/KSY/NzNLOlNTSjMpHT88PTlJMkw/J0JWJ0M7SFhTREdFPkpGRElLTllFP0RGQElGT15SREhCQkhHPk5BVllFPFg4KSkpKVZJRV49UlJHWkdGXUVYTERcREZdP1NQV1dUT1dZVlJUXVhUVF9aSEdGRikyLzQuKiYeLS8rLDQ2MDc1MkJET1dUUVhTVVJVX0VIXUVcSmFGX1dRSExbSl1JXE1YX0VHWUZaTl5HQ0VFR1VeRV9IYEhKYUxKWFBXUkhJW1NZSEtgRV5GS0lhXExJWEtWUklIV1BbR1ZbOFo1WjdZOGRITD1MPkw5TjhMUi1SKlIuUS1SL1ExREhDSEVGRkRJWDBRL1AsUDEvN0VISFhUSz9EQkhKRUpaS0tIQkRKR0FNPVlXST1FOk1IR0lYQ1VGNlsuKSYmLF5BUlJEXEdIXUhYTEZdREZbQ1hOQFtVTlRZVVJSXFdUUl1ZVFVdRVVIW19HXUteRUdXUkdMWUxaSkdRV19HSltLW01ERlxWVEhJWkdeSElNW11HTGBOWFJaUUtVWktMXkdeSUxIXV1OSltQV1NISVtWW0tLWUdeSUdIXVpMQ1NRVFBUUlNOYFhXXUpdTV9JTFtSS1NXUVpKTFRXYEpNXkpaTEpNX1ZTTUtXTFtJTFFYXUlMWE5YT1xPS1ZYTExdSV1ITE1eW01MWlBWUUlKXVRZSUxaR2BHSUVdWkxHRhcBAAAAAAAA","S10/10":"AE1cVVBPTllHUU9ZUFRUU1dJSltLVlZdU1pZUUhJRV1SUlRQVVVWWVZJU1JSWltPU0xMTltETFNcXE1VXFVdRE1WXFNVUlVNV1RKW1ZcT1haT0pEWFVYUVBTT09IVWRDUFlfWFJTRUdZTkVNPVFSVkdkV1lRVVxbTFJAU1NYUVBNWUlOT2FRVFtYS1RQR0BZRlBQU0xSV1xdXkdOU01QV1NgV1RVV1xVVVNbWlRWUFheVVJKW19TWVVWW1VeWlJcWVhUWVpeUFdYUFtTUllUWlZRW1pRVFVbVVJSV15XV1JZXFZYT1JWUlddXlpKW0NNTlRXRFBGV1NETEtSUUVPSlZKUU5WSEZUU05TTFlMUkxKVlRUWUtMT1BQUU1RUU1NSUhNSVRCR0JMO0s+PDxETklUVT1OR0lKWFdGUFRJTUZKP09HQllLSEJAPz9IQT5VREtAPDZEUUhRTT1OQ1ROVFJTUFVJU0ZLSUJOT05KRkxGTFJXTFxRXFpWXmJaUUpUWlNTWElcXVtbTl1PT11RXV9TWlFSUldPVEhbWE9UV1ddX09bWVdaWFxgWVVTXFdVV1VdWltQWl5VXFRcXFtbWVlXVmBTWFlaYE9dWFRcWVhdXF1ZWFdaVlhXXVpUVF5XWlZbWVtXVl5QXltTWEpOTEtaTktJUVFOTUlTTVFLR1hTVU1KU1RWTEhVV1dKSlBTVklWX0xTR0taSVNJS1tPU0pKVk5OU1hXT0tIUVVRTExQVVBWTlVMUGJVWk1RUlFJQlJXTlRIPyweFA8LCAUEAgEBAAAAAAAA","S10/11":"AFEqKS9QOk0pRx5KJB49QkA3FSMuTiUdSDpGSSlBO0IuKEwzS0QnK1BJKy5aKlxKJVRQLh0fXB1iQSQhXiwyJVw/XzJTLlQjKEBSIDNhUktQRkxXTlhbO01PTkpMWkVXVi0+WEwYQl1EYE40V1FLSUtcNmBOSldNQ0JBUUZVP0RNU0ZMU01OTkFER1ZBQlBKVlJGUkpIRkpURVVMR05WTEdHWkdWTk5NWERFRV9CWkdBVVFGWEVaQmFQUkRYPkVHXEleRk1SVUJIT1JQXkBTT1FCRVhKVFU/R1dQTEpXRltRTFNSSEFFXkJcS0dJXURZQlQ7YEZWRllHTExeSlxCR0VgQ1RFUVBfQVxAWD9DVU5VVkJJRiUiHyIkHyErKyszLzQyMTEuLCtNNyMfTyJSNkIuSS0pIVAzUDMwMywqMDVJPU4kRxlNISc/P0JIJykhHidEXUpaVkJUU1NJTFlCVk41RGJNSEJeQWNKVEdeQUpJYjZcRSJMSEZNTVJJUUBKR1E+QVJPVFNBR0pSQ0NQRE5PRE9MRkhLV0NSSklNWUxGSV1BWklRSVdDRkZgPV1EPFdVRFhFWEZhTVRCWD5FTlhPX0JPUFVDR1NOU1xBVlBOQkRaRlVUQ0dZT1dJWERdTlJRVkZERl1AXkhGSF8/WkBWQGFDWERZQkhMWU1cPkVGYkhUSU9WWENZRlVDSFhJV1ZDSVlRVEhWRVxQTlNTSUNHXUBeSUVIZERYQ1dCYkdaRlpDSkdcTVxES009MDIvMzAzLycjDQgFBAMCAQEBAAAAAAAAAAAA","S10/12":"AAEBAgMDAwIDBAUFBQYGBQUGBgYFBgcICAgICAkKCQgHBQUFBgchHiQdIxoVFRAOExMdFRkWGBQQGBIPCx4WEQ0MGBQSEQ4NCggIFhslICMfHhoTEA0UDAoKBwgGGhocEwwMDAcMERYTExIMCCEbFSAyLCUkIyAeHyAnKSQoIh4aHBgqJi8uJCMkICQkLiUkIC8zKyglOS4nKyYnISMhLi4nIyEkHyMmMDctKyUnIyYnJEY8PzQ3MC4mH0E8LywsKy8uPUAzMC4vLS0qJTg5OiwrKjIsKCY9MCwtJykoMjc7OzcuKCorMTw+NTIwMy0vLiguPjAsKS8vKicnQDIsKSkoLC84QkBBRTk6NjgzO0dBQzg9OjY5Mj8yOTM2MDU1N0Q4NTM6MjY6Qj8+MS8pJCcsKyg0MCQWFRUZIwwMEhMTFBcVFhUUExUUGRMODQoMDwwODAwLDA0NDQwMFxIVDxYRERESExYYFRYUFBQXGBwZFxQVFRgXGRYVFBESFBMSEhUXGBMaEyQuLyImJiIeKjA2JysoJScmHB8wMzEtKSgqJiExRkE2PEEyKCQcQ0NCPjg2Njg8QzQ1MzAsMCsnPUVENj41ODMzPFBNSz85OkE/R0c/PUI/PDs/Ok9ZW1ZYQjs6NUBFPDE2MDU2MDdNOkI7Pjs8SUhGQzgtQTwwND0+ODYxMSwqIyw+TkBASEVCOTdFSUY9OzQtMDA6T0tJQ0ZFOzU9TmRhW1tZWFNJRE5FNkVCQTktLUJKPjY4RUNGQzkoGAwJBwYFBAMCAQEBAAAAAAAAAAAA","S10/13":"ABAOEA4PDg4PDw8PEA8TDxMPFRQWGB4dLiAeIiAwHiYfIiMtIyUnIjUuMCVPRkxSO0xCUE9QPlc3WEdLSU5ITUVTRUxTRlM/WUZSO1c0VjtdRlBKTzA1MAZFJU4mTh1NG0whVD1EPUU4TDFLKws/G0koTSVMKkkvUzdJOEkxTilNKixMN0gyOkM8RjkuVClOLz0kTyZRIkFARDg0OEg1SjYzUihNKzwoJSAgHSIeHBkeGR4bGB4bHBsYFxYATC9OK14+UEVKUFJDUkBPUzdVOVg5VUBSRldEVEVLUFRBUz5UQE9TRFBLO0xDTVI8UUJKUFI+UjhXTEhMTUlNSE9ET09HVj9USFQ7VjVWOFxFTklVNjk7O0BIMks2SlEsRCZUPCtPKkNSNjw5P0FFOUY8RVIrRCxHSUZSLE9kSjpTVF03SkxOVERNS1BST0pMU1FPTzxUVVhFQUxQWzlNS1BTUExOUVEvIiEiISEgHR4dHxsdHB4dHhwdHh0gHB8bHx4gHh8fIR8dIyInHhoZGRcTEhISERETFBcaUEJNOExTNVE+V0dRSU9IVkNPRlJDUkFUP1FRT0xLUU5HUEdNRE1NQlFGTDRXOVhGSUhOTFJCTkVPUkBRQVQ8Vj1YOFtEVkNQTlJEU0NKRE9QPlVCHh4fIB0dHh0dIE1AUz9NUzFXOE9MVEFQNFJDT0dCSE9AUz9OU05POVVOR0pLSkhLUEJIC048VjdXS0dKPUhVRkpFOVI8T0BIP1Q6VzVbQFhGPlRTRFJCT0RRUTtXOwsEBAMCAQEAAAAAAAAA","S10/14":"ACYcFwoZFBYSKCIgGA0ZFwwZJyIiGA8WFBwaJyckHh4iJipLSVpJTVI9XTtXP1dISVc/XUhXP1BUNlg+XT5QR0JZPVg5XEJQRz1bN1c6WUI9VkFbQFw7UlJGVEFdPVc9SVM7WUNePVNIPV5BVT1bQU1PQV09V0NYSUFWRV9IWUJUUUhYRFs8UkdJVkVYO1xDTkVCW0BXRFxCR1JFXENXPVZRTVVHXkZZQ1BQPVdBX0pVVFxgXlhZYE9XUUpfUFo7Y1JYUkBeT1dHXFhTW0VgTFhPWl1QXk1eT1VNUFpBXFZgSVZRUGRRXztdTVlYTmNYXEFWUkRaUWRTWU5VYE9aQ1lDUUxHXUBVR15HS1BBW0BWSl1LRlhAXEdWRlFRQFhRW1tYS1ZaR1hFY0lTTEZgSFtKX09cVRlcQVw/Vkw1YT5bQmE/S1pGXD5eO1tJQltAXUZfPExPPl9AWzhcRUNcRV5AWT9TUEhdQl9LWkJPWEJcQF49UE1AXEFbPVxFYDxCXUdYP1pFPllEXUBaRVFXSFZDXkFZRUhXQllFXkZYUmBdW1dUXVVTVlJeUVc7XldZWUdhUVZQWlxWWkJgSlVRUGBGXVFdU1ZXUWBJXVFgTlJWUGJVX0RWU01WS2NXXkhNWklcS2JQW1NVYU5cUFtFTk9CXD5WRFlIQVdGXURZP1ZWQ1ZBWkJWSU9ZQVdHWkJTSUlcSldGXUlLUUhbSldFVU1JWUleRlhGT1VDV0RaR1NMWlxVUkFbU1ZPUmBNW0diVVZTRGJaX0siDgcEAgEBAQAAAAAAAAAA","S10/15":"AQgQExkeHB4gIyUpKCkpKjQyNTdBTE9BS0k8Oz08Q1JKPkhJPDwwIT1LRj5ISDs7PTxEUUg+Skk8PjEePUQ+QEc9QEBDQEZAPUFOPz48Myc9QD9CTUE/P0NBSz8+QEo8PTgoJD9CPkBPPkA/QD9LPz5BSzs7Oy4oQTw+P0c+Pz4+Pkk9PT5JOzw8LyVBPz9AP0s+PTw6TTw9Pz9OPTw8O0k8Oz4+SkBBRENNPj8/P05AQEJEPiMlJiMjJCQlJCQkJiQkKS0xJyNQREVVRFpBQlZAZEBAUz5YP0JVP2NDRVZCWERCVkBkPUFWOFJAQ1dBZD9FVUVWQURVQ2Q+QlRBV0FDVEFiQENVQVhAQlZCYkFDVUJXQkZVR1ItJCcfJCMhJyNGOzs7SDk4ODk4RTg2OEk4ODc3N0s8OTtGOTk5OjhGODY4Rzg4OTg3RDo7PEw6Ozo7Okg5ODpHOTk5OjxEOzo7Szo5ODk4RTY2OEc4NjY2NktAPD07TDs8Pj5IPTw/Pkk8Ozw7SUFCQ0NPQEFCQ08/PD9AS0BEMC5RQUNWQVY/QFVKXj0/VUBWPUFQPlw+QVVBV0BEVUxcPj5VQlg/Qk9CWz5CVEJWPkFTT1w/Q1NBWD5DTkZZP0RUQlg/Q1NQWz5CUkFZP0NNRz0kJSQjJCQjKS1JPTw9Sz49PTw+SDw8PEg6Ojo7OkY8PT9HPz48PT5LPTw8Sjw7Ojs6Rzw6Ojk5SDo6OUk8OzxKPT09Pz5GPz4+TT49PTw7Tj06PEk6Ozo7OikOCQcGBQQDAgIBAQEAAAAAAAAA","S10/16":"AAIEBggKDA8RFBYYHB4gISIkJSYqLTU2NTY2Nzg6PUBAQERCY1hUVUxFRUEmPT0zMzsuNz9GRVBNPURDRERFLzk9PUFIRzlHSEVCQTFES05DPzUyQT4+TDolQUZNVFRISEhESD88KT88PkFBMUVCR1BRUkpWVVdUU15fWlRTW0VMSlJkWFhSWlhXUkdMWllRUVRMSFhUXVJZUVlRU1RWUkhTTU9YR0hMXFRSWUZZUVdMUVdHVVlPXklHVFlcKUZISlhSSVVST1FOTlZcVFJWWE1eXkpWXUVbV1tVVlVPVE5PWFhaXU9EV1lIWlRST1lbV1pUT1VcUlFaWltdQFdNVVRXVlBaVVReX1xdUENWWFBXUVZGTU5RYlZSVlpVWldFUltNU1VUTE5SU11VVFlQW1pRUUpWVFJXVElRUlJVVFBXSypMNC0uKCQWGxIRHRkeISJCLiIeRTY4LywnHhwiM0AwLSssQiokI0guKicrJSkjJCEcGhwfH0M2Mi9IIycmJSUgIBdBMy8uLCohSlNIUlFVTT5TWVVOUkJVR05NSFFIUFdOXVBAU1tOTVRFVEpaV1RWPwtQT1BUUU5OUVVQTE5cVFJUUU9XV1hNV1FQU1tWU0lKWFVNWVZYYlNLTFdRTU1XUlNOVFleTFZWU01PVVhdVFBIV1BSUklVXU9eX1ZZVVJTWVRUT1hSVlJJVVVQVVZWXVZWUVdSVFpcT1JNSVJYVFRXXltaWVVUUlJYWFVSVlhUVFVTWl9TUVFXVVRWV1dZU09TU1lRUlFRW0cMAwEAAAAAAAAA","S10/17":"AUIeG0E1ORsSPjA9JBo3Mz4pHho+P01SUE5MUE1QUEpLTElMS0pNTDwhOktLTVJHS01LS0NHSkxNSEZMQUtIRiELRE9GSktJT0dKQENHSEZNRUtERi4bS05LT0tMUUdKTE1NSUZMRklHQjIxUE1LUE1NUUlCRkhJRUdJR0tISUBCSkNHPj1DQEhOTExSS0xKSE1OREZCQkREQz5DRENHSUZHRkdHQkJBKR8THR8aFx0bEhghIBYcGhcXHh4hUEZKSEJIWUpVUlM7QUpEQVtISExFSEdJTEJJXEtWUE08Q0ZIP1g/Rk5LISBIVEVVUEZJRURCRkZHQ0xBSUdKREVWXlhXUUhLRk9OT1ZBRkhFQkQ4FQ0WDRIYGBEQEkIfNUE2JDsuFDw8JiY2OR44OTI8NzEWMEAqMT4xG0A+KDA8PBw4Mzs2OjEfQ09ITEpMTkpJSUpMTUVMREpGQiAaSU5ISktKT0dEQURBS0VMRUpESUFBRkJHQD8+SERMTU1STUpJSUxOSUVARUVGREJEREJKSUZJRkZGREJDTUVKSkdHXz5VSlJAQ0hJQE5OQUlISEVMTE1LXDtOTUs9QkdMPVZLQ0xSJiE9SUtIW0pNTEc8QUZKO0NCR0lDRkpTXFtbTkxDSEpOTVtKRERGREFAGhoZGBgpKS40OEtHSkxJRGREWlJZQEVMTEFZWEdLRExLT01QSmRKWlZVQklNVF9XWV5cViciPkdJSVlDSUxJSkpNS0pNSU9NSU1NWGJWVlVPSktMUVNfUkMeGRIOCggFBAMCAgEBAAAAAAAA","S10/18":"HFhNVUZBU0pSTVJXTFJEQlRMUklYWFVMT0xDVExXR0tZTVFCSUAwLzIqRUdDQkZARUg/PzBLP0I7UUJURklHVUNCQlFAQDk/PChOP0NGUj1QQUdFTUU/RU89Q047RjdOQ0NLTT9SP01QTkFBRVBHTVVQUkdORENNR0JRRE8wTjs0QUFTPzpFRFE/RjVLOUpAQEtITzk8S0NPQDM/PVE/TTlKPExFR2M7KhwTGBYUFhoYFx8aFBgXGxsaQkNAXVdWXVFUVVtVXVdbVV1SXVhOVlVZVFhSXktXU15XXltcWVxZWl5QWVRdU1VQX1JUU1paWVZVW1FZVFlTWFVfVUtQWl1UVVpaXVVVVlJcWF9fXVdKLiguKysoKy5ATV1TTV1JTVRDVVNURURRU1Q7I0BVVFBHU2BIV1VJVVBVRUFQTVQ2J0VWV09QTFtLWlFTVlhXQ0VUR1dHR1VWVlJVVVdKXk5NV1JURj1TPlhDSFhUVTk3PDdAOz41Tz1TPThVOUtGPlFQSDwzTjlNPTJCR0hEPC9RLUw8LSItV1laU1dMX05cW2BWT1xaW1BVTltTV1NbVVNRXlVaXFJcUmFWXVxTVVxQVVdXWk9WV1pYWlhXT1tLYVRNU1xYUVNKXVVVUV5UYFdYTFZZWF1eW1pTMzU0Nys6Nz5QWltUV1VSUWBOXVJgVFBdWFdQU1FcUFlUWVlUUGBTXVZcXFBkVVxWUFRdVFhSTVhNVVVZWVNZV05cUl1UTFdZWlNVU19NV1NcWF9TVk5cVlVWRFZOVBwXEAsHAgAAAAAAAAAA","S10/19":"AVBCPz07LycnLigoIxwgHyooJCgkU0hCPj44MC8pJU8zNDY3OjZNPzZURT46OjMwLi0mKyEiIR8tKCknIllFPzw6ODIvLChUOjM0NDJVRkZCUTRSND1KKVE0QEUsTi5DQzZRLkZJL1EzRkIvUDdMPD5SL0k+PVc6TEk6UzNMODxRNEw+M1MxTzY7UjhMNixTM08zLVAyTjsyTzRPOUFfUFJJR09EU0RPUklOSUtOUFBJUUxAUUlUQ1NVQ1BKPlNFT0VUWEpYUE5RRFBIS1NDWkpJV0ZSS01YSlNJSFNPU0dMWENZSkVbVlVXVV1eYlVJUU1TRktVT1JKSFdLVkdMVFBWRkxOTFZGT0hKVklKSkpWRlRLSVdKUEZIUkVWSERVRExRU1lMXjgxMTdPQT0+OjAjJyknJB4dHxkgHhshH1BGQz49OissKyFOQDw5NzUwQEMzU0FCQzoyMC4oKyojHx8fHBwdJSZUQjw6OjcwMiwmUzEtJicrUEQ9PVVGUkdKVkhUTElQQVJFSVNIWUI4VEtZSUZVSFZETk1HUUhNU0pdUVBNT1FLU0VMWEdQSUlUSU5OTVNFU01MVVBZRUhYSFVER1RNU05PW05XQ0lSSlNFS1tIU05LVExXS0paTVhJS01PVE9KW01VXVNXVlpeZF5VUkhRTk9UT1FTSFFJUUhOVEpSQEpVS1tIR1NNWEdLUUtYSEpUQ1VOVlRHWEVJUEtVSUpWSVZFSVdJWEtOT0dYRUVTQ1VJRk9GVUZLWVBQVk0nFQ8MCQgHBQQEAwIBAQAAAAAAAAAA","S10/20":"AERFNzArKCgnKidAPygvJycoIyEpOjVGMiorJSwlKis/PyckKCMhJDAsTUQ/OUU6Sjk2S0hECTJDSkZIUkVSTEI8O04ySzJQTlEsCTU4UlI2UU9KWFlRPk4+TUM9TVEYFjFGPVBHQEdJWFpNPElKPEJTVUUYIz1NQ0w+SChDMSBFGSZDHUUcHUUYQCoYRRs6Q0VGOjhFREAuRkVDLFJLTEg/RT0wEQ4cGhQSGRUUEBkRGxcQFhUaFxMMAABNRjtLWkpSU0FQVUpRQlBOT05KTUw+FC9OWE1TTUhQUU1QQVRJVkYzIUUrITdSVVBXQkxRUE9MR1VJVEgeIEYbGz9TU1FXPE5US09HUkxLUUYUDykuIScpKyMpKSVJVE5APDxONT1GRlI0NzlKOEctPU5RU1QwG0QeRCVAS0A8PUFPTD1VRh5SXFIgRh9FGSdNZFRPPkBCTTxJSUxYWU4fRzA/KBlZXFJUS1ZKTUtMJTo7JkYlI0UjRSMfRB83OBpFIDdFRkQvREVFNzpGRT8tUkZPQ0VDPzEKD0pDP0NUU1FXPk9WSVBGUktMUUxITEoOKEZYTFJTQFBVSFBDUU1PT0EhIkYkLExaSlNQRFBTTFBCT09STDgdPjQcM1BWTlNKSlBRTk5EVEpWR0chRT9LUkVHUEJHTUlHPj9MP0xBP1E7Tz9IUEJDTkZARU89PD9LQko6PkxGUEZMTUhOUkFSSFJDTEw/SE9EP0pBSUBCTj9JQj9NQktCNUcyL0kuPz5QM0QxLykmLSYrLRYFBAMCAQEBAQAAAAAAAAAA","S10/21":"ADceGBo3NR4VGEAnHh0iQRwkNzM8LUAvOjksQCA5NTU5IkA4Rkw6TDI2ME4jICAaHholH0pARE0tIko3NTBPHSgyMU9LTkxEQiNNL01DPzs6TjApLCsjJSosKE1PTDs2OUs5NU8sLS4pTUtHQEhOKUo+SlVMMTVINzY0OTVIOzE4TExIOjQtTDQ6PkU0OjxLPENMTE0pPEFNNUswNDNMNTQ7NTM1NTpKQ0FLOTJKNDU0TDI3OTZKS0pKRjwvTUNOV0hLTks+UklDRE5DUU9JQ05HTkZPSk1NQU1MRUROSkhKT0I9SEdMTkNQT0JKTkVCTkROTE5DS0lPQ1BBUE1ATFBEQklKTU1OQj5DOTZRQ1JPRUFUR0RHT0tKU0hETktGTUdPTUhAVkZEQk5JTkpKPzU6MUFJUlFRPkBBSjRQUUtKUDVLMhgxSjg6TSogIS0jHScuJE5MTTYqJU43OU4tIjE5T0tEP05NKUwyN1FKODxDQSwrLikmJSYvTUxGQDo7TDc8NkwpLy1GPUpMSk4qMkg0NU4uNzFMNDQ7NTQ7NjlKQEZLOjFIOjU5SzM5OzZLS0tIQkMrTU1hYUxKUEtAUUlGRE5EUU1KQk5GTkNSR05OQEpORkNOSUlMTkI8TVlkVEFRTkJIT0ZDS0dNTU9DSEtPRVFBUU1BSFFDQkZMTU5PQT1CPDlPR1FPR0JVRkNHUUhQUktCSUpKTUhNT0xBU0pFRk5OTEhMQEM/Nz9NTU1MRFJIREdPRFBNSkNOSE1HTUlQTEVRTEdCTUxMTk5EJQUBAAAAAAAA","S10/22":"CBoXGhkTEw8VIh0aFxodFRQTDx4cFBwbIBsUFBEUIh0aGRQVHB8gRFxVLVgxWDlHUUdNQVBSOU1INFNVT0dLO1dAWz5ITERFRkZbNEZDJkxQUEhVRVY5WTpOSUlIRlFLK1BGKEhVR05COFNBXEFMT0lHRUtNNUhHLktIVFZSVlhVS05bX1RXVFpLWFJXX0RaWF1ZWmRbR1RaWVVXWlxUSFhPTkVOWVVQYEQaFxQaFhEQHhoVHBEQEiAXFVhYXlVWUlhUW1FdT1pTVlJVUVdWW19XWVBTVVhRWVdZVFtRXE5cTVZZX1xXWVxWUllOX1FaWFpUWlFcUVpUWlhTVVZVVlRSXVRVUllXXU1dT1ZXX1VcWWBQTUM3MipCXUwtTjZYP0pRRk1JSE0+TEg8SVJLS0RDV0ZbRkpNUEtJTlA7UUcyRkpWXFFYXD5WTEhNT09ITE0vS0oxS0lRVzNJUj1RSz5UTEdJSEk7Rko3TUdVVUhQXVVCWFBfSF5QVVVWUlVSRFNZWlBSVVdSUk5gTFNUWFVVTEtLUFRWX1ZYUVhUW1VcVFZWWlFXU1pOWVJeX1VVUlpTXFRcV11VXU9YTVtPXFNeW1dVV1VVVlNbUltYWlRXUVhUWlJbVFpOXE5ZU1hZUVlXWVhcTlZPWVVeVltZWlxkVmBXXFdUW2FdVV1NWlZXUlxUXlVhWVhSXVZcWVpWWltXVlRYWVpTWlRbU15XWVtcYlRbW1JeWVdRVVlTXFVZU1tRXFdZVFtSXlBeVVdaWVNVVlRYVldQXVdfUllCIggCAQAAAAAA","S10/23":"AhARERAQEBAQEA8PEBESExMWFhcJSyYaGiJJMRgiTkwzGRwdG0smGiBKPR0cHzxBHh9ERkU5Oz45G0gfHx5USkk1Hx0dJBlQT0xSH1dMRz0lQVFKSDJQTEc8KElFOU9PSEVESDglI0ZJRi4ZHR4lMkpYR0cXXEpQSjhGV1FIIVhLRzYnHzs8UEhRS0tJOStDSVBMSEI6RUpSSF1KRTovS0lMTkZITVJKRlVTUk9LTEg6Qk9MT0xQTUQrJyQnJCAgJiUoIx8hISgpLCkcGl1OTFE/SlJLTFRUT1NJU0ZOP0tQTEhKU1NHT0VKVFROUFVNQUZKRUpUQ05PUU5KW05WUk9WUE9OTE5IS09TTUhUU0dQSElRVUxRUk9ATj9OUUI+MS87OjAvKiBAYWFTGA4aF0pJRF9hWkY+GhdAMUJbYV4ZExgZM05XUmFeSjo0FxpJIVhiXUUaFxkWW1NOYWRRRj4ZF0UkT11fWBkRGhpJTVxaX11FPhsXMUE+TkxPSkY/N0pNUlFYR0E4RERPSExKRE1SSUZaUFNNSklGREJNTU5PTk1aUUpSRExRTE1UV0tWSVBMTj9KU09GSlBRT0dLS1BTTVFWTkJESkJITkpLSFNSSlZRSVVTTVZHUk1PR01TUU9LU1JPTkZMU1NLUlZQRUZIRlVNOkY7Q0ddQSwXJVJEQg8qGxkjCitRR1ZDQQ4PFh5cVWFMHh0qGB4dH05QUlBJFQ0QH0RhSkwwDgsWIicTDV1PXk49FhwjClxgXUoaHRxiYzMhU2JdXksaFhwmRhgBAQAAAAAA","S10/24":"AA4PDQ4ODg4NDAwODQ0NDAwKCwwNDg0NDg4NDQ8ODg0ODA4PFBwdIiAiISAiIB8hISAfISAfISAiIiIgICEgHyEiHx4fHR4fHR4dIEInJCUfJiIjJCElISclJCYjJERDIiUkISQiJiQgJB8nICYqJzIqWCslI1Y1ViwiTktRJFoxVEVJS1IkKSBXPVEoIlVBTjxWK1czR1BLHyw5VVBFJCJaOSdJTR9aR1VSQiYpSkpTPyUhWEdIUU1NRiolVFgyK2NMW1JfWF9LK1lZUldZVl5YP0JdUlxTXGFZRSteV1RSWDthTitRWj5jUlxeWEAiYFJXUF1XXFIwU1lTXVVZYVc5P1xNW1BRSTk/O04sTEROSE9DOU47OFJFTUs8PjdQM1I7U0BPSkBMPElMUU1ST1dOVk5VS1lWUExNVEpST0o3KyYlKCQnIyYiJCYhKCQlIyQoJichIyMjIx8mIh8kIyIhJykhNzhbJCopYEVXJiFSPk88UShTO05QUh4qPllQTSQgVkJERk0pVjdJUD4nJUxEUTwkLlYsKUxBOlFNTFE2KiZRPFM1JT9ITjdQUlQ0L0VaUylIX0BiU11eWUMnXldUUV1VX1Q1UFtQXldZYVg9LmJRWFBTR19DK1lYSV1ZVl5XNEVbS11QXVtYTCtYV1dUWVhgVC5QVUVeVEpUWFReWVRXV1lYVFhYWWBVWF1FU1ZVV1dWWVdaXlNXV11dUlhdW1NOV1lTU1hJT2RNWFBXWVlLT11UVFdXX09WWFtbUlVWWFZXWE4vCwcFBAICAQEAAAAAAAAA","S10/25":"ABIOChQUEA8RDxcTERIUFBMSEx4eHBkVFBMVFCMkJi0oKSkpKlg+Wj9GR0U7J1I8Wj8/S0I6LVM7WUBGRkc4MVFAWj9GQks6M0hJWUFFRUg8MzNSWD5CTEQ8NRdYWEJBSkk9NBZXUUlARh8cHx5TQVdEWkVFVEFWQlhCUUxBVz5UP1VASFNBVkJWQVNHQVc9VDxWPk5KRVU9V0BYO0RVQ1ZCVj9URUBVRFZBVz9NTERXQkJAPUBGVEA/P1c7Q0BWUzw9P1c5QT9WUzw/Qlc7QT9WUz0/QlNBPyEeUz9AQU5KQUZPXDxAP0RTQUREYT89REZUQD9FZD1DPkZVQjklKi4rJSYgHhscGyAcGxwaGRwYGywoKCQcGxobFSAaGRsZFhkbHjg2MTEvLSwrJykpJywqLCorLVg1WEA+RTtHPlgyWT4/P0JBPlg3VkI/SD5CRFc3VT88RUQ/QVg1VEE/RUA5Q1c7VEFAPUo3P05JUj9BREc3RUNRUz1APUI0QD5XQ1ZFWENRS0JXQ1dBVD1FUzxVP1dCVUlFVUNVQldERT02MzBVP0E/RlNBRkhgPEE8QFY/REBjPTtDRFVAQERjP0Q9QFZBOh5IRUNARFVBR0NgSkI/RFVBRUJaUztER1dCQ0FZVEVER1lBRDIuSUxFRUhHQj9ARUVEQ0JBPz4/R0dJSklHR0REQkRERENDQ0JESkpJSktFRkREQUZHRklGQkFAR05LSkdKSUdGR0pGSEdISklHRklEQD43MCslIRsXEg8KCAUEAwICAQEBAQEBAAAAAAAAAAAA","S10/26":"ASkoKi04W1ZDPltQQkFAR1JXSD1WVUY9WU5TW1FBT1lMQFBZSlVTTlNXWEZXUltYSFRARFFKT0hEWFZQSFFKU0tJRk1LT0tAQ05BU0NHZFBaR1RTSl5NUk9EUUVAUk9LRkNSW1NKTkZNTUpJUU5EUUBBV0ZUQUZdTlNDUUtITldSWkxRUlVQVVhTXlBQUlNUTFdZVllPVlJTRVRQWUpaVFRXSFFQVVRXW1pSKSEiHiAhIh4hHyMiIR8jIiM9Ly1NUVhNTk1RU0xNUkpSTExUVlpNW1pOUVJHUVVRUktLVVBXTltNV1RYWFhIU1BHU1VWS0xSSlVRS1RUUldPSVFMV01TVE5VSEpVS1NOV1RMVE9VW1NSV1xPWFhXVCRLR09OQ0pLVT9OTURTQlVMTkRcUk9BT0dQSE5TSU9OQlFHUEJFUE1TVlpPWE1OSEJYU1lMWVNXT0dOSVdSV1NaVlNFRVJTW09aUVNYRk9GWU5aWlFIUlpSU1dZXFhNVFRYVFVUU1VVU2BTVVVbV1NaUVBVYUtWW1pUTEtbV0haTEtbUU5WVl9PVlFZTlVWWU5fU1BUUU5ZUVVbXVlSVFFLVFVQW1tbRldIUlJVUldXXk9XUFdUUlJVUF5UVFNTSFxWUFVXWk9YT1dYVE9dXlNPUVFRUVdZVExPUFRTT1RQUlFOUkdUUVBPWUZVVl1JVFJSS1NRTVBYTFRLWUhUT1xSV1ROVFJSTllVUVJVSlNUUUtMUlRWVklURlZGUlNJTlFPRFBUSU9VV1FROBMPDQsKBwYDAgEAAAAAAAAA","S10/27":"AAIGDxtKTD06UDY1NTw3SE88OVE1MycjKURNPDNSODU1NztIUDo3UDg2WE4XUExXRVJSSlJBSUouTFVQWU9XRlBXQ1RKTU5PVz9NUCtPUFBOS2FfYGRTTlA+UT1FTj1IOCVVPk8/Q0s9VldTUUFUQkpSRUk8MVVGU0RBUklUS0FQSU9IQUtHSkRCTUJMRUBRRk5LQ09ETEo6TERMREBSSktAWD9CS0E1MysqKycmJSMlIyQhJCQkP0tHSFZKU0NRU0hBTE1RRk9GUk5FTk5HUEdMRE1TSEVKS09MTU1DQkBITEVKR0pFPk1JQ0VOSURDQExOSEZCTE1HREBNTEo/R05ITEA6TEpISEhGP0RHQEQ7Q0QsUDIrJCkjJEpGPE4sLU1JKSVKLkdRMzYqJiknSkc8TTg6UUUsKzY8RlZKUlJCQD9VUU1RTFRTQkFMTE9OVk5VUkI/P1RSUFRHUk9ESD5NOlRTUE9UVlFVUFdZVldbUFVWUFpMWVhcUktNV1dXT1NSUVZMVlNYSCw3T0tLRU5JTEZHQU5BRURCPE9KRU5LR0g/S0BKPkVJSkFCQ01BTUdCU1g2OlJbSk5WRU5WSk5IYU1bTEJCVDw+QVxOUFhFS1pLUEdfTlpNUkBJNi0oJB8hVEZTU0lVUlFJW1NRSE9HUVRTSFtLU1lURlJWVEdVS0pSU0lSVlNLU1hQWVhITlVSSVdSUkZXR1JVUUtNTFVSWExRUlRLU1BUTFRLUFNPRlJWWEpMODo7OTMyMSwjGBcTEg8ODAoKCAYFBAMDAgEAAAAAAAAA","S10/28":"AB8aFgkYExQSJSAfFgwXFgwYICMiFw0UFBoWICghGB8hGSo5RjRUQkhDRE1NQzJTUktBQ0VNQUBORkJGQ0FVQzE9UkpIQ0dHTFBSUTxIPD1JSkMlR0tIPj5GVkM6T0dARzlATkQtME1MRkRGPjg9N1BJST88RkNEQVlHSkE5VD1BQklCTkY4TUVFQ09MRT0/R0Y0NThGP0g6RUA4RzhJQElGOkY7Sz5JRUFHSUpFRUU/SklIP0RBRFRVVD9ZVDtTVElFVUFXU05DU0hWTUhTUkc7Wks9O1VUVFE8QENST09JUFRMS0tTSUlJSUxYSkpLU0lCTFFQPVdKTUVJSUpTSk9KVlhXW01JTUlPS0lHTk1KRkdOT0pQTVBPR0lKTUNET1RLSE5JT01RUVNUTVBNS05JSk1NSU1KR0QkO1U+VztYQkdTQllBWUBMUD5YQlg/SkQ/WT1VP1VHQlc+WT5VPDxfT19QXUZHU0RZPVEwTFE9Vz1cUlRVSlo8V0NUUEVYPFpDV0xKTkNPPE5NUFBCTExPRENJQVZDSUZPRztUTFNGQ0tSUlFQWV9hVFxfXGFaYFleYltkX2JeXlpcXlZbYV9ZWF9YXmFjXlphYVteY1hURkNYTltWS1xTRUpTV1dZS0daTVlKWEtgR1tPVURJW0pfS1tbVlFQXEZbSVdJWVJLV0pYSVBeXEtOVkxNUkZdUFxKUEtEWUhXXFZNTl1MWUtXTVZQRFpNVkxPYGBOTFhJTlNJXExgTFFUTVpLWVkxIRUPDAkHBgQEAwICAQEBAAAAAAAAAAAA","S10/29":"BR0xPkdJSk9NUVRTU1ZQTlFXWFRWUlVWVVRUUU5QWFUPOkpKS1FTVVBPT09PTlNMTU1QVFRXU1NUVFRYWlNUUE1MUFAtOU9aT0RKSkpORDVMSlRHVVZZTEtOWFBWST09ODY1NTYzMzc2QkZJQzxJSjw/ST1AS0Y+R0VBTUw+PEo/RE1IPUVGPUdKQjtEQz9DQEVBPT4+PDw7Oj00Ozs7Qjc+Pz07OigkNkVbXVtfXV1bXFteXl1bU1RUVVZVWFxaWFRJOSkmJDhAPT46Pj4+PDw6Nzc/QD5AOz4/Pj8/QkM/QT0NSlxbXFtaWFpJTlJJWF9bXVxcW1pdRlJPTFZXXF1cW1pZW0tVTFBVXFpWUExHRkQ9Ojo3NjVRS0pOSUhOQUFIQz0/WVhTWVBOUT9BRUM7OkNFREI9QEQ/PjwVIC5TTFJYVVxRVFZTW1JJUUlXVFZYT09EUVtNTElHUEpXU0xQOVBXSE1EPEkZWlBQXEpWV0lXTFZVP1pPUl1KWlVIV05kVEFfTVdcQ01GYFxeXl1YXExUTlRVYF5eX15dW11PVkpVUlZcW1hcWllcT1I/WU9OW1tYW1RXXFRSPF1OU1tZWVxYWVxZUkdcTVNVR1ZWSDs8NDIsUTYzMDAqQkc8Ozw6MFA5PDk3ND5LOjtOOjpLOUZBOz43QDpCHho0SVZZWFdbV1pMTk9JVVJXW1dVWFNaSlNMTldPV1lWWFlVWUlXSk9STFhbVldVVVhNVUZTUk5XXFdZWlpbUVU/VlBHW1RRRz43NiwmIhwYFREMBwQBAAAAAAAA","S19/1":"AB0JBQIEBAMjGAoFBgUPDB4KCwcDHQ0lEQgEHxsWHA8GAwQCBAgmDQYGBw0MHQsIDAYaFCEZDAklFCQTJSUqJyMkJy4nJiYmIyAnKCclJCMrJjAnKiwnKiYrKSchISEnKiQgIyIiISEwJiYkIiglKyAbFSkmJyglJCMiHycjLCIkIyQkIigkJSUjJCcrKicoKyUnHyokJCIeJCYvJiYfHBYcIiUjJCUmKSUzJyYnJikiJyYlIyIfJiolISEjISIgKSYmICEqJywjIRskIigqKygmICElJS4hIyIiISAtJiUjICIsKzAnHigjKCMoIiQjIiAgKSEiIiQiICQpIyMlJSojLCUlKiksJykpJyMeHSYmJSIhISchHykXHBchJR8qHRkXKBwlEw4LCQgFBQUEBAQDAwMDAgICAgIBASVFNk08MjgrUFA9P0dITUhFTklVTldLSERNVlBKQEE7QEFCSE9RT0Q4P0FaUk1PUlhPVU1KQVBKZFRFQDs6PUA9U0hTS0RBSVdSSUZRQlpNWEhBR0taV0Y6Pj1FR0RTSk5FQTs/R1dSTlJSW1JXREVIX05LYFlHPlVPSkpMTUtAPUNMXFFFRVFVVVlPSUJSU1tMRkI9QT5AQFNNTUdBQUJTUk9DUE1YUlZIREpKWE5JNkM5PkNCTEpUTT9CSU5USkVJSFhRVklIQ1ZVV1A7PTo+P0NEVUxVRUA/TlNMVFFVUlRXUEo7X1dMTmFORUpIS0ZGRTYbGRETEBATDgwKCAcKCAYFBAQEAwMCAQEBAQEAAAAAAAAAAAAAAAAA","S19/2":"ExEWEhQXHhwiISQlJSUlJjRAUk1OUFxZTkBPTE1KY1FYRkBYRk5GYUxSREtbQ1NfY1ZeVFdeT1dKV11dUUpkUFFKQ1VZVFpWTE1cXVVRTVlYWjpUSVVKX1M0LiIYHBwgJSAiIyAeIio8OEM2LgwUOEM9PjRCKA0VQEBDSyNBEhAXREkxPxw+CRIxQUNJQjcvDRQ4PkA4OzcsEBU6R0dPJD4dDhlDQjVAJEMOER5ERkYhFyEdGRIhHR8YGiEfFxoiIR4WGR8gERkiHR4dIyQkCAAuMkEwRiYrOkZCJkE3OBMWNkFCQ0RAMCkvPUQ9NzdCKRklRUVCSzRFJCozST8pQCtEDxcxQUZJQj4wKS89QDg0PD4uEx5AQ0M+EhkYGREfJCwpKCsmJB4kLzJAL0INDjNBQy08NTEPDTZBQ0YyPCsRDj4+Oj0gPxUME0RHRUgkRw4PKD9CMUAuPQ0PNT9BPj44LQ0PN0U+Piw8KQ0SQT4+PSstKygjJiclKCotKickJSUmKSkpJiEfJSElNTI2NDEwMzIxMjIvLCMwNTUzMDIvKyYoKSkvLy8sKCUqKSgLBAMDAgImLzk4MSwrOiwnIz0qJyM5LyIuLEExLio2MiwkI0EsKTtCOjA9P0Q1Ly05LSokOS8tKCgyKjIyRDQxLjI6LykoQTEsKzUoKS4zQTQyLj01LyoxOiopPDkoMjNCNzIuLj0zLSZCMS48R0AyQUFFNzMvPDQtKSc+LyssOS0zNUA8NjEwPzIuKkEzLywvOSkvMR0cFQsPGxQZGhgeEQoQGBUPBwAA","S19/3":"AQ8SExQXGBkcHxsrKiowMD4+OkVLSCUkLi80MR4YExgpKC4wIBsVFx4jIRwWEhccKDI4MCovJCA8KTk+OTsuMi8fGx8fHxwbICcjIjw2NTYuKSUkPD1FPjIyGzs9Nzc/Kj8fJSsZMiEbFxY1MSMZFzQmKjwhOTAoQSM2LSgoJDY7LCclMy8qOy04NS5PTkMsISwvJSUjJiQgJB0iJCEdHx4XFhsmJSYqJB4hHyEkHigsICAhIh0dGxUWGycnGyUkJCsmLS4vLCcmHyctMystKjsyKSMcHhofGh0nHRoXFRAPGSMsHSgqKDYvP0VDSUpLUGJjVktAQDg9S0k+QztHRDkwN0M3PTU+TkQ2MDNISDpIUlU+Mh4/TFFTRDhBLy83QUoxNy86QTwrKjlJPkhFQFFILydIQzw+TUpIPS42O0JDREhBMjE1NjU7NjQyMjIrLzQnNywzOjYxLzMwKDQvMDQ0NjY2MysuLiw2NzUwLzQoKywrMy40MDIuKi4uKzg4LzEzNSguLzQ6NjVAMjY4Mz0zOzk5MSZIPzxFQjUvMzEnODo5Q0pOPjc0LD1HRk1DPEFLQjlOTj5HRD45LCoyPEE0PTk3MCowMDY+NTk5NjcxLjIwPTQ+Pjs7MDQxOj44P0ZDSUBNTU1WR0xOSkU+REJATUVHTkpTT1JHTk9KTFVTTklMVEtRTk5ZVFdWUFZTXFdWWllZUU9NTlJQSE9NU09JUlFSS09ZV1FPQkNKW2FXZF5fXlVPSD88NTIxLS4yLigsKyUfIRsSDQcGBAQDAwICAgEBAQAA","S19/4":"AAEBGyUnJyAgIh8gJB8fHxwfGhkaGyEiICAhHyEhJSkvNDgpJyYoKDQgIiIjICQnISAmJSUoJSQgIx4iLyIkIiImJScdJCoiIB4cEyIsISQqIywnLS0lJyIdGBsbRkBIP0JQLzpGQjI2QUcuPz9DREVAKjZJPjxKSD09NjA1OkBNVEA9NzIwMzMvJx8kKiYmMSonJzQ0LiwqLCsmIiYnLyslJygvLi0mKSUrLy8yNSktJysxLCc1LTMsJSMuLSgqLDQxMi4wKCYpLzA1NzEvKj0yNDAwLiwpKCYwMzAuLzAwMi4tJiYqLS0yLCssLjItJCstJCMkJCQrJDkyKjE1MjxFQS0uOCE0IzY1LTA2NDpAPCgrNyIsIToyMDM+NzlEQicvPB83Jzs3LjM5MztBOiIyNzNCLx8pMzUmLSswLyopLSw2NDU5OzswOzMyLColNC5AQD08Pjo7Oz89P0VAPjw/PTs2OTI3N0A8Ni4vLSooIi84MzA+OjM8PjQ/QD5AP0U0NT8/PEJBQTo/PD87OUJCPz89RD9DPTlEQEtBQT5APkA5Pj09QDpDREE8PToyND0+Pz1DQT9CRUJJQj1GQ0hHSj1CQTs8PlBKPzpDRkVGTFFWWVNQVE9LTFBWVEpGUEtWWFdTVFBTUlJRV1FOUk1UVFRTUUpIT1NMT1JLSlVSVFBTR1BRT01KU1ZXWVJdVFVPTktMU1hSUFRLTlRXV2BSTlJUVldWWlNXUUxQVFVVTEdMUVNXT01RS1hYT1NVSlRWVFNXYGRZUzYfFg8MCQcGBgUEAwIB","S19/5":"NCgxNSYgJDYzLjotMDQ1LSs3NTk1LERHSk9KQjJEO0Y7Nj1BOkRFNjk6RUNTSEwjPzFLSUg6RVBSRElGPEVKRTk/QTIwPkJCT0hBR05NTU1ARlNGUEJAOjlHRUhIREJWUUtMTFRVSz46OipGQUVCS0VBTjMuODRMTUNPUkxEP01TTT1FSkY6PENQTztHZDo+OE5UPzJNVk5AR0FROz9QUVNOQTdHW1FCT1dWSlZNXFpFUDVBWEc+SU9PUTBTTFNTVU5GUlNVVVFOUFZIV01OUFRaTVZaVllNWEk8PzY0PDg+NjpAPDw7Qj9AQFdcSktNQUg5RElHPTtANlouQDg4QjYwLDk+SUJLRUZAOkJBPUBLS05aPz86YEk9MTYuSjxCREZDN0JAUFNNPEI8XlNaUDNUUlVRR1NNW1FNWkVPQkxGTENUT0pSRj9KTlFOUUJFQ05EQUZMNzQzQThTTE9MX0xTXU9JTE1RT0dLXk1KTUdSWFpCTUtdSlZJSk1gTE9TWFNPVVtES1FUWF9NV1NSUFRYTUddVFhWUFFIS1NZVENSYEpcRVJZZE5KUVlPVlBgS15RVURaPFhGU1lIR1dTVUBPTlBTXURSUFhJUk5SUlRIWV1RUklYY1tYRkZTT1JHTFpPU1FEX09SUEtTXlFUVFtgSFFNVk1XV1pVWU9VXEpaSExYVVFYVEtWUlFJVFJTUFVSWVBTVGFQVU1RVVlXUVZYVFFeXV5cSkBBQztENkc/ODI4OStBMS84MDw6Li4jHRoVFBIPDAoJCAgGBQUEBAMCAgIBAQEA","S19/6":"NywzQDI1NTg4PEI/PDg/RT9GPEBFNzdCSjZNT0BDRD4/TD44R0dEPzo1QzZNQjE4Rjw3QkNDOD1GTEJBUUM7Szo5RExCPUdCPERSUU9JTj5CTVFGQ0VLRFZJQEJBQTIzRUc+SkVPU0U/QUg6Pkk3P0ROQ1BUR05MTT5DPSBGSV5ORVFQTU00PUFNTUhCV0ZKQkpYUU1TR0hDSURRUFVHP05SQUk+PkJGQUxDWUhIRUtDUE5PQkRaS0JQQVVJUktDR0VRP0hLR0VKSVBETFBKQDhTQDxOSE9FSk9AT01LR0VdTExJRj9LVVJGSEVFSFJASEpOUUFHTks9Oz1BNjlDQlBAR0NES1A5S0FLPDs8RkRNS0RJTlhAQjtGNjQ4QkJASEo6PkxBWkxERUxNXjlXP1RMWVpANjouNUktRkQwREhFQ1NHRz4yQEU5TEE8TkNKQFJNR05BSkUzR05KOklDSkZKR1dNRUNKSE5MTUxLNk5URVhOSlRTT09DSUNAUUtJWUpNTUpaPD1HTElOSlVNVFFaTlxVUEBITkQ8Q1c8PUtFTUdSVFpRUDhTUlhbWlZXTF5aTFNHR01UUVVASEhBT1JaUU5HVEpJT1ZKSE5SR15ZW1dbQUtQUV1dWFhSQFRZWVZZX0ZVXldgWFxaW1VVWl1cWz5QWlhPVVNbVUdVWEVIVVlWXWBeYFteXGBfXV1fT1ZZXFhYT2ReYFtcWF1eXVdWWl5ZX15iXGFdWF1eW1tgXmNhYmFfWVxfYl5YWVtaV1tfX1xaXVpVTjIrJRwUDgkHAgEAAAAA","S19/7":"NzY9REM6OzY1PEI9Mzk3PjNEPDw4OTs1OTtFQzwhREU7RTZHRENIRzw7MS1KMC4yPSAyRDI7NzU6Njs7MDc+SEM1Ny8vMjUvNitLRkJOQz5BP0EvODotQUVORT4zND5BUURDTTxQVVFPQ01KUlRMT1NHR0xNSTpLRz9NPDxKR1VVREZRQUY+UDtDTTs5RUM6OU84OTEwOks6PzsxNzA9MDE9RklJREQ4PT43NTQ5Ojo6Oj1AQkBAQDhAP0JCUUxMRUtPS0xIPFVCTk9JOU9GR1NONUpSQk9MRD5VSE5MS0pCSD5dVFFXUlBTUVhHS1JKQ1FPV1JSVklGPkRMRlhPP0pNJ0JBN0pFST1PVUNIWklDQT47NjotNisvGiE2IiEgMDotJio0QTJCUURBS0g9QUhBR0RIR1VAQk5OQkFLSE1MRz5JSzlJSktKR0NTREI/NE85Szc+IRxAPEo2OjIuSUpLR0hRVDcxLTM1LEtFMURGN0tGQUtCQTpLRU5LSUpSPTI1N0RDRkhRP1dhZGBOWEpZWk9XWEtQTWBaSlVOVFZKRlBDXmJRTUxVSkFSQkZVPTc9PUA+SVE0MS86SjEqJy0qM0U4MThBOUQwNkAyM0A5NUQ1NT5DRDpHNjZANzQ3Pzs9SEs/QUxIVU5OWFJSVE4+TENEUko5OVRET0xMO05HTEhNSFJJRGRhYF1ZXlJRX15fXFJWTVxiX1tZU1xUVVpJXFQ3Vlg3SEZHU0dXR1dcQUhhUk1QT0hERTZDOT0yVUZMUClDUkQ9MyoUBAMDAgICAQEBAQAA","S19/8":"Jyk3MiokKSwnISYgLSUkHDEoIyQhJi84OTs4OCwxOT48RDM1OUA+PTs1NTUxLiomJiUoJC0tNC0pIyAqKyMsKzstKycoLychHCY1LikiNCw5SkdUVlBLRUNEPT46Oz47Nzc+Nzk8NTctQTo/SkVMRkI8OUU+PTw0QT9OUE9YT0xFR0Y7P0hBS0lKPD9HQTgyLDA/NDo8SEtEQTwvQjdGPDs4QkVVVFBUVFxQTEU8Qj8/MTE6Ojw7PDo3MUA/RD89ODk8OktIMztGP0c6MzQ7Oz8/O0c5R0dHT0s7PjUwODM0OTc2PDYzOj48RUhGTlNRV1NSTEhLVFY9NC4jLSgzODM1My0vKTdBRkdFQEVHQEREPEE3NjY+Oyc3KjcoK1ZIP0JATEE2RkY8PD08REQ5OjowPFteXFRXWVxfUktbQ01ERkpOT1lfVjY6OzgxKjAtND88Nz8+MTIyMTY5RDI5NjBENC09OjYzNDwyKkZKQE9VR0g4PTpVS09ARktMQTw4UU1HTz1MTks4QERVTjNHVUNMNEBAWVFQUVZOUktSTl5WVlFTXFRRSk1bU1BSRk5PUElOU1hWUE1CPEtET0xRQkxfWlJPVEdDPDNDTFM4LDgtMy06Qjo5Nz45QEA3QEpCMD8+NDc5STxDRUI8OTYwSUZHQ1lZWVBNSUlNS0xRT0VCRjk+RkVNUExUUVBNUlJETVNcX0FHT0pTSUxNQFBMUUo/UF5fYV5PU2BhXVpdWFlRUlhcU1lUUjNQXGFaX1heZGJbXFdZVE0iDggGBAMDAgIBAQEBAQEB","S19/9":"HhkhGSAfEx8UHSMgIx8iHxQdT0lXS01PQTIqUUlTWkZPT0UtLE1JV1FMT1BHPi1NS1JTUlFSSDkvUE1VS1FQTUYqLk1HV0tTR09ENy5VT1JMVT9XSC4pVlFXTlVDW0gzLE5NVE1VHBMSExIWGRgZFRATEhQUHh0aGhkREhEUEhYZGBhIJSsiIDY9SkBNUkdRU01STVJYS1RMU1JLSkVPWElTTlBOTlRMTlVJVk9WUkdMTFFUTExIU09GU01QVU1ZTlBPTE9KUlBOU0lOUUlUSlFSTlNPVE5OTVRUSEpfPiUeHx4ZGhkbICEiHR8dGBhRSltIUFQ8W0lPR1xUQ05UQFhNVEhVTk1OVUJWTlBMVkxQTlU/UVROUE5FWEtWP0pbQVBUSFVKVkBMWUVWUkxZRGBCUlgxXVJOVkBgQ1ZYRVpcVVk/WEA+Vz9XPztaP1RFPlw+V0M+WD1URT1XPFVGPllBUks/W0RTUklgRkZIRUhJTUZLTk9IS1JKS0hFUldNSlFTUFZQVFFVVkhTVVFVWGJhX01YVlJVVFRZUllQWFJQV1FZVVJbTVpZWFNQVlRWWVBeU1RWSltUVlVNXFRSVE5dVlhVSlxPV1NGWUxaT0VgTF5VS11NXEpNT09JT0lYTlZaU0xNTF5QRkdLXlRJQ1pgUUtHVk9dSkpLV09GSkhHWkdISVVWS1ZUVVlMSklJWE1NR0haTFVYUFZHTEtJW0ZMTmRTR0pKSV1QWVdYU0lZVVdXOzk9OzIvLSglKSQmIyEfGh0aGhAHBAMCAQEBAAAAAAAAAAAA","S19/10":"ARwlIiIoIyAhJiomKiwpKygpKCknJiIkJigsMEZPQUpCRU04UUczNDU+NDRPPkVDR1A6TUYwMjY+NTNRREdAR0w1UEU0MjI+MTNGPEhCR082TkcwMDM7MDFTPlBMXElZOFhFW0lXPlVFVVRJXkRVPVlCWkdcR1lNVlA8IRBNTUJVUkdLXUxcTFNFUFBNXE5EV0ZQW0paSlZGTUxIXVBOUkZPWEhZR1BPSUhOW1JMW0dPV01aRVVDSUdKW1JOUj9OWkpaSFVIUE9CWE5RW0dPXFFZRVVHTk9IXU9KT0hPXktWSVZGTE1GWlFKXEhPWVJVT1ZGUE9AXFFNUkxIWE9YR1BBWFVFQFFFWEZPWEdOV1FFUlZLRkREVklLWk5VS1NEWVVGPlRGWEZIVkpKSVdIWV1PWk5PRzdIT0dLKzUuQC8yTD4wUDVJRUdNLzQsRTI1QkQ2WEdRUE9VR0pHT0lIUEpGUE9RUFVSRkpGTUlKUVFNSzg0SlxBVFRGT1Q+W1dGVUxQRl9VSVtFTVlHYFVLXU1TS1ZPTFJDUVk7WVBEWEhPS1tXRlxHTVlEWE1GWUhOR1pPSlNIU0xTQVdQVFRJU0RbRVJJVVFTS2BWU1VXSUBIRlpWV1RGV0xLVmRRR1xaV1pUUlVHW0xIUlxXUVpXU1ZaVU5BXU5SR2FTR1lZQ1hUT1FGW01NVF1RVVxQVVdSVVJPTFhOU1BWU0pPV1pMXExSTV1PT05WU1VWWFpTXU5VV1VUS11ZUVVQTlBUXVFVV1NRT1xRUFhVWlQ8CwcGBQUEAwIBAQEA","S19/11":"QkxbWFlfWlthTVpYV1hiX1diWlVVT1BNSVNLSUxVX1FZTUpJUVFaVl9SXlJITVZJVlpXU1ZTR1ZUV1RYXVhdU1FVUFNdVl1RXFBMSVJYWF1VU15aTlZYT1VZX1RaWFFVVGNaT19aU1lXTVRJS01MS1BeUE5RUFpNU09VWFJNVUtJSlRPVE9PTldaWVJVVVpSUVZXWlBVXlFTU1NPYVtcZFxUVVZXVFhWT1ZVT1ZRVFlhV11XX1pdVlhaVVhSXlpaWFZcWF1dX1xcXVpdW1VcV1xgX1VcWl1dWF5bYGFXVlVeWlNWVVZaYVpXW1hiVlxLVlFZUVtLVFRbV1VQWlZQQlpbXF1YWmBUUExYU1dgXlVYVlVNWl5bYVxaX1dcTFxbWWRaVl9XWEhYXFteVVphW09OVllaYVxaYFhWTlZfW1xaXFlfWVRZW1xWXVNbVVdTXVtbWl5YXVJSUVRUUVVbWFpTW1NiXl1aWWBiWmJWWWFcWVlhXlxeW1hdYFRXWl9aXGBbX1hYXF5gWGFcUEM2OVlQTVRZWFJYWlhcXk1RW1tUYl5ZX1RQVF1YVllQVVdcVllhWVpaV1VcVV1UUF1cXFZUYVZdVlpbV2FbV11XXVNQYVddWlpjXmBWXVlbYFVVYFVeUFdTVlpOW11QWVJSVVxhW1xaW1ZQV1lbWU9aVlBZUVNUZFxcWlxcXFlhW1haWWFZWVlWXV1WXVteWlpdWV5ZWFlWY19aW1leXlteYV9XVlxeVVpaY1dcX1dhXWFaWGBVWUozMysiHhoYFBINDAoJCAUEAgEB","S19/12":"ABUaGBccGxYbHB8aHiIhJyclJCUlJyMlJSYnLzlTSU9IVkhUUE9FUFBQVVdWTU1NUExRUUlIVFZSTFRYVVhUUlZVUFRSUVBWVldbW1ZVUlBTV1ZZVllXVlVdVFheUkxWUFtRVk5JVFZVYFpbVUpXXl5fVlhLW1dgW1ZQTUVPR0VVW2FLVE9VR1RQR1lUU1dVT1NHUE9VR1RQS1dVWV1dUlZNVVBSSVVVT1tZV1VUTlNLVU9PTFVWV1dbWk9PXVJIVllQRlpXU1RYWllYV1ZQV1hRTFxWT1RWWlpXV1pNW1xRTltZU1hXWVhZWVhQWVlUUVtaTlVYWVZZVExXTktNTVZQUEpKUUtSVFFaTktNVkpUWE1NWE9YUkVVS0xNVldXWk5VS1RZVExZT0xOUU1YWFVfW1NZU1BVUUtRVU5VV1ZZXFZYVlZbWVhSV0pYWVRWXFZcWVhZWVdaWFhUXGJVXVhZV1pcXFtaWlZaXlpZWVlcYl9QXk9EW2JaU1lVT0pYWFBXW1VWWVtUUFhSU01UV1RbWllaVldXUVhXUUxbXFBTVVdZW1pQT1lSU1BbVVhSU1RWWFZWXFNTX11bWVtfUlRRWlxfWllPW2BaXlRTODo9ZFlaUldYWlpRV1BSW1ZbXFZTT1BYWlhUWFJcYltRWlZRUVdaVE9UWlJQVlJNWlVSVVhZVlZaXF1dW1dVXFlUVFxaVFpcW1JaXVlXVllSVlxZTVVXVVtcW1VUW1dSWFpYUlZaV09dW1hWW1lRWFlYU1heWFZZX1hXRSwWEAwKCAYFBAMCAQEA","S19/13":"AFFNOlJBTkpAT0NUSj5MSUlMQ1NkXF5JUUo9XkRYSUlcUD9WSVtSSFdPYUtTVktRU1NUT1NbSVFPS2FSXk1IW1I/U0VXTEZVSlxOP1VMUlJTU1NgXE5WUDVhTVtPT1xNRFk/WFlRVlZUUEswKzQ4MTA4Njw6KioqOSs5NDRdT0gfLltPTUU/XU9GSFVFTExTZF5UT1ZLS15JUEtTWkxXVlxiWj9ZTVlIV1lXYFdJVFFdWlRVUFZeT1RUTltLVE5MX044WlNbSlFaWmJXTVRTU1NVW1hVX05YTVVfU1dKV2BQSFtbXFE8UUVMSUNLRU1NVE1OOldJVWJgXFVUUUxaT1BVT15UTFdSXFRTVFRcVVhVVk9dWFZQVlxUVVFWX1lbVlVZVUlYVFlTUFJQWldRVFZOW1ZXU11dVFNWSl1VV1RUX1RLVk1aWFdWVlFUUkhGRktTTE5IUVJTS05PUE1NTklNT0JLTkdOSD9MTVBJUkZJPz9KRVtQRThGU0tQSkdRU1RSUExTVUtRWk5VOlNXV05AUFBcUFdOUFRPU15gXFBbUE9ZVFZEVFJSWlFRXFZVSl1EXllYV11YWVFQW19XWFlYYFBNV1laTllWT1ZRU0FUO2FWWU1dVFROT1NYVlRUVltSV0VWXlRSWlJbUExTV0haT1ZLS15NTk1VV0xVV1pfWkZXU1ZLWVdXXVlMUlFWW1VVTVhcUFNVUVdMUVNLXVNDVlNYSVNYWWBaUlRWWVZVWFdWXVJYTlNdVVZOVlxQTFlbWVFCS0dGSkRMRUtPVFFPO1RKUVU4","S19/14":"EFU8VlVHUEFOQEhGST9IPUtERUtHTDxKSUVKQ0pZWVlIVllUVUxfS1NOV05STVtGVlhZUlBkUVNPWU1VVFpJVVdcUFJcT1hPWU5RUVtOV1tdU1JgUVpMWkpbXVVPR0RDQkRGUFc1SDBKSEdTS0NLUUVOVF9HVFpOU1pdW09aUVVTVkxOWE5QTVtOU1JYT1VPWVJTXE5PTF1LUVFYS1RSWERTVFFRTVtIVVFYTFROWFFUWFJOUV5JVk5ZSFJKWEZUUFhOUVtLV1FZS1RQW1BTVVpKUl1OVkxcTk9TV0pSSF1JVVlQVU5bSlVQWlJSUlpGVlpSWUxXSlROVkpNTUlJSkhISUdGRUhHTk5RUE9OT1FSU1JPTEksVk4+Pys8KExRTTw/O05PXUxQPjA/SFNZXkZTVk5WVkxRUl1QVVRaSFZVU09OXFBTUl5QU1tcSVVTVlNSX09TUV9QU1NaVVVLW1FTXFJWVWBTVFVZUFhNW1JgWVlgT1xOVlBVTlBKW0hXWFNVT1tLVlBaUVJTWUhWWFdVSl1OT1FaTVBLWk1UUVlRUVxNWFBaUVNRWk1SUlxLU1ZNV0dgSk1MTE9QS1ZUVFRTUVBMSktMSUxOTVZaUFFRWFtcUlJPVkxTUlpQUlFYTFZaU1RSWlVRUFxUV09dUFNTUVZHWUpRUllPUk1aSFhcT1RIWUZSR1VJUExXRldNVVBSVk5RUlRRUEtbSllOWVBSVVJUSllUU1ZYSlNOVk5OVkpVS1RNT0xXUFVJV1BPVFBSSVROVUpVS1RHWEsvCwgFBAICAQEA","S19/15":"IRoZFRIOGBoWFRkbGRMRDh8jKj07MTw/ODoeHiAhOS44NDYmKCc1RjowPC44KCMnIx42NkI4L0AhNjNAOzw0LjNCHiksODY3PDRFNyEeNERANTMvNDQzM0NCOjcuQDQ4LDw1PUY4IicjIR0mIhkdKSAkGyYcJycoJS0iKSQpJy0nHyo0Ki4zLDUuMTI+XU5PPj5CP19AWVNVS0YwKiZVQ1VLWUlQODw6XVBbRFo3UCcjIVBQW1JeQ1g9PkdWT1FHXztUMjEpUFNRSVk+Vjs6OkpXTkRZQFQwMSdBWVdORDUoIh0YGisnJyIhJiAYEhEnJEJANjc9ODE8QT86Mjw7QkA4M0FDPjk9PDs8Nzo7QUFHQjRBOUFAO0NBNEE9OTw/PDdAQz8/OzVAQTtAQ0pDPjczNTQ8NUdDO0M5PTo8PjVKVUZJTUE8Qzw8Qj08Ozs+RUI6Ojw3Pz5DPURDQENFPTo4SkZEREA9QD42O0M2QDY5OkI5LzlGP0c1SkFGP0I9QjlIQktHU0tPUVE1KyIaGh0eLDlZRUhGVUY+T0hXWkxQS1tXODlCZFVOS0lYSENCRFNbTkpMXlxPSj1fWFFHSE1WTUZIRmJTQkpHWz0zQ1xaUUZIUFhLR1BHX1pGUVVPRTo2SkliRlNJWVRVQE1fX0hXR1dRWlJMX1pPTk5RVFJRPmNaUUtNWVVYWkpfWl9GWktbTklEXGJUP1hHY09ZRVhMWERcQGNPXkVYY2BBW1ZZUGJaYlRbRi4uJyQgHx0aGB0ZGxIQGBsdGRQQCggGBQMDAgEBAQAA","S19/16":"LxkdJxwVHSsdGRwlExopJBceKR0cJSwlJycsJzk3ODQ1Oz4mLTY5Jy45Oj1COzcxMTceKjU1Kyo/Njc1NSYyQDogMDQ3LzQ3OUBGQyQsNzgxM0AuNjBDODdQKydDISs9RzM5QzEUGxlJQTJAHSk8STM6REYcHh0VBgUHCisyVVRHR05RQEdOR0I7QUZAU1M+RU9SP0lBSD48REVLUlQ6Rk1JOUZNOjw6QkJGVFA/SEtHSE4+PUFCQUNCRD5KPUY/Pz5GPEI2NjE6QDdGMUA8OjxDNz1BOz5DQjtIPUhAR0RFQj04OTZATDxCO0A9P0U2PzIyNjtPTENLODdBUUNGQzY1OjhPRDpFNTVCSj5ARDg1Oj5IPztGODhFTz9FPzg2N0NGOz88OjtERxscHCEsMz03ODNCPzI4OTouOTw+P0k9NTU2OSo7Ojk3NkA4N05OS0RUTUlQTVBIUUxOUFNJTU9QUlBTT1hUVV1XVz4iIh4jMC9QTkxEQExHP0NDREA5QTxCS0M7OEhGPz9AQjk3OjlITEE6Rkk+REE8STc/Qz5IRUI5QUNFRUI6PDc3QEZUSktMSkpOS0xKSExLS05LSUpLSkxKTkxJSTInN1FVSk1LUU9KRkNJSk1PSktFQlRDUExIRkNMRkhDR0hCPExASkpQREdMSUpHTEhBPUpDRUNHQEBPR0dKTFlKR0hBQTxFRkZASENJRExKRkdETExXSkxHS0ZbZFBUU09JSFVMTklSSUphYVpCTEhMUVZeY1thUlpQTzIkGRYRDw0LCgkHBgUEAwMCAgEB","S19/17":"IhwkIyIfFiQfIygiLSsuKyQgLSZQW01OPkZWV0RTSVtVS0BbUF9OTFdaSlREQU9QW1JSTlNHSEVZS1RKX0hgRlZDPUBVRkZNWFBGOEZWUlhJS05XQ0k7RkxcTVFHWkNUO09VWllTV1JLTEhBSUZMRjxARkNLQDpLQkU8Pkw9UUI/S0BIRD9FRkFMSkI+QTU1Q2BTU0hWTUhAOlFZUlFJTk9VSTU0TlNaS09RST83RVJYUFJQUlROUFRRXlRSUE9UTEBGUVlTTlRRVUw+RE9TV0lTVlBWRUxHXWBUUVZTWFtiX1dPVU9FOSorKyUmJSwuMjc4Pj05ODZeXUc+U1c/R0FDU1dJQE5eU15GU05fV0dHUFVIUkdGWVlEPE9VV0xPTVZTWkY+Pk5UPVBCXE89PFlQXEtITFRLUT47UlVdS0xYVk5MSlRNXEVdTUtBQTk1My8+PDY0NDY/Njk1NT42MjUzRDk5ODZFOTc5OUc/P0A6RkU9ST5GPzxKRklIPU5EQkM8P0xET0JDSj5NQURGP0xESU1KSE1MS0tKNDBGZFpSVVhWT0cqJ1dRTklOS1VGRDhMUVpQWFNXTDw1TllMUj9TS0U+WVFeUllUVVRLTEpeWFFTWlFXTVJJU1ZXUV9VWVdMTklbTVJdTU5IT1NMUWRYXE1MTVdGOFBVWVZPUVRWVT9HVFpNWU5QSlhAPlNcVllUUFVbVFJTTWJbWFhcVk1RT1leVVRdVlxOSU1ZWVVTXl5eUlFJWFZbVF1eYVdWX1laTkQ/Ojg4NTY0MTAyLysjHBUNCAMB","S19/18":"IyYXGiYmJCowJyklNi03Oi81MDs2PUM9PjpIQURAQTk/Pj48RkQ9NThBPkI8PzhDQD86PkE2NitDQTxBOj06Qj9EQ0I4QUVGRT9COEJGSUNCQT1APkZAREJINzQ0OjdKSjg5Oj5FRT05LCovOkUzPTIyLzk5MjQxOzAtN1pHQUg/UD9LRjw7QFRFQ1pHPkRPQUFQSDw5RlBDU0tDRT9QPD5ORDtGT0RDWEhCSUxPRElDPzk6NTZAXUdCRlJCRE5EPEBKUENXS0ZLP1M/TVBHO0VQSEdkTj9KS0hEUEM+QkJVP01bSktJV0RHS0Y/SU5BS0lDQTg0NjExNSolJjYsKjc1KSc2LyE4NScmLD0mOToqIyQ+KCJAOSEnQjMoRTwtKjNFLEZFMy89UjtBRkE/QzxCRktAPz89PkBCRUFBPDo+RUA/QEEsSUNGPD1CP0BFSkJEP0U/RERGQTlGQEFBQkI+S0hERTwuKzI5OTZGXkdERlNDR1BEO0FKTkJYS0ZLPlNBTk5EOERRSUlfSD9JTUlET0Q8REBVQk9XSUpJV0NHU0lCSlZMTlpKPTgqTTNDRDYvLEY4L11KREJRRENSSTpESFVIU1BGRkJVQUlWS0JGTklIVkpCRUhWRlVORktHUkdJV0xEQ1NERFVORUZKU0hTRUVGRk5CUFhJS0ZNSU5SRk5MSkxMU0xOS09JUE9RTk9LS09KTEdKSE5MTVFLS0pNQlJOS01LT0dMTE9ITk9LSEtRSklKUkdMRjs1KCcjIh4cGxoWERANDAkIBwUFBAMBAQEBAAAA","S19/19":"DhcaGBoZFxoYGBYYGhkXHBgbGRwhNiIbNB00NhM0ITQgGjQfNTQ2JDMyICEbNhRBHxQ3FDUgHDUfOjI2ODpESk5KT1FMTElOTk5KS05LUEdUUEpRT05QT1FTT1VQWE5SU05WVk5ZWl1SSkk/PjcwMi4rLiQpKBwuHSgoHU0lLSkkKiopKyEpLycwM0ktESI3SUtHTVJGVkFNV0BVTFBVQlRHRVtDUUZJU0dXSkdXR1RSSFBOSU4/SFFHT0JMU0ZURUxUQUxAPU9EVUpBVkRSSEROR1FKO0xLS0lCSFJAXFZbWmRKFhUVGhcaGxoZGBkZGBsYGRwbIDo0ND40PzwuKT0vLyExOz9LODQ7OkI6N0I0PUE6Pyc2IRw2MUFCQUtOPElKT1BOT01PTUpNT05MSlFMTlNLT1FPUVBXU1JPVVdUU1NUVlpQVVhWTjk8OkBAOzg6PUM9OT1DRDs7Pz1DPj8+R0FDQj9BPUQ8P0BCQz4/OUBXRkdIRkA6Pkc+QTs1PTo/ODA8Mj9DTE1MQkRKS0M+TElIQEhHEhc0SFBbW0hQVklTQVJaT1BEVlNNV0ZUVlJdSFVDWkJURFdYSFBNVUdcVUVbVVdfRlFSUFFET1ZTUD1bVU1UTFZWVFtRTUpYRVQ6WFhLUEtUS1laUF9aUVVUVlVSVldUTktPTFNRWFRSSVVTVlNNU1ZPTE1WUk1HTlVRT1NQT1FPV1NTUFZWVVNMTU1KTVhZVk9JV1JVUFFUWE1KTlRTSk1NV05OU1NQWkQmJicnJSQgHBcYGxoYHBkcGRwhHQUD","S19/20":"BgUOBxUYGB8hICQlHiIyKx4xGDY1MD89OUZBNSIaWC1YK1tOTFxPVkVXNFBKWS1ZK1xMTltQVkpYOU9MXDBYKVxMTVtRWEVZOFBJWTZaLlxMUFhRVkxXSFhPXUhAS0VMUVJMPUpKSk9QVz8/TjxOU1JNPklJR1FQV0lIJCcqIUZXVkxWXFBQWlBMUFRPRVVSVUpXW09PXVJLVVZaSUBWVElWXVFTWVFMTlNQQ1NVVUdYXFJOWlFOVVpZT0NbVEtcXVRZX1JQUFVSRUxXVEhfW1VPXlNPWlpeSj9aUUdbXVZYYVFQUVdVRU9WVEZdXFNNXVFTX2JcUEReVDNHNT89UFE8R0JFSkxVPj1MPkA8TUVATEZGSEdWQipIP0VNVlQ9SkRETExWPjlPPUxQUkY8T0c3IiVaMVksXVBNW1JaSVo4UVBcMFosXU1PXFBXTlg+Tk1dMFgsXk1NWVJZSFs8UU5bOlkvXk1SWVJVTlc9UE5YSkM6NzEqT1JSTlhfUVpdVE5QV1NGV1JSUF1dU1JcUU1bW19JSVhRTltgU1ldU09TWFRIWVZTTVteT1JeVk9bXVxQRF5ZTVJMTktQVE5OPzdKU2BPU1pQVVVVWFVQNRs1N1xYVV9SXFViUl9TWFVdVF9gXmNbYVRbU1tUWU9XWVlUV1xVXVNgXGJYZGBkYFlWVltWXFReU11UXVlcV1tWWVxYXlRgUV9RWVZcVGBdYGNeXVZdVV1UWk5YV1xOWlhcXFRhWmNaYmJeWFpVWFdWWlNaU11WXVlIUzUPCwoHBQQDAgIBAQEA","S19/21":"AAAbIxsgJRAeIhAdGx8ZHB4THh8fI1VLNi47RTxBPCtTSEE1PUMzLCRJWUkrKz1IOEc8IlZGQjM7RTUvL0RaRS8yPUg0SzgoW09FNzxFMCk2Q1k8LStDRjZLLyVdPkgqQEUzLj08X0Q4RGBHMDlGSGRCPEZZQS05SEVfQTdJWkIvOkpKYUZCTVtGOD45P1hYXFBYPkxRUVBYUVM7WU9VRllUWVRQOVlTT1FRVFNMUD1VQVhWV05QTFREXVVJT1JRVFBWSllQV1RXUlJUWFNSPU5HT09cV1lcVldXYFVEGhgbGRgYFxYYFxMOGxoXFBUVDkpBRU8tTkJFTy1MPkdNLlA/Rk02TUJJTS5OQUlOJk9BS0spTkFMTSZNQEtJKFFATUkoTj5ORy5QP01HNVE/TUgrUT5OSCNRP1BGKlA+UUYjYU8+Ql1GOT4/RV5KQUFhRTg/PUZbRztDWEk6QENDYk49QldBL05HP2FEQUZbSjZGSkdiRUNKXUgzQ0lHY0Y7SlxHMkBMSGJESlVSS0NMSUZVUF1WU0c3RU9MXFVXU11VR0pSVVtaVFVaSUtUUFRXT1dUT0Y5U1BRVFhdWU8+Q0xVUFdTUVNYST5DVFlZVU1XWVFLUlVXTVFVVFNFS1dTWFpbVV1US05UV1hVVUtYTUBGPlFYUlZKXFxXS0lXWU9aUVdbUFlZU1xWWkVfVVNOUVpbSFxJXkNETkNMV0dbT15UR0c+WVpTX1JfVldZWE0tHBUZGhcXFxYTFRMVGhsXGhYUDg0OCgwKCAkGBgYEBQMCAgEAAAAA","S19/22":"ABwgHx4dIRogHxkcISAfHx4gHx4cHxwfHhobHyAhH1dGQEE+PVJSPD83NihJMU5DP0VIR09PMComQE1YS1VEKUZISlJNOD01NitML1w8JEdBPFFZQjkqQktYQ1I4TDBSREFCSEg3SztLLFVQTFFSUEtTVU9PUFlYWzYmGhoZKCpDWS5MSzdOVVIlUUY/UURSVCRMSDpPVFElUktGUkhSVjdPTztPVFQvT0E+U0dQWSxOSzxNVlIvTUlIUkxWUUhWUUpUVltDWEVBWE9WWz9VTkxUWVc+VE9NWlJYUkhWT0xUV1pFVUFEVlFVTkVVTk5TV1hEVk5KWldPWzxTOU9NUjtHRUxLUU5PUDdSOlROUj9FQ0hTUVRPWjlQOE1QUEJJSUlLUExNUjdSPVNOUEFESEhSUlJWO05BUkRKSk1KPEREUzlUQU5JUkFKTkxRRFZMUDxURlNCTUlLTjxIN0dHVCpUT1lST1dSV1FdSk9bYl1LIiEoIDM6SV5SS1JIWltXOF1MVFtRVlVaTVNQW1dbU15IV1hVWE5XTVJIWFdYQWFLTlhRWE9bSlRPWFdZWVlQV1xXTzU1OCcxJDIjICs4NjYsMDc0NCYvJDZIMycoQ0dLVVpUOlRZSlhdTkxHU1RPV1NXRFZSVlddXlJNTFlUWExbRlRTS1ZZVFRLUlVVV1BUOVpZUldZWktJS1tQXmBdYVZeXldeYV5eXl1eX19fX15gYGJbXltdX2RdW1xeYVphW2BdXF5jXWNfW19iX1piXFlcZF1eYGBbNRYSEAwKCAgFBAIBAQAA","S19/23":"AABkXFhKTlhVU09ZUlpLWlNXVVBdWFJPTVxSWlxTYFFaUU1hTltdTlpcVExRWlRZWE1YXlFcW1tRWVtSTVtSWFJXUl5QTlNXU1hXWVBfTVdQWVNWVlZYWU9XVF9PUVFTWVlWVlheYGFdWU9VWlVaUWRVWVhMTllWWF9cUl5cTlJeU05WVldYU1NJSlJTU1pZV0tVVEtHWEtcWFFaTVxWVlhKXFBbTVVVUlJYVFFMXExRTVVZWFxTWlNVWUtWSFVPVV1XUk9VWFBSUFRZVldLUlBFXlVVVFlVTFRVUkpYWk1SZEJPOU9LQDw7P0tBTT5OSEE+ODJJSVJVYE9SUlVPSlBMWFhAVVBOUEtRUFldV11SWlBIU1dSU0hQT1NPTVhSTyMVUFVRQSFKWUczFElVSlFRWU9WOxZFT1RCNkFMTkAXQlhYSDU4TkFRV1hXWFtZVVpLRUhVWVhaU15ZT09SUEtLRkFNUEdKR05QV01OVFRNTVJLTUtLVFlUTFFMS0xITkpdVE5NRE5NTU9IYFhZXEo7XlYvSEE/WU5VWUpUVFdZWVVaVlZbSFlPWE5dUVZYWVZXVFhMXU1VUU9ZXF1eV1lVXFNUUVhRWltYVVNZVVJUU1hbVVpRT1JKYVdWWFhWUVZaVVNVWklTYFJOSl5VWUxSV05gUldOVFpTUFRWUFNZWFtHUk9ZTVlbV0xXVFpWW1dgWkpRVlZfVl1KWF9aXWBZXlNhX1hSWFpcUFlLVlRPWlVSVlRTU1lQXVlYV1hfXFteXl1aV11WWFtdXFtJIRwUDwoFAwIB","S19/24":"AEdVWFFYV1NPVldRUklZSU5SV1BZVFRUVFREXU9IRFNXUVZPVlRITlRMQlJLV1JRUlZQWVpSVlxTS1VSVVhZVlthWVlbWlpgWV9dWVlZWV5gWFtaW2JeWl9eXGBVT1pkS1taVEtZTk1ZWmBaVU1jWFROXWFVUV9eSFM+Ny4zLCs0UFVRT1tYT1ZTVE1QWU9TVlJPSFtUTVdXU1hTVlFQUlFOSFRTT1ZZUU5OWVFUU1NRUFVUU1hYUVlYV05VVlVTTlhTT1lYU1RUWVJUVFFRTlpUUV1ZUV9YXVdVWFRRSVdSU1lZV11PWE9TU1RTRldTX1tYUlVVT1FTTU1GTEdbUk9AWkpcVl1UVVM9QjxCMT4xQCtUT1BLV1hDSEBHQ0M7QUFTWVtbVE1CST9GOUk+RDhXUFNVWEtTRVVGVk5TS0pOS1dPVkpVSFdJVVJVU0pSS1ZOUlNKV1BVUFtVT05TUktVTlJMV1BWU1pUSlpXVmBPNDsuPUJENU9TUFJVXVBXV1RTUlpWVlRSS1RQXFJYVVVPW1VSU1RXUVVNXlNXV1NQUFdRVFFRTlNYXlJYV1hRWldSWFZLVkxUT1JTSVBSU0hOSk1BUEFMRUtMQklJS0VVUFxYV1lYVVZQTlZTUVRaTVZYV1hTVltSVF9dVlNZUlJXWVhXYFpVWl5gXFZcV1FQUFRTU1FXVlRbV1NOWV1YU1tVVFdSUFVZWFNTT1tZUlZXV1tTUlxcVFZbWFxYV1tbXlVYWFhaXFxWWFVYXFBRVFJUU1NSVVJWVzYdFA8KBwUEAwICAQEA","S19/25":"AAkNDAoNCw0NCg4LDQ4JBggLDQoHODguHDAmIjomMj9AOjU7MxQ7Ji4zSC0yKDMkOSosR0UxMSc9Mjg2HTs4Ni8aMiQtNiQ2Qjk/LUIlIDkmMjpDMS0vLyE8JzhERi8uMDg0Pi8nN0Y4OCcySzo0JjhBOzUuQUY/Myw0QUI0SDI8SjJGNUJESkxFR0UiHis/V0lCQUtASzozQ1VFPDhTQD08SUZYRz42SklERzFCUUxCTlBOUFBIP0pWRkJETT9NODlGWD86OlQ8Pz9JR1hGPTdLR0tALUdVSkdLUlBRTkhMMxgWEA8SERUNDhMVFhANDxIQDAgdYEIxNjc0KB4lN0cwV0VTRTIxJk1iXE9DQzY8Ih06TmRRUVdfUEUwN1tXPTA8MDUfHy8xSjZbQ04+MS8rUWJKKiA1KDQdHDpZYFFNXlxOQi08VTszQjI7PTNDMz1EM0ExNkEyQTE4SDNDMTE9M0E0OUg1PzY1OjU9OThJNzlANkQzM0I1Q0NCREE/QUJEP0NCRERAO0ZDRTs6S0VGPUFKNzorN1lJQz5KREk/L0VSSTs3TEs3OUlITlI/OUNKQEw0PUlWRkpJU09TSUJEVExEQktESz0xRlVGOzRTRDo+SUdVSj04SklCSjNBT1BDTk5RT1FKS0RVSERETkFNOjlDWT47OVRAQEFKR1hHPjZMRklDNEZTS0RPU1BST0pBT1RHREdLP044PUpWPTo9VjpBQ0lIWEc+PU5FTEA1R1ZFTElSUVFOS0owGRYODREREg0OFhMYEQ0QERAMBwYEAwICAQEB","S19/26":"ABASExQSDw4PEhISEhIUFxYTERMREhITDxIRERMUFEVMKh0hHBs1HRQUDyBTWV1bRT5TQjI1KR0ZTk9OUlxbTT4zJhopLBQUDxtMWFpdT0FSSi0mMhgXQVBPTldfVjdVX1xbXVleVGFcRk9VYFhSYFlgWl1aWlxZUlVTVzpBYFhFD09MOk1OPCs0W1FZYlpTXVdDKEVRPy5PUUhbTDpeV0xUQj5VQiwxVEViWl5FWlhVRjZVRjZETkheTEZNTk9STThVQiovQlZYXF9ETV5VTzxOTz0wVFNRV0xBX1VOUUBJUkE0O1lLYF9bQl9WU0JBVkQ1TlBGYUtBUE9PVzYnMThZOkJZSTovL1VLV11FKyBgVWBaR2JZT05XX0MnMyFWUj9ZUD8zLkBRR2BRNCRRYFZeTVpdT01VXltHQVNNUU9IUl9YYFNWQlxOQFREU1NXYVdTYFJAVl9OP1RAVkpQRGJWYlhTTlRSPk9NU1BWX1xMYlhLRFghBgIpIyIlV0s3VUs7NkNWWVphTU9eU007T04+L1RTUldMQV9VTlA0SVNBNDtZTF9fXFFgVVRBQVVENk1ORmFNQFFPTzMUFhUTEhMYGhkYFRYaGhoVFxYXFhcYGRYXFxUXGVNFLiJBSFpNV1FTPho8WE5YQTM0S1NNWVlEXVlZTURbTTsnSk1WUlRZRSUaVERXTUo2TUpRRk5dVUpSTlNXVVhJTlBcTVZSTStVU1FVVVlGRFVXRl9XRWFZWFBYU1pPOVxWUVhTV0BNUlJXTVRGMVZNQk5JZFdKUVtRFw0FAQEA","S19/27":"BwUMDgURCQ4SDBMUGhoZFxoUHyZUR0hbS1hOSF9LVFdOXTpbU0ZYUFxWRldTUVpAVExIXEtVUVtTJGNRS100YVFYW0NhV1lWVFxXTGBOXVdQYkxbWExgUVldLmRRYVhLX0tXW1JgV0pcWVFcTmFXT2RPXFpLY1FZVklZUlNZVGJRUVxTVE9QWVJXXFBcPU5RTltGV1JMV0RSWktXSkxaQl9RVVtIWUlKWUdaT0hbS1ZXSFhLV1tQX0tNW0VYTUtZN1xQUVlBWVBOW1BYWkxXS0taRFlLR1xGXU1IWURfUVNYRVlDSlNCWk5FXTRPSzdcQFBNMFtXXlVXXVVdYE5dVltfTF5dUl9TV1pIYlZVYkdbUVhaTV1TVmA1X1pWXVNaXktfVVVgTWBWWmBFYFNZXFJdVVBcVWBWUWBCV1pPW05WWClkVU1SUFFLQzMzNzkuNDE1NTQ2NjM1NTs2NjIxNDo4OTc3LDEzNThaVVZWV1BQUExKSUtIR05NU1VMTU1OTUlTUVZSUFFNS0ZHR01RUE9QS0tJR01XVVNiVFNfTlpIT15SXEtRXEdeV1VeVVtRWFZLWVZPXVFVWU1cUVJfTmNQVV5OWVZRXEVaVVJZS1hXUl5VVlxTYk9TX0pZTUlgTVxPUF1OXlhWXV9UUmRTWVJbWFpWVVxVW09dXlxYWVlhV1VbXFVdUl5ZV1ZXW1taWlxdVl1WXVlbV1JbWFlVWlZZXlNdV2BXXVxdV1ZYWFhRV11bVVZUXF1aU1VVS0owGhsXGx0eFxoYGBsbFh4mDggGBAQCAgEA","S19/28":"HBUdFSAZHxweIxsjHiMYJBglGSUcIyEgJhonFy0ZNiQ5JDoqOjIuNiM2HjcjOCU6IzkqNjEtNSI3HjceNyQ4JDkrOTItNiM3HjcjOCc6JjosNzIuNSQ3IDcjNxs2HTYiNjIuNyI5HzocPCY7JzwpPDY0PCY9JTwZFhQaGUBOTUU8SjdMOEw6STRKN0dCUEo/SDZOO085SjJLOUZAREU+STVPOE44SDRLOEc+QkU/SjNNNlA2SzVPMUZhWVY9TDdKPE48STdGO0o/T05BSTRJO006STlJOUtCQ0U8SzhIOU83STVJPUdBREU+SzdOOVA4TjlJQUdDQkAuOSw5KTsmOCk4LDovNzYtOSk5KTkmOSg5KzgwNTYsOjE/L0M8Py07Nz0zO0MtOyk7KDsoOSk8LDswNTs7Oiw7MEAxQTI6ODcxNDgvOys8KTooPS09LjkxNTc5QS07N0MvRTY8OjcxNDgsPSs7LDooQCw9Ljs0NS8sQkNERkRBUT1HPEVCQEM1SzVEN0Q1RDNHOEU+P0M5QzVJN0g7RzJHNj89O0EwRS5CMUYzQjVFOUM+PkA1QDQ+OD01QzlFQEJAP0M9QkFGPUFFRUFGOz8/O0E1LjIxJSopRS9HNj8+PUcvSC1HLUcxRi5GOEBAO0Y0SDJHMUkvRi5HOEA/OUQvSC9GLEkvRC1IO0RAO0QuRixCMUU2Uk9UWVNYV2RTW1deU1VWV1hfXFxRUFpXYFRcSFpJT09cVF5bUlVJVUdaWFlRUktIVV5dZF1cVVNFUURRLw0IBgUDAwICAQAAAAAA","S19/29":"Ly0lJSQgFCQkIRwTHiclIxghN0BAWEZMQEtURS8yWlpJSENKU0pNNU5RTEpFSFRMNzQiYEpKSkhQVl1QWVZaTEtHSlZDLzxSW0dORE1YSEw0V1hMTEdLVks5M1BhUUdNSVVVXVheVE5EPDY1L0I5NC4wMjUvKy8pPTg5KjIzKy4oLDMzLTMkMS0rLDQ4TExVSkdTUFFKS1BLUExMSFdMU01KWV1YS0lYSFZRSlpBYFdFUUtXU1dXTVRHPj46NjRHPjZWSUdVSldTSUtRXFRLTVFQU1BWV0ZkUkxYTlpOW1tUOzo5NzI0Ozw8QEpPREhLRVlEUkxRSUdBR1JHMyZEXE5EREVLT0o6QUhSR0lERVU/Ki5TU0NMQUpWUVlOW1pUTERRU1U+LE5eUUlGTlJSUTRaUVhNTUpQVkcxQVVYTEtMS1xTYFZXWEpCQT4+Ozc3OEhBODY2Oj0yNS1GTT44OTs7OjMyQkY6Ojk1MzU1MzZXREBCO0lBPD88Sjw5Oz8/RkA6O0pAOT04NzY3OjU7ODg/OzQzO0ZBTlBTSkNHVEREUUBWR1I7QU5DSFRAUkhZQEJYQkpWR1FAVkM7UklFXURWRFFAQUlCQ0xLTE1PS0NGU0dMU0dVS1c/Q1A7SFtMTD8+Ojw/QDtORFRNQlJEVlBASklXTElMUU9NS0xVW1VIRlJGU0dFWUZTS0ZUSFBDP1RQVE1AWEVQRUhVTVhNQ1VDUk1LUk9fUUVMS01LSUdWTk5JRVhLUkpPXVxMR0BGOUZFPUI4QkI/QDpCUkhESDYTCgMDAgEA","S19/30":"DwkPDxgdGxwXGA8REBYVEQsQDRgdHRsXEw8OEhciVU5CWktBRk1MQkhNTElPTkdCVkpBRkZIQUZMSklRT0hBV0lCRUtJQkdNS0lPTkdBV0lCRkdIQ0dNSUpSKhoZGBsbGh8aGxocHBsbGRwaGx4iHyUkJiYiJR4cRj07OjgxMEFYTkpVXEtDXVFSYE1bVk1UTklRWkhGWkhLWkFfSj1VS0dTW0k/W1FRX05aVUdSSklOW0xHW1JNW1BiXE5VSkhTXEg+WlFRXk9aVU1US0lSW1BRXkZHWj5kVFBUSklTXEk9W1FQX09aVElUTkpRXExHX1FQX05fR0FQRENIQ0ZIRkJFRkJDREVGRkNFR0lKRkZER0NEQ0ZDQUNHQ0VMTUNFRkNDREVHRkRISkpNSUdFSERFRVdGPUBHNDsuUj4tRD9OP0JAOTlDNTsuTjwtQj5NQUdBOjpFOTwxTzwuQj9OP0JBOzpEOT4xUT80RUJPREVFODY4MSwrVURRWU1aSEddUldaWVhNWUNTV01ZRlRVSlBSV1Q/RT9JRk5LUlFdUlhaWlhLWERTV05bSFNYSU5RXFtOTEA9Ojk3MzM0Mjo1MzUyOjw6Ojg3Njk7OTg6MSomYUpVZExcW1FcUlhbVlhJX05WY05ZWFtbUlhdWldPXUlUYU1WWFBWUVZbWVhPXUVUYVJTVVhTUVZXWlVQTjsyNz5BVVVcU1daVlhJX01WZFFaWFxcU1hcWlpPXkpVYVVaWlNWVFlaWVhQXkdYYVNTVllZSFNXW1xTOxILCwgGBQQDAgIBAQAA","S19/31":"ExcVFBQdEh8VGxcUFhwSEhQUERghQywsIUQwJikoLUQrKzQtNSUmJS49NygnKkM0NDc0JEE2NzI5LCgkJzNDMS41LEQvMTUuOTcqLDAyKSEpLjJBLi0pPS4tLjQvQDc2OTc/NTAtL0E6KyQjQDEwNDJCQyYuJiglPyUhHko3KS0nQCowMDBCOTMxMTFEK0M3N1ZLV0pFUElKV1tbTUlOR1BJUVZXVFBLVUxGUUpUT1VXTk5MSkxMSlZKVEpMVktPTE5SWFZYVVVKP1BHU01aV0tRTkhOS0hQU1ZKU1ZLVUpNT0xNPy0oI0E1Njo1RUQrLiYnJz8lKxJDQDo0MkcuNDdCQklAPjw8OTY5Nz9JOz9ER0NIR0g9REI4ODI6LjM7QUJPRUE/Rjk3QUBGS0REQkZAOz5DQU5AO0I+U0tOUFA8IjIzMzhBOTs5P0g6PiQ9RkRBPzlFMyYpLzsmJyQvM083LixBLjA3NjhAMi8kNkhFLU40Sjc6QzpOR0xFRTVLNjcrQSogQCU2RUZISEBHQUY1NC0jHBsbFhYaITY/WVJVTTlWQU45WlVZX1JNUkhJTVBbSEtQTFVLS0pOSFtOVExBU0BVUE5aUFNVSlFWSlBAR09XUUdKSERDSk9YSU5GNUs7TjdOT1BTVkdTSkdNQlZMVlZRTFZVUlxOX1NVVVZeV1lQYVVTU1VRW1FRXFhTTVJYVVZXXFtSRVROVlNOUlJXUmRYW09WUVNTV1xYW01RVFJMUlNbWktaUVhOU1lXWVJXS1E6Mkg+KDJCHgsCAgEAAAAAAAAA","S19/32":"MSUhLDQuGSouMSUvIi0oJxktKyQnIDIiKxoqJi4jQTJFMk0wRzdGN0kkRjNAQz1DPFA8RTlRNEcxRzNAOEc4RUJLQEBQNUc7RzFAOEM3RDNNPUNEQkQ+RCFEOT4jOi01MTsqMzU2MSxALjwaPjE1LT4sPCc5MD44NjIEEipCUjoPSTdLQj83Rz9BQ0M5QUpCSi5HPU84TDtFOEsvS0VFTDpHQUguSUNEMkk2RDpMRkFDQU44SD1IMks1OTlGOz07QUQ4PD9FMEM3RTdKO0k3QjY9NT4+PUU6PjhFOEsyRT89M0E/Ozc/PTlBN0QrQThHM0Y3Oy1END8/UUIvLS0mLi8vMjAwKSwuMTktLzUrLzA1MjAvNjIzNDo2MTU4MjU3OTU4NTEzNzs1MjQxLjAvNCskJx8gNyVJOU5ASUFMQk1ATD1QSEZMO0g7TzxSQ0ZBTDhNRk5FS0lFUT9IP006T0JSSExIQUBMSEdJRU1AS0FQN01HKgQZKkdWKztRUEZZP1NIWD9XTlBPYE5JSk5OUlFKUkBgQ0tXTEpRQ1FNU09MUFlfVkpbUFpVP09LT0lRTGREWVtGWFdNIj4yQCg+PUA3PTRANkdDP0I7RDxKRkMxTkg6B008S1NWTkdMS0pOWFNST1FHSU9RTkNQUUtMUlFNSFRQT0tUVEhMUkRKUlRRRFJIUUJRVVBNVkZQRk1SR09UTURTRkFIVk1PS1FPRE9YTklHU0lQU1BQRlZRS1FVSkpJVFlLWE1YO1ZRUUtYTE5NUldPWlZNSlVVU1JPTDEVBQIBAQAA","S19/33":"Cg8VFhURFRodGBsYIy4jKi4xMi87REAtIS4gMy0mODI3HxoxMTcmJzI0LC4hKDUrKDArNicvHB45MDYwKz42NiMfLx82MDA5LzAhJzYsMB4uNh40IBszJy8oMTgmMyAeNSwyMTA5LSMqJCEfISIlKCAiICAfHyAdLDIxNC4qJy8rNCkzMjQpHyMmKy41PF5MQzI7T0Q/PjhNO0QtO0FAUVVSU0BEMUxDPz05OkQ4OiYvO0VELT1WRkAwP1NERz48ST4/MzdCTkw1Q1pVTDxERjxJQEFFVExCLDxkTThPWCoeHCIbHSEmKSEgIiktLCsvKyotWC89JCIuITswKDsxMyooOzI0KTFQLzoqHjMsLykwNigxJhwwMjc0NExKPC0hKiMyMys3MjUpJzM1ODEtQU4sMR4dPCYxNS85IjciHjcrOjhERjs1LjIfKDw8LUI2LDA3KCwwNTI9NTIsNCgoL0MtOzEqKTEmKC04MD0yNzw5LTU8Rjg9OTY5Nio0MkA4PDswLTElIi05MS08MS01HzUmOzI7Rzs3MzlBODdAQUQ/Ojc6QkVHNDxBODc6PkY+Oz8+RUE8Nyo4RUI6R0xGQTY3PkA/O0JIQT01OUJCPj1GTUpCNUBART8+R0FGQTs5LVNMOUxZVExJSUpJTVFFUEk/QT5BR0RIQUhWWlVOVFFJSUhDS0BCOzRKT0hGT1JPTEZRRD0/Qj1UQUc8QEpKSEFFU0xEQ09PSlBET0xSTkZCP1FTRU5TNSsqLishJSosJiEkLCwlJCEbFRcNAwICAQEBAQAAAAAA","S19/34":"KyomIiQmKB4aHx0aIB8eHx0cHh8sLicZHx4ZHyEdLSMuIjgvLDEnKikrKDIuLSYsKDgyLjUoMjAqKy8uLScsJjUxLzMjLCsoLS4yLygpMDc1MDIrKzErLi0sNVEsIlNOOTBTVCAaKlhVP1UoHlQ+TiBPX0lcUTdPTTUfGBgaL1hgRjgyS0YyM0xILSo1TEw8TTAySEM1OU1KLS0ySkozTzUySEBAMEZJKSw0S0JCUDE3RzZIMz1LNzEtSDlMSDM2SzZNNDZHQy4wSzZMSDE2P0NLNzlKTTAuQUFLTjU5OUpGMDFLSC0qO0pNRkY3N0pENjNKTC8vMkxOP1tLSlVGKzROT0JKTVxPPmRAQWE9Py5KUUM5NElKT1lOOV49QylAU0g0R2BOU1hHIl0wRywxVFE9PUVHTkI0LCQ2MCw1Ji4qLSswLy4oLSc0NC8zJy8xKy8xLDVWQFBAVUhMRUVNR1JEU0lTPVY/W0NaRlVLT09HREYzIhsbIDpeXzo5NkhMMjVESy8sO0lNQD8yMklMNjtGSy8qNElMOUY4Nk9LNTBKSCwsNk1LOUw0OU48RjNKSi8xMEs+SjgzJiYrIisiJygxKlRNXysnJyMiJDkxNDg0MERQW1M5NTtETDk5TU42NkBESkcyMzRMTTk5TU43Mz9OTUNHMjJNTTs4SlI2MjVOUDpMMDBGRTk3T041NDVLSzxKOTFKPEo3SFAxNDVLQUxQKzZLOk89Q05ANzVOPUxQNTdKPk44PExJNjJNP1FUNDg/SEk0NUlONzQ+SEovHQwGBQQCAgEB","S19/35":"AQIdJhwcHiIlISQnJysfIiIjKyUsFx4/NjowOTM4OC43KTgtNDgqPDc5NCY4NDYwMzQkNCcwNzY8Lzs4MTwyNz9EPzo/RTk+NkI4Rjw7OzQ5PDs2LD45OTM0PjlALC09OEM5N0I0NUUrNCwXKh0oMR8nHiIyHyofFyweGhYYOCQ4Jh4yKiwzIj4xOUE0PD0qJyU+OkE1QTs3PTNFQUNDQkI8QD1AQT9EOT08OT45PDY2LSQ0PDk8LjwzPjtCSD9FQEJCQUdCPjs5NzlBOzk/OUNERUFAQj9GRENFP0dCQ0REQTw2Qk9IRiczVEZGJitURE0uJVZFOTY2SkE7PThPNz09K0A7Oj43Qzk+QjNGPDhMO0RHOTo5MlA5RkA3TDk9OCpQNklAOlY7QUk3Rjc/QjRNPz9NOkhCNUBGREY7UTA2TzVNPjdOMy8rLU48RTw+SEBFQUtSRUVGSFFISElPSUE6RDo7OztLR05HQ0w8Qk9IQTo0TENEPTpFP0Q/P05COz4/Rj86Qj9AQT5HSks/REtIREZJTU1HTTw3NjZSPDlDOk87PD45UkZDPz9RTENAREhQOzg8RU46MzU9YD0zPzxNSkpJRk07PD4wXkY+PjtYSENCRFdKQEBES0o9PD9JUz8+REVcPlNBQWQ7PTszWT9IUEdYQkRLOltHR0hDTUNBUDtTTEhZSEZNRUhFRV1BSjpFV1NLV0hZR05LQFhBR1RET0ZMSjxRSkpaRktQS1ZGSk1ETks+XkNPUkNdPj1GRkctKBgRHxoUFRIeExcTFyEaDwoHBAMA","S19/36":"IBkZGhobDxcSGRMZGB0VISErKDUiJi42HkNCNRAWNiotLTMgOCY1KjY1MzIzNiouMT4rLio7KDEkOR41LTU2LTguPCw4LjkuPSI6IDszNDMzNC47LiFGSjMTGjgkJCkyHh88MB0oMSMXIUcmGyInKxohRik5KzQvKEFTWFlVV05NTE9LRUBEPDtENTw6OjY5TTxENjI2NzRHOz42QkRFO0JCPjs+REBEPz48OjtCSE9BRj08RT1NREVCREBAOUw7Qzc7Oz88Pjs6NjU7OU40TTFCPDw4Rjo7PjxAQUw/QzlAOUM+TUJFQkhCREpFRkZJPEJFWFVPUFcnFx4uJDktNCwsOCcfNzsiJBg4JzA0RCo3LzM7ODk+NT8yJC8yNSIsMTohOzIoLSU0JTc8Oy8tI0c7Ni9WRkdIRTwxPTYvLEU7MyYoJC01OT4wOSo8Mj80KCopGh4fQj86NT8+LC1KMCpHMy4bQz06LUI7NjhFQD9GXVZZVVZPTUdCOjZRPkQ3Pzw3My84NDg0NThHPkI2NTY3KTw2Njc8PDk9QEE6Ojo/PkA8Pz5EOjw8QTtFNz07PT8/Njg+PjI+QC4vQS8tJTgkJTAwJS0wNSgxJz0uOEc4QT5FNzU8Vj5ONEksR0BFQENKRkYyUkhIQVIxSzRYOlI6Uz5JR0FEQFBATD5UREs/VTxQNVQ+REdQSTtRTkdGU0JRQVRATD1TOE9IVUpFT0VDO1c/S0dZNk40WEBVRU9IQlBDRkFROks7YUJNRFRATUJdXkZUVmRFWVNNVFsxEgkFBAIBAQAA","S19/37":"BgoQEhYXGx4fIiInKSkuKyQrKik7KTgvMkFLKyMnLxcrKj08OSorKzQfJy0rOUUyLC40HyszPzshOzEoMy0oMC07QT8vJiYvIS86KDs6KCUgNB0sJSlKPSkfKjMYNCo+NBYaFxZJOzAqJ0Y3KzopQzcrJyM2NikhKD09LSwmQD8rNy9AQjYuLDtELUk7RF1GQjVDY1w5NTBaRD9BQ11JQDw2ZEJLRjhLWllXQ1BHQDtAVk07LC1QPjhLOEZSOVc+UkM1PkZUTkFMOk1DOVFDS1E+W0VRUTtARVJYPjs8PjIsLiwuKS0tKywrMi8tMCopLS0uRS4/MD42LTImJUwjRSBINicxKytHKkMqSzcwMTJITixIL044MjY6NEs5QTZIQDEpLSJCPzk8SEMzMjAnPEo5O0ZCOjQ0Qj9QOEE8QTgxNjE1STk0Mzk+PkJER09MS0hISEdGREFFQT00MzQxNzo+QUJDRURHPSouLUdGPzsxNDEyVT1PU0JFPkM9OkNIQFlJRkRFSktQPj9eVU9GRlQ1Ih0bUENGREBVU0hCQE5JRENHWE47REVIQkVNTlZVP0I9T0w9RFNTSTo2NURBQ0cyQ1JGPjVHRUZBT0xJSTs4PUk7Qj1LU08zOTtJOD5IQEU5OT08VEZOSTRdVU89PVtBPj1OTUlBRUJVOkFAOVNYRD9DTE9FPktXTT45N0dFSD42TFpBPj1JOz0/Uk87TTw+TUU7QTlMUE9APj1WRkFKQFZUQkFHUDgnGRgaGRgXFhkWGhgaGRcVEw8MBwMAAAAAAAAAAAAA","S19/38":"GhsZFhkZEQwgGxEXEg4KGR4aFhYaFRIgGxUaFx4cIkFFRUVEQD4+ODQwMy0mFj9HRUVHPzs+R0IyNzg8NDlHQERBQjtCQkAyMzkuOENHP0FHPjtBQ0FDPzMtIC0mOzo4NzQjODA7OTk3MDUyPDYzNDErNS8vMDYzN0RXXF9ZXFNRT1JMRUY8ODw/OkJBPDo6QEA9Ojw8Oj1OSzs9SUY6QUpEOD5DREBARz88PjxASEo/QU1JPz1HQkVAQDtKRUNKPjlDRjxKTDw8PTU2QkUtNE8zNThJUEJAPzc/P0VGQjhDRkZAT0tAQjhEP1lSUU1WTk9LUUE6NzQqGjhBKBIWF0E6QjcXCxArQjlCLA4LCzw9QDsfExUUEi1ENBwXFTk+Pz8jFBsdRDlENx0ZFDNAMBMNCAYGDBpDRURFRz8+PzkzMDQtJxZCR0VER0A9PkhDNDQ5Mz48SDtHQTw0SEUzMTY1LjpAQz43RT87Nkk/Rz41LyovNDAvLSwqHlZZYF5bWVRRUkxDOzlHPEVDNzI+PTg0REU1OzVGP0BHREBAQkI9Ozw4NjZBNEBHREVCQ0ZCSDgxMCkkKDY0HBkrGBIcLhgVFSciKTc1KCAxHyAqVWRbVFpaTU5hSUc+RkZDR0lBSUVHQEFJPUI7SE5FVExFRUdIT0JNS0ZDQ0VFSEdIREBGSERMREA+SU1JUUlMTUVMUENLSENGPUpBQk9FREVKREVMRT8/QE1IS1BKSkNPSU1SU0hGO0tDRU5IQkFDRUhEUUVJRlJNTEpOVUlYSUUoDAcEAwIBAQEA","S19/39":"DQwTFhoeHB4cGh4cGx0bHiIgKCVQSU1HMykbFyc5Si89Pj0/R0JCT01PSkZHQDk3Kz1KUUBYSlQ+TD1FRldOUkYzLCIbO0lYTD5OOTdCVEtaWFBJREhCOy8pO0VMSllVWFBNPD9FV0pFPEJFRjg8Q1M2NzUyODk1O0JSTEhDQEFFPjxAS0tEPUYxMTVHTEldW1tbYlVTUFVbWFhaU1NXW1RSWVtXWltcW1RVYF9eWl1VZFhSVlBQVmFZVVRbUU9SVlRYWlFUU1RaVFBWXWBUVltaU1ZYV2JbXVdgWFFYVVdWSjgyMy8rMCwmICAhJiEfLykyNjRPRk5EOj0rOkJMUC9NSEZMS0ZIUEpISkQuPD4xRUNKT0VTSVVETj5FQFNGS0U8QjQ3QUZVP0hQK0JFVEVZVkZGOzRANDhCRk1QT09SVExJRk5IPj9LR0pCSDhGQk5OSEBFPjQqOEJHU0pNP0FEQzU+QEJAQT03PjY2Ok1YTExLR0lPQz9MUEJERDw/OjoxS1VQUFNOUlZQQTZNRExDUEZHTFRbVmFYWV1cVE9QU1hYWlBOUVNWUVNXW1VVWlxYWFRfWmRdXlNhW1RZUlBbXVhbXV1QT01VVFtaTEZVVFtTUFpfXldUWlhUUl5dYVdaXGFYV11bVVZdWFpbWk5LU1BSYVxWUk5VWFNPUVxUWVdbV1tXXV1eXF1WYFZaWFRVYVhZV1lgUFJRTFVeVlBOW1dcVFRVXFlXV1xVVlhfYGFeXlpeU15WWFJaNjElIB8eHR8vNi4+J0AlHCEpIyYSCAcEAgEB","S19/40":"JyUlLicpKy4nICcmISMdKSUjJyQlIyskJTE1KjxPY0MsYjEnRU4yTT9FX1xZWjhHY04/UVRHWz09S1NMWU9QWUwiSE81Tj5GXFpYXEREXD43S1Q5Tz5OU009Wzs3YTFCUFZKWUk9VF1VXTswZDNCVVhIT0NHVVdQWFpXTkNLR1ldV1lRVk9KO1VeVFRZV1hXT1lVVUxLOllgXlBYVltPUVpMU1VYTldfVFJZV1VdWl5QVlBTTk9ZWk1VV1hTUltQU09PRllgWFNYVVhXVFZMVE1SQ1hhXVJWVFlXVFxTUk9LQVdiWVZaV1JeVF9QVFZYVlNaWk1YWFY7JUc+Ix1WN0JgMjxHVFJMIFVKIx1UHFBWVF1UTk9MJU1HKChZR05eSUJET1xeMFJEKytcQUtTQ1tSXFZQP1lPNTFVODNQPVBTWVZMP1BQNDVbR0NbU0FIUFZRP1ZRNTFaRlFcSEdMRVBUW15USTxaWFBdWENFNTY3QUJCRUs/XlVWXlNRTENGXVdRWFhUVk5VVVBVTEtPXltXWFZSWVFUXlNUVlFSXVhQWlpVVFxVXlBPTklKWVpXWFxSYE5NVjk9UV5RQ1RbUUJVXlhMXFRKU2RgYFxYUUtKV1NRVUFOUUtLU1pQUVhUWExRVkdMSFBRWldXU0tIVVJQWERLUExMWlhRTEpKTF9VWk9SUExGR1JXU1ZOVlJPWk1QTkxDVFVRSU5MWlRXW0tTTk1NXVdVUk9NWFBNV0VEU1FLW1lUT1BOTWBYXlFWUU1bWFdUVFJJKx4YFhEMCgYFBAMCAgEB","S19/41":"AAcPEg8PEBESEBEPExESEhMTEw4HBTAtMS8uKiYmKy8rKzAwLy4uJwciLDQrKSkoJyUnKysqKy8sLS4tKS81Wj88MzMqLDFNNE4/OTE2NDMuSk1KUTc3OCsuLk49PVI2LjQ2JyxKRUxeMDI1ODs0QU4vUDM2Mzk4NDdPUlE8NjI4NTQxVDQ+SzU8ODcvHAMCQz8uPzk5OS86OTY3I0A3MT8qOzYuSSQ7MS9MMTs7L0Q6OzwzRD01ODdPLTo/OUU9LUM8STAvQjNAQzVAOzxKLj43P0U6RDc0Qzk8PjBIPDw1ORcREBARExAPEg8REBASDxITDwcFKiUdGh4WCQ4VECYrHRoeGAkPDBohMBsZHRoNFQ0PI0AmIyUjGxIhKTVBOTEvNywpKisxOy81ODc5MzMcLzk7LS0qLDEmMCowOSwsKjAwKykvNzgtMC4qMzErLiUxLTQvLTQvLScpNSs0KTQyMDAtJjErMSc0LjUlGhUuRC4rMCkxMi0vKDc0MTQyNy8uJyo7NTgzMDk4NDYqRjJGKjA8Mx4eHVk/MEAyQ0g0RztDPjRDOjtHOkA2P1wpPi80SzpBPzJFMz07MUk9OTo+Xi45OS9JRjdHNEc3NUM4REI3PjpVRio+MUFHNkU6OEIyQTk6RzwpICxkM0g3NVpBR0Y2UztCQjhTREBBP2I6OEQ2T0w6TTlPRDZMPEtLPkk6T1kxSDdGUz5LQT1QOEVANlVBRDs+ZDJDOjNVRUVGNlQ8QkM8UkRBRUAqEg4RDw8RDQ4ODRANEBAOEA8IBQMBAQEAAAAA","S19/42":"CwwDCgoMCgwDCgwDDAoCCgwDCgoMCgwECgwMCAgMJSQeEicjGxkgJCEdICYbIyQhEyciGhgkJSEfISYkJSIhEyciHBcjJCAfICckJSUiEyYjHBclJSEfHykdQTUjFDYUJDE1KBY0GScuQTsUEzETMCssJCArGCIkNDw7Ni0lJzJCQj9EM0ouTDVJLkcrTSlFQUFDNEstTDRKLUgtTilFQEFBNkovTDRJLUcrTSZFP0M/OkwtSzRKLUgtUidHO0Y9PEovTDRKL0kxSx5HNUk7PkswSzNLLEcpTidFMUo8P0o0TDNLLkgwSx5GMko5P0g3SzVJLUcsLRk6QEA/QEA/Oz8/QDw/QUBBPz4+PUI/PkdARD0+Q0FEQD8/Pz8/PT1BQkFBQUBCPz4+O0E/PkFBQEZBRjZLQTsvP0A2O0c/QTxBPC9LQjswQEE+RUc/PkM/SUNMR0k4S0hHSEVLR0dBS0NNRUE5SERCS0BBRD49Qj1ISEI9Oi0gQVBUSFg5XTJbOlsuVzBeO1FPTFc6XTRcOFsxWDFcNFRNTlY8XTNbOVswWDFeMVVMUFJCXTNcN1syWDFcLDUsJyUiHhohJiorQjg2NC4vOz0wLDVYTEc9Lyc+NmBEW1ZNXD9bN1tAXTpjLlw6XU9RW0RbOF0+XTw9Mls4X1BWWEVaOltBXTpkMFg5YElYWExaM1k/WzxHNS4yNz4zNTtbOllEXTpjL1s3XUNbU1BbPFtDXT09MVs3X0RdT09WQ1lFXDpkM1g4YD1eTlNVQ1lCWzw9MhsQDg0JBwUDAgIBAQEA","S19/43":"AAAAADA5LiclNyAqJTAxNicpKCgfGiolJlI4LiQsTFAzKitYHy8WEjVZMCMnTzA3KT9RLzA0OE01LRYTI1lDST5GQjglJUVKRCwvUkEyFxQXUkgiIURFNi0nUz0xLTtASCoeEhdNTUBPOTIiIiMuKSMoJzEwMCgkLzQnLiQwTS9IPjdSLUc/Lk5NS0pLUE5DKSxkNFk8STswKjE1TDZPMkpNKyAwMVI/WThQOjgpKCNKOU80TUw0LzA0Uj5UQFU7PTUuMUlBTTlNRj8jLTNLS1JHVEY8MigwRkFHQ0c8STE1MD9MQkUgMi40KTJNWT1OLSogHiEiJk84LR9ILiQnOEhaNUMbGDdYMCUwTzAuHz9RKzI0NU0yMhUaKlpCSj44PDQnKiwyLS0rUjczExwXVEUjLUhCMDEtLB8fKB9WRS0cHBdOTkRPODgyLiclKCIdGS1EQ0A5My8pJyUuQkE9NC4oKCYjICYnIR0fR0dDQkBXRkdESE4tOEdFVUdKRUxNLjtKSllKT1xGWk5JXUlYV1xcWFRaUCsdQzZQTzxROCMhHjUuTDVNPTcvUS1BPkRGSUAsMlI5NyJDRkhDMzdPMzU2PkdOSjhAUUE3KEVHRUYwNUs2Mkw5TUFNPT5LRy4hLk47Sk8vTzpKVzZaPEo+NSsqOFE7UTNNTjMwNTVVRFo6Ujw9LTcxTUJRNk9LOS4xOFJEVkJVPz4uLzJMR0s8TEZCLDc0Tk1RTFRIOiozMkNJSURGPUstMzgtLR8fEiIrIBgfGx4mJBscLCQgJQ8GAgEBAQEBAQEB","S19/44":"AAAAHh8cGhQdExEVHRkaGBMNNDQqIB4eHxccGxoaEg0rVlMpRUBQLk1GNS82RzdRQlInTkBFM05JMDRBNUZQREQwT1AwQkBMKzNKK0pRUDZFPVFHTUE8P0cVFkIrIBhEGCEYRxsxP0YmEUMZEhZFHhc6MjY1QkM1NE5ENyskIh1LOkovSzJMM0lCQ0U5Si9PNE4ySkVGRT5KNU88UDZKPkdBQEw0TzNON0o8RkdASjVJNk0wTD1HKy0wM1Q3TTtKPEZDREc3TDBLME08SkNETS9ON0w4TTlGSUNIP0s4TipNO0ZGQkM3UFEnNk9FJD8/Sj9OU1NPGBwTFBUPFxsMGw4RFRQZDhoPEBMVFRQXDw8JCgc/PzEsHxsZHiQfGBMYFxxCPDEoIBgaIyEdEwoDDkNJUx5EOkcpUUwpJTxARFRBSxlHSzRARE41L0g7QFRMNTVITRxMQEceLkwwSk9QH0I4SktNTD5KSEhLS0g7MSguLjtOP0ZGRUo5TjpMMkk/QUZESjFNOFA1SjtHR0ZKQVE8TjhOQExIR0k2TjlNOE5BS0BOSjxPP1A1MjkzNC0xMDU7MDcuLCQ0JTYyTjZIM009QTs+MTM2NTIsVDU3OUdFLE85NDEySTZGSzIwMlE4NU5EL0pDRDxkQzBAMk42T0NCOTNOOjhaRzc4R0g2VkhSP1VMUEFMTkpLQ1Y4U0BNP0hHREs/Uz1QSVBATz8xNUtVOFM+TTdJSktERFFAUD5SPVFJTE9JUTpSPE86Oz03Jx8ZFhQREA8NCwoIBgUEAwIBAQAAAAAA","S19/45":"UyAIIAwXNzcTIjgxJ0IoDywPMSs7KiVJPBhWLRQlGRUEQiMVNxRBRDYTER8tLjUnLTkcCi5SHwxNHhhLNzQvLzcnQigZPSQ2ODwyJVQ0Fk8qGD8wGBhSLiQ8IDxCMxoiLy8iTjM0NhwoRFEhGkIgF1E0ITotNiM/JhA2HTQ7OjUuVD0eVyoaLyIaOU0oJj0uPUYwGiQkMylMMC4+IhdDQx8WSx8ZUzAwNyY4JEIkFjogNDs3Ly9QLhNQJhlMJxw+Rh8cOi41UDIxKyIvHFA0LTUYJkw+HyY7HBZPLh4/JzgtPSocMCcxQDQzPU05GVokGywXHUZBKCBCOjNJLCAnHTcpRismPiAUV0EeGxofGkwxLSYXQjs9HBYmGRlGLDI3JT0pUCMaGhgkPzAkICkvKlAtLDEfNCM6NigzHx9SPiMZFBoYTSwhNx85OjghEC01MToxNEI/ODVIIBclHzRJQCkvLysaTyQdIxY6PUU+NUAbEFUyRUo/Qx9SRDdSKUBEM0AxSUArSzpIVzw9PktEMGQ0O00oQ0ZFQSZRODFNJ05MQlMzUTwyWTBGSi9DOEw/KVYxNkUtQD88QydLQURbM0ZLSUQvVjozTiZDTDdGI1U7LkUtSk02UEJTPCdZN0FSMENESEozVDkyRi9BRzlEJ01HQFwwQUpGRzlfPjNOMENSN0U8TjwnTTRGUDRTREZBK1o6O04pRkk/RClWOytGJz9GMEMlTko8XzZBUD1GQk0/LE81Ok4vSEdAPSVGPz1PLlBPQT8eNQ8JOh4oKisLCAYEAgIBAQAA","S19/46":"PR8JBikXGAUCEykwGiAOKQ0KGDkiDwMBLzQ5DQY5OhAIKjgSAwIMQUEqDwZKHwsOOTUjHBkwNBgNKBU9FQwiNhoMBgQpKUEUCCoZBwVBMxEFByNKOysrDjoVCRtAHAoEAysvQhs7JkoTCS8zLS0NEUM4PRgTSTwaE1ImMR8cKzlCJyoeQCElN0IxLywlPENBGhg2OyYdUEIzKh8YRj06Hho/IyEVODEoHg82QEEhHhRTGS06OjIoIxUvLEUZFDE1KCNMOTcpIitOQjc0Ez8zKCJAIzIoGDg6RChOJ0gzJi4zNTcfDkc6PyEdQiwbHVQoMCQcJzxRMiEdQBwkMkAyLSEfPEJDGR03QyUcTUA1LCETRTxAIRpFKTAuQTtGMSw8RUIlJhtGIC08OTEpIBU0LVcjFis0KRlGMzQiIihNPjU0D0gzKSJBIzIoFzg4RChOKE40Jy00NjggEEMyOhAITEAvIV9BOjVSOUBSQTMhTjI1NF9FSEw/Sk9NKTM4VDgwWVdGNVY3UUdZPSpPNDsmWkFNRlpFQ0hDNRxeNjpFUz43UUY/L1YsMzZTOS1XSEEpSzZWQj49Hk9EQSphOE1SU0hAWzs+LFhANz5NRzxPNlM9RyojUkIwJGJHRzdYP0VSQzglUzk8QGRMTFBDT1BKJzQ1VDcrVVhPNVQ2VUxcPS5ONTopW0NPTF9HR0U+NiVgPz1LVD44T0hCM1kxNzdUOzRYSEMsVzlcTk9TQ15MRihkPUdOVkZDXTxBKVQ/PD9RRT1PMlA8SisnDgsLCAYFBgUDAwICAQEA"};
+var PRESETS = [{"name":"预设 A · 同拍 94","bpm":94,"keys":["S19/2","S19/11","S19/21"]},{"name":"预设 B · 主副 140","bpm":140,"keys":["S10/2","S10/3","S10/4"]},{"name":"预设 C · 快慢叠加 94","bpm":94,"keys":["S19/5","S19/2","S19/9"]}];
+(function () {
+  "use strict";
+
+  var MAX_TRACKS = 6;
+  var LS_KEY = "tft-beatsync-v4";
+
+  var state = {
+    lib: window.EMBEDDED_LIBRARY || null,
+    waves: window.EMBEDDED_WAVES || {},
+    season: "ALL",
+    q: "",
+    targetBpm: 140,
+    quant: "bar",
+    masterVol: 0.9,
+    loopAll: false,
+    slots: [],
+    selectedId: null,
+    playing: false,
+    originTime: 0,
+    originBeat: 0,
+    ctx: null,
+    master: null,
+    analyser: null,
+    files: new Map(),
+    urlCache: new Map(),
+    rec: { msg: null, stream: null, dest: null, chunks: [], t0: 0, on: false },
+    tap: [],
+    uid: 0,
+    lockAt: 0,
+    lastBar: -1,
+    lastBeatIdx: -1,
+    dirMode: ""
+  };
+
+  /* ---------------- utils ---------------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function fmtTime(s) { s = Math.max(0, s || 0); var m = Math.floor(s / 60), r = s - m * 60; return m + ":" + (r < 10 ? "0" : "") + r.toFixed(1); }
+  function norm(f) { return String(f || "").split("/").pop().toLowerCase(); }
+  function toast(msg, kind) {
+    var t = $("#toast");
+    t.textContent = msg; t.className = "on" + (kind === "bad" ? " bad" : "");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.className = ""; }, 2600);
+  }
+  function overlay(on, title, sub) {
+    var o = $("#overlay");
+    if (title) $("#ovT").textContent = title;
+    if (sub) $("#ovP").textContent = sub;
+    o.className = on ? "on" : "";
+  }
+  function setStatus(txt, kind) {
+    $("#statusTx").textContent = txt;
+    $("#statusText").className = kind || "";
+  }
+
+  /* ---------------- library ---------------- */
+  function allTracks() {
+    var out = [];
+    (state.lib.seasons || []).forEach(function (s) {
+      (s.tracks || []).forEach(function (t) {
+        var c = {}; for (var k in t) c[k] = t[k];
+        c.season = s.id; c.seasonName = s.name; c.key = s.id + "/" + t.index;
+        out.push(c);
+      });
+    });
+    return out;
+  }
+  var TRACKS = [];
+  function trackByKey(k) { for (var i = 0; i < TRACKS.length; i++) if (TRACKS[i].key === k) return TRACKS[i]; return null; }
+
+  function waveOf(key) {
+    var b64 = state.waves[key];
+    if (!b64) return null;
+    if (typeof b64 === "object") return b64;
+    try {
+      var bin = atob(b64), n = bin.length, arr = new Array(n);
+      for (var i = 0; i < n; i++) arr[i] = bin.charCodeAt(i);
+      state.waves[key] = arr;
+      return arr;
+    } catch (e) { return null; }
+  }
+
+  /* ---------------- audio core ---------------- */
+  function ensureCtx() {
+    if (state.ctx) return state.ctx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    state.ctx = new AC();
+    state.master = state.ctx.createGain();
+    state.master.gain.value = state.masterVol;
+    state.analyser = state.ctx.createAnalyser();
+    state.analyser.fftSize = 512;
+    state.master.connect(state.analyser);
+    state.analyser.connect(state.ctx.destination);
+    return state.ctx;
+  }
+
+  function beatDur() { return 60 / state.targetBpm; }
+  function gridBeat() {
+    if (!state.playing || !state.ctx) return 0;
+    return (state.ctx.currentTime - state.originTime) / beatDur() + state.originBeat;
+  }
+  function clockOfBeat(b) { return state.originTime + (b - state.originBeat) * beatDur(); }
+
+  function effBpm(slot) { return slot.t.bpm * (slot.bpmMul || 1); }
+  function trackBeatDur(slot) { return 60 / effBpm(slot); }
+  function rateOf(slot) { return (state.targetBpm / effBpm(slot)) * (slot.rateScale || 1); }
+  function localPerGridBeat(slot) { return rateOf(slot) * beatDur(); }
+
+  function localStartOf(slot) {
+    var tb = trackBeatDur(slot);
+    var off = slot.t.beatOffset || 0;
+    var m = Math.floor(off / tb + 1e-9);
+    var ls = off - m * tb;
+    if (!(ls > 0) || ls > tb) ls = 0;
+    ls += (slot.offsetMs || 0) / 1000;
+    return Math.max(0, ls);
+  }
+
+  function mediaUrl(file) {
+    if (state.urlCache.has(file)) return state.urlCache.get(file);
+    var f = state.files.get(norm(file)), url;
+    if (f) url = URL.createObjectURL(f);
+    else url = "library/" + String(file).split("/").map(encodeURIComponent).join("/");
+    state.urlCache.set(file, url);
+    return url;
+  }
+
+  function soloActive() { return state.slots.some(function (s) { return s.solo; }); }
+  function applyGains() {
+    var sa = soloActive();
+    state.slots.forEach(function (s) {
+      var g = 0;
+      if (!s.muted && (!sa || s.solo)) g = s.vol;
+      try { s.gain.gain.value = g; } catch (e) { }
+      if (s.ui) {
+        s.ui.mute.className = "cb mute" + (s.muted ? " on" : "");
+        s.ui.solo.className = "cb solo" + (s.solo ? " on" : "");
+        s.ui.loop.className = "cb loop" + (s.loop ? " on" : "");
+        s.ui.vol.style.setProperty("--p", Math.round(s.vol * 100) + "%");
+        s.ui.volnum.textContent = Math.round(s.vol * 100);
+      }
+    });
+  }
+
+  /* ---------------- slots ---------------- */
+  function addTrack(key, quiet) {
+    var t = trackByKey(key);
+    if (!t) { toast("曲目不存在：" + key, "bad"); return null; }
+    var exist = state.slots.filter(function (s) { return s.key === key; })[0];
+    if (exist) { selectSlot(exist.id); toast("这轨已在合拍台"); return exist; }
+    if (state.slots.length >= MAX_TRACKS) { toast("最多 6 轨，先移除一轨再插入", "bad"); return null; }
+
+    var ctx = ensureCtx();
+    var el2 = new Audio();
+    el2.preload = "auto";
+    try { el2.preservesPitch = true; el2.mozPreservesPitch = true; el2.webkitPreservesPitch = true; } catch (e) { }
+    el2.src = mediaUrl(t.file);
+
+    var src = ctx.createMediaElementSource(el2);
+    var gain = ctx.createGain(); gain.gain.value = 0;
+    src.connect(gain); gain.connect(state.master);
+
+    var slot = {
+      id: ++state.uid, key: key, t: t, el: el2, gain: gain,
+      vol: 0.8, muted: false, solo: false, loop: false,
+      rateScale: 1, offsetMs: 0, bpmMul: 1,
+      entryBeat: 0, entryClock: 0, localStart: 0,
+      started: false, ended: false, phaseErr: null, buf: null
+    };
+    slot.localStart = localStartOf(slot);
+    state.slots.push(slot);
+    buildCard(slot);
+    applyGains();
+    renderCards();
+    if (state.playing) queueSlot(slot);
+    if (!quiet) toast("已加入合拍：" + t.title);
+    saveState();
+    return slot;
+  }
+
+  function removeSlot(id) {
+    var i = -1;
+    state.slots.forEach(function (s, k) { if (s.id === id) i = k; });
+    if (i < 0) return;
+    var s = state.slots[i];
+    try { s.el.pause(); s.el.src = ""; } catch (e) { }
+    try { s.gain.disconnect(); } catch (e) { }
+    if (s.ui && s.ui.card.parentNode) s.ui.card.parentNode.removeChild(s.ui.card);
+    state.slots.splice(i, 1);
+    if (state.selectedId === id) state.selectedId = state.slots.length ? state.slots[0].id : null;
+    renderCards(); applyGains(); saveState();
+  }
+
+  function clearAll(quiet) {
+    stop();
+    state.slots.slice().forEach(function (s) { removeSlot(s.id); });
+    if (!quiet) toast("已清空合拍台");
+  }
+
+  function quantStep() { return state.quant === "bar" ? 4 : state.quant === "beat" ? 1 : 0; }
+
+  function queueSlot(slot) {
+    var gb = gridBeat();
+    var q = quantStep();
+    var target;
+    if (q === 0) target = gb;
+    else target = Math.ceil((gb + 0.02) / q) * q;
+    slot.entryBeat = target;
+    slot.entryClock = clockOfBeat(target);
+    slot.localStart = localStartOf(slot);
+    slot.started = false; slot.ended = false;
+    try { slot.el.pause(); slot.el.currentTime = slot.localStart; } catch (e) { }
+    if (slot.ui) slot.ui.card.classList.add("entering");
+    if (slot.ui) slot.ui.card.classList.remove("ended");
+  }
+
+  function rescheduleAll() {
+    var gb = gridBeat(), q = quantStep() || 0;
+    var target = q ? Math.ceil((gb + 0.02) / q) * q : gb;
+    state.slots.forEach(function (s) {
+      s.entryBeat = target; s.entryClock = clockOfBeat(target);
+      s.localStart = localStartOf(s); s.started = false; s.ended = false;
+      try { s.el.pause(); s.el.currentTime = s.localStart; } catch (e) { }
+      if (s.ui) s.ui.card.classList.add("entering");
+    });
+  }
+
+  function play() {
+    if (!state.slots.length) { toast("先从曲库加入至少一轨"); return; }
+    var ctx = ensureCtx();
+    if (ctx.state === "suspended") ctx.resume();
+    state.playing = true;
+    state.originBeat = 0;
+    state.originTime = ctx.currentTime + 0.16;
+    state.slots.forEach(function (s) {
+      s.entryBeat = 0; s.entryClock = state.originTime;
+      s.localStart = localStartOf(s);
+      s.started = false; s.ended = false;
+      try { s.el.pause(); s.el.currentTime = s.localStart; } catch (e) { }
+      if (s.ui) { s.ui.card.classList.remove("ended"); s.ui.card.classList.remove("entering"); }
+    });
+    $("#playAll").innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+    setStatus("合拍播放中 · " + state.slots.length + " 轨同网格", "");
+  }
+
+  function stop() {
+    if (!state.ctx) { state.playing = false; return; }
+    state.playing = false;
+    state.slots.forEach(function (s) {
+      try { s.el.pause(); } catch (e) { }
+      s.started = false;
+      if (s.ui) s.ui.card.classList.remove("entering");
+      s.phaseErr = null;
+    });
+    $("#playAll").innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>';
+    $("#pulseState").textContent = "已停止";
+    $("#beatDots").querySelectorAll("i").forEach(function (d) { d.className = ""; });
+    $("#seekFill").style.width = "0%";
+    $("#tElapsed").textContent = "0:00.0";
+    state.slots.forEach(function (s) { paintPlayhead(s, 0); });
+  }
+
+  function togglePlay() { if (state.playing) { stop(); } else { play(); } }
+
+  function setTargetBpm(v, silent) {
+    v = clamp(Math.round(v * 10) / 10, 40, 260);
+    var changed = Math.abs(v - state.targetBpm) > 0.01;
+    state.targetBpm = v;
+    $("#bpmBig").innerHTML = v.toFixed(1) + "<small>BPM</small>";
+    $("#bpmIn").value = v.toFixed(1);
+    $("#gridState").textContent = "拍网格 " + v.toFixed(1) + " BPM · 4/4";
+    state.slots.forEach(function (s) { refreshCard(s); });
+    if (changed && state.playing) { play(); }
+    saveState();
+    if (!silent && changed) toast("目标 BPM → " + v.toFixed(1) + "（各轨已按新网格重对齐）");
+  }
+
+  /* ---------------- card ---------------- */
+  function slotIndex(slot) { var n = 0; state.slots.forEach(function (s, i) { if (s.id === slot.id) n = i; }); return n; }
+
+  function buildCard(slot) {
+    var card = el("div", "card");
+    card.dataset.id = slot.id;
+    card.innerHTML =
+      '<div class="no"><span class="nn">01</span><span class="bar"></span></div>' +
+      '<div class="mid">' +
+        '<div class="head"><span class="ttl"></span><span class="pill st"></span><span class="pill bpmv acc"></span><span class="meta"></span></div>' +
+        '<div class="wave"><canvas class="bg"></canvas><canvas class="fg"></canvas>' +
+          '<div class="wmeta"><span class="wlab">WAVE · 拍网格</span><span class="wlegend"><i></i>强拍</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="right">' +
+        '<div class="jrow"><span class="jlab">咬合</span><span class="joint">--</span></div>' +
+        '<div class="volcol"><input class="vol" type="range" min="0" max="1" step="0.01" value="0.8"><span class="volnum">80</span></div>' +
+        '<div class="cbtns"><button class="cb mute" title="静音">M</button><button class="cb solo" title="独奏">S</button><button class="cb loop" title="循环">L</button><button class="cb rm" title="移除">×</button></div>' +
+      '</div>' +
+      '<div class="cd">进入合拍</div>' +
+      '<div class="detail">' +
+        '<div class="dcell"><label>速率 <i class="rateV">×1.000</i></label><div class="drow"><input class="rateR" type="range" min="0.5" max="2" step="0.005" value="1"></div></div>' +
+        '<div class="dcell"><label>相位 <i class="offV">0 ms</i></label><div class="drow"><input class="offR" type="range" min="-300" max="300" step="1" value="0"><button class="mini offRst">归零</button></div></div>' +
+        '<div class="dcell"><label>校正</label><div class="drow fixrow"></div></div>' +
+        '<div class="dcell"><label>信息</label><div class="drow info" style="font-size:10.5px;color:var(--dim2);font-family:var(--num)"></div></div>' +
+      '</div>';
+
+    var ui = {
+      card: card, no: $(".nn", card), ttl: $(".ttl", card), st: $(".st", card), bpmv: $(".bpmv", card),
+      meta: $(".meta", card), joint: $(".joint", card), vol: $(".vol", card), volnum: $(".volnum", card),
+      mute: $(".mute", card), solo: $(".solo", card), loop: $(".loop", card), rm: $(".rm", card),
+      bg: $(".bg", card), fg: $(".fg", card), cd: $(".cd", card),
+      rateR: $(".rateR", card), rateV: $(".rateV", card), offR: $(".offR", card), offV: $(".offV", card),
+      fixrow: $(".fixrow", card), info: $(".info", card)
+    };
+    slot.ui = ui;
+
+    card.addEventListener("mousedown", function () { selectSlot(slot.id); });
+    ui.vol.addEventListener("input", function () { slot.vol = +ui.vol.value; applyGains(); saveState(); });
+    ui.mute.addEventListener("click", function (e) { e.stopPropagation(); slot.muted = !slot.muted; applyGains(); saveState(); });
+    ui.solo.addEventListener("click", function (e) { e.stopPropagation(); slot.solo = !slot.solo; applyGains(); saveState(); });
+    ui.loop.addEventListener("click", function (e) {
+      e.stopPropagation(); slot.loop = !slot.loop; applyGains(); saveState();
+    });
+    ui.rm.addEventListener("click", function (e) { e.stopPropagation(); removeSlot(slot.id); });
+    ui.rateR.addEventListener("input", function () {
+      slot.rateScale = +ui.rateR.value; ui.rateV.textContent = "×" + slot.rateScale.toFixed(3);
+      refreshCard(slot);
+      if (state.playing) { slot.localStart = localStartOf(slot); }
+      saveState();
+    });
+    ui.offR.addEventListener("input", function () {
+      slot.offsetMs = +ui.offR.value; ui.offV.textContent = slot.offsetMs + " ms";
+      slot.localStart = localStartOf(slot);
+      if (state.playing) rescheduleAll();
+    });
+    $(".offRst", card).addEventListener("click", function (e) {
+      e.stopPropagation(); slot.offsetMs = 0; ui.offR.value = 0; ui.offV.textContent = "0 ms";
+      slot.localStart = localStartOf(slot); if (state.playing) rescheduleAll();
+    });
+
+    $("#cards").appendChild(card);
+    if (slot.t.beatConf != null && slot.t.beatConf < 3) {
+      ui.fixrow.innerHTML = '<button class="mini mul2">×2</button><button class="mini div2">÷2</button><button class="mini bpmup">+1</button><button class="mini bpmdn">-1</button>';
+      $(".mul2", card).addEventListener("click", function (e) { e.stopPropagation(); slot.bpmMul = 2; slot.localStart = localStartOf(slot); refreshCard(slot); if (state.playing) rescheduleAll(); saveState(); });
+      $(".div2", card).addEventListener("click", function (e) { e.stopPropagation(); slot.bpmMul = 0.5; slot.localStart = localStartOf(slot); refreshCard(slot); if (state.playing) rescheduleAll(); saveState(); });
+      $(".bpmup", card).addEventListener("click", function (e) { e.stopPropagation(); slot.t = Object.assign({}, slot.t, { bpm: +(slot.t.bpm + 1).toFixed(1) }); refreshCard(slot); if (state.playing) rescheduleAll(); saveState(); });
+      $(".bpmdn", card).addEventListener("click", function (e) { e.stopPropagation(); slot.t = Object.assign({}, slot.t, { bpm: +(slot.t.bpm - 1).toFixed(1) }); refreshCard(slot); if (state.playing) rescheduleAll(); saveState(); });
+    } else {
+      ui.fixrow.innerHTML = '<button class="mini align">对齐所选</button><button class="mini rset">重置速率</button>';
+      $(".align", card).addEventListener("click", function (e) { e.stopPropagation(); setTargetBpm(slot.t.bpm); });
+      $(".rset", card).addEventListener("click", function (e) {
+        e.stopPropagation(); slot.rateScale = 1; ui.rateR.value = 1; ui.rateV.textContent = "×1.000";
+        slot.localStart = localStartOf(slot); refreshCard(slot); if (state.playing) rescheduleAll();
+      });
+    }
+
+    refreshCard(slot);
+    sizeWave(slot);
+    setTimeout(function () { sizeWave(slot); }, 70);
+    setTimeout(function () { sizeWave(slot); }, 260);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () {
+        if (!slot.ui || !slot.ui.card.parentNode) { ro.disconnect(); return; }
+        sizeWave(slot);
+      });
+      ro.observe(ui.bg.parentNode);
+      slot.ui.ro = ro;
+    }
+  }
+
+  function refreshCard(slot) {
+    if (!slot.ui) return;
+    var t = slot.t, ui = slot.ui;
+    ui.no.textContent = ("0" + (slotIndex(slot) + 1)).slice(-2);
+    ui.ttl.textContent = t.title;
+    ui.st.textContent = t.style || t.styleTag || "";
+    ui.bpmv.textContent = effBpm(slot).toFixed(1) + " BPM";
+    var r = rateOf(slot);
+    ui.meta.innerHTML = "×" + r.toFixed(3) + " · 首拍 " + (t.beatOffset || 0).toFixed(2) + "s · " + fmtTime(t.duration);
+    ui.rateV.textContent = "×" + (slot.rateScale || 1).toFixed(3);
+    ui.offV.textContent = (slot.offsetMs || 0) + " ms";
+    ui.info.textContent = "相位 " + (t.barPhase != null ? t.barPhase : "-") + " · 置信 " + (t.beatConf != null ? (+t.beatConf).toFixed(1) : "-") + " · " + (t.season || "");
+    if (t.beatConf != null && t.beatConf < 3) ui.st.className = "pill st warn";
+    else ui.st.className = "pill st";
+  }
+
+  function renderCards() {
+    state.slots.forEach(function (s) { if (s.ui) s.ui.card.classList.toggle("sel", s.id === state.selectedId); });
+    var n = state.slots.length;
+    $("#activeCount").textContent = n + " / " + MAX_TRACKS;
+    var empty = $("#cards .empty");
+    if (!n && !empty) {
+      $("#cards").innerHTML = '<div class="empty"><b>合拍台还是空的</b>点顶栏曲库按钮（或按 L）展开抽屉，点任意一首即插入<br>所有音轨会被锁在同一条拍网格上，鼓点自然咬合</div>';
+    } else if (n && empty) {
+      empty.remove();
+    }
+    refreshTotal();
+    fitCardHeights();
+    state.slots.forEach(function (s) { sizeWave(s); });
+  }
+
+  function selectSlot(id) {
+    state.selectedId = id;
+    renderCards();
+    state.slots.forEach(function (s) {
+      if (s.id === state.selectedId && s.ui) {
+        s.ui.card.scrollIntoView({ block: "nearest" });
+        sizeWave(s);
+      }
+    });
+  }
+
+  /* ---------------- waveform ---------------- */
+    /* 轨卡高度自适应：#cards 可用高度均分，避免 4 轨在 1366×768 等矮屏被裁切 */
+  function fitCardHeights() {
+    var box = $("#cards");
+    if (!box) return;
+    var n = state.slots.length;
+    var st = getComputedStyle(box);
+    var gap = parseFloat(st.rowGap || st.gap) || 9;
+    var maxH = (window.innerWidth <= 1440 || window.innerHeight <= 860) ? 150 : 172;
+    var avail = box.clientHeight || 0;
+    if (!n || avail < 80) return;
+    var h = Math.floor((avail - (n - 1) * gap) / n);
+    h = clamp(h, 118, maxH);
+    state.slots.forEach(function (s) {
+      if (!s.ui) return;
+      s.ui.card.style.height = (s.id === state.selectedId) ? "" : h + "px";
+    });
+  }
+
+function sizeWave(slot) {
+    if (!slot.ui) return;
+    var host = slot.ui.bg.parentNode;
+    var rect = host.getBoundingClientRect();
+    var w = Math.max(80, Math.round(rect.width || host.clientWidth || 300));
+    var h = Math.max(30, Math.round(rect.height || host.clientHeight || 72));
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    [slot.ui.bg, slot.ui.fg].forEach(function (c) {
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    });
+    slot.ui.bg.__w = w; slot.ui.bg.__h = h; slot.ui.bg.__dpr = dpr;
+    slot.__phx = null;
+    drawWaveBG(slot);
+    if (state.playing && slot.el) paintPlayhead(slot, slot.el.currentTime);
+  }
+
+  /* 静态层：镜像真实波形 + 拍网格（强拍加粗加亮），仅在尺寸/选中态变化时重绘一次 */
+  function drawWaveBG(slot) {
+    var c = slot.ui.bg;
+    if (!c.width) return;
+    var g = c.getContext("2d");
+    var w = c.__w || 300, h = c.__h || 60, dpr = c.width / w;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+
+    var mid = Math.round(h / 2) + 0.5;
+    var amp = Math.max(6, h / 2 - 5);
+    var dur = slot.t.duration || 1;
+    var isSel = state.selectedId === slot.id;
+
+    /* 波形：镜像填充，上下亮中部稍暗 */
+    var peaks = waveOf(slot.key);
+    if (peaks && peaks.length) {
+      var bins = Math.max(24, Math.floor(w / 2));
+      var step = peaks.length / bins;
+      var bw = w / bins;
+      var grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, isSel ? "rgba(160,252,232,.60)" : "rgba(140,246,225,.38)");
+      grad.addColorStop(.5, isSel ? "rgba(95,227,200,.40)" : "rgba(95,227,200,.24)");
+      grad.addColorStop(1, isSel ? "rgba(160,252,232,.60)" : "rgba(140,246,225,.38)");
+      g.fillStyle = grad;
+      for (var i = 0; i < bins; i++) {
+        var a0 = Math.floor(i * step), a1 = Math.max(a0 + 1, Math.floor((i + 1) * step));
+        var v = 0;
+        for (var j = a0; j < a1 && j < peaks.length; j++) if (peaks[j] > v) v = peaks[j];
+        var hh = Math.max(0.9, (v / 100) * amp);
+        g.fillRect(i * bw + 0.34, mid - hh, Math.max(1, bw - 0.68), hh * 2);
+      }
+    } else {
+      g.strokeStyle = "rgba(255,255,255,.1)";
+      g.beginPath(); g.moveTo(0, mid); g.lineTo(w, mid); g.stroke();
+    }
+
+    /* 拍点竖线：beatOffset + n*(60/bpm)，barPhase 对齐的第 0 拍为强拍 */
+    var tb = trackBeatDur(slot), off = slot.t.beatOffset || 0, phase = slot.t.barPhase || 0;
+    if (tb > 0.02) {
+      var maxBeats = Math.min(9000, Math.floor((dur - off) / tb) + 2);
+      var strongs = [], weaks = [];
+      for (var n = 0; n < maxBeats; n++) {
+        var tt = off + n * tb;
+        if (tt > dur) break;
+        var px = Math.round((tt / dur) * w) + 0.5;
+        var rel = Math.round(n - phase) % 4;
+        if (((rel % 4) + 4) % 4 === 0) strongs.push(px); else weaks.push(px);
+      }
+      /* 弱拍：先打暗底再压亮线，保证叠在波形上也看得清 */
+      g.lineWidth = 1.8;
+      g.strokeStyle = "rgba(0,0,0,.30)";
+      g.beginPath();
+      weaks.forEach(function (px) { g.moveTo(px, h * 0.28); g.lineTo(px, h * 0.72); });
+      g.stroke();
+      g.lineWidth = 1;
+      g.strokeStyle = "rgba(255,255,255,.26)";
+      g.beginPath();
+      weaks.forEach(function (px) { g.moveTo(px, h * 0.28); g.lineTo(px, h * 0.72); });
+      g.stroke();
+      /* 强拍：更宽的暗底 + 亮青主线 + 顶部标记 */
+      g.lineWidth = 2.8;
+      g.strokeStyle = "rgba(0,0,0,.46)";
+      g.beginPath();
+      strongs.forEach(function (px) { g.moveTo(px, 0); g.lineTo(px, h); });
+      g.stroke();
+      g.lineWidth = 1.6;
+      g.strokeStyle = "rgba(125,255,228,.96)";
+      g.beginPath();
+      strongs.forEach(function (px) { g.moveTo(px, 0); g.lineTo(px, h); });
+      g.stroke();
+      g.fillStyle = "rgba(168,255,238,.98)";
+      strongs.forEach(function (px) { g.fillRect(px - 1.3, 0, 2.6, 3.2); });
+    }
+
+    g.strokeStyle = "rgba(255,255,255,.07)";
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, mid); g.lineTo(w, mid); g.stroke();
+  }
+
+  /* 播放头层：每帧只清掉上一帧那条线，再画一条新线，不整层重绘 */
+  function paintPlayhead(slot, sec) {
+    if (!slot.ui) return;
+    var c = slot.ui.fg;
+    if (!c.width) return;
+    var w = slot.ui.bg.__w || 300, h = slot.ui.bg.__h || 60;
+    var dpr = c.width / w, g = c.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var dur = slot.t.duration || 1;
+    var px = null;
+    if (sec != null && sec >= 0) px = clamp(sec / dur, 0, 1) * w;
+
+    if (slot.__phx != null) g.clearRect(slot.__phx - 2, 0, 4, h);
+    slot.__phx = null;
+    if (px == null) return;
+
+    g.fillStyle = "rgba(95,227,200,.16)";
+    g.fillRect(px - 3.5, 0, 7, h);
+    g.fillStyle = "rgba(234,255,251,.9)";
+    g.fillRect(px - 0.7, 0, 1.4, h);
+    g.fillStyle = "#eafffb";
+    g.beginPath(); g.arc(px, 3.4, 2.5, 0, Math.PI * 2); g.fill();
+    slot.__phx = px;
+  }
+
+  /* ---------------- tick / phase lock ---------------- */
+  function scheduleStart(slot, now) {
+    var expect = slot.localStart + Math.max(0, (now - slot.entryClock)) * rateOf(slot);
+    if (Math.abs((slot.el.currentTime || 0) - expect) > 0.08) {
+      try { slot.el.currentTime = Math.max(0, expect); } catch (e) { }
+    }
+    slot.el.playbackRate = rateOf(slot);
+    var p = slot.el.play();
+    if (p && p.catch) p.catch(function () { });
+    slot.started = true;
+    slot.lastHard = now - 0.9;
+    slot.phaseErr = null;
+    if (slot.ui) { slot.ui.card.classList.remove("entering"); slot.ui.cd.textContent = ""; }
+  }
+
+  function tick() {
+    if (!state.playing) return;
+    var now = state.ctx.currentTime, gb = gridBeat();
+
+    state.slots.forEach(function (s) {
+      if (!s.started) {
+        if (now >= s.entryClock - 0.006) scheduleStart(s, now);
+        return;
+      }
+      if (s.ended) return;
+      var dur = s.t.duration || s.el.duration || 0;
+      var cur = s.el.currentTime;
+      if (dur && cur >= dur - 0.09) {
+        if (s.loop || state.loopAll) {
+          s.localStart = localStartOf(s);
+          s.entryBeat = gb;
+          s.entryClock = now;
+          try { s.el.currentTime = s.localStart; } catch (e) { }
+        } else {
+          try { s.el.pause(); } catch (e) { }
+          s.ended = true;
+          if (s.ui) { s.ui.card.classList.add("ended"); s.ui.card.classList.remove("entering"); }
+        }
+      }
+    });
+  }
+
+  function lockPhase() {
+    if (!state.playing) return;
+    var gb = gridBeat(), now = state.ctx.currentTime;
+    state.slots.forEach(function (s) {
+      if (!s.started || s.ended) return;
+      var expect = s.localStart + (gb - s.entryBeat) * localPerGridBeat(s);
+      /* 元素尚未就绪 / 正在定位时不做校正，避免 seek 风暴 */
+      if (s.el.paused) {
+        try { var pr = s.el.play(); if (pr && pr.catch) pr.catch(function () { }); } catch (e) { }
+        return;
+      }
+      if (s.el.seeking || s.el.readyState < 2) { s.phaseErr = null; return; }
+      var act = s.el.currentTime;
+      var err = act - expect;
+      s.phaseErr = err * 1000;
+      if (Math.abs(err) > 0.25) {
+        if (now - (s.lastHard || -9) < 1.6) { s.phaseErr = null; return; }
+        s.lastHard = now;
+        try { s.el.currentTime = Math.max(0, expect); } catch (e) { }
+        s.el.playbackRate = rateOf(s);
+        try { var pr2 = s.el.play(); if (pr2 && pr2.catch) pr2.catch(function () { }); } catch (e) { }
+      } else if (Math.abs(err) > 0.03) {
+        var adj = 1 - clamp(err * 0.6, -0.03, 0.03);
+        s.el.playbackRate = clamp(rateOf(s) * adj, 0.25, 4);
+      } else {
+        s.el.playbackRate = rateOf(s);
+      }
+    });
+  }
+
+  /* 引擎时钟：定时器驱动，保证后台标签页/无渲染环境下依然调度 */
+  function engineTick() {
+    if (!state.playing || !state.ctx) return;
+    tick();
+    var now = state.ctx.currentTime;
+    if (now - state.lockAt > 0.25) { state.lockAt = now; lockPhase(); }
+    updateHud(now);
+  }
+
+  /* 绘制：requestAnimationFrame，只做播放头等纯视觉更新 */
+  function frame() {
+    requestAnimationFrame(frame);
+    if (!state.playing) {
+      state.slots.forEach(function (s) { if (s.__phx != null) paintPlayhead(s, null); });
+      return;
+    }
+    state.slots.forEach(function (s) {
+      var cur = null;
+      if (s.started && !s.ended) cur = s.el.currentTime;
+      else if (!s.started) cur = 0;
+      paintPlayhead(s, cur);
+    });
+  }
+
+  function updateHud(now) {
+    var gb = gridBeat();
+    var bi = Math.floor(gb) % 4;
+    if (bi !== state.lastBeatIdx) {
+      state.lastBeatIdx = bi;
+      var dots = $("#beatDots").querySelectorAll("i");
+      for (var i = 0; i < dots.length; i++) dots[i].className = i === bi ? "on" : "";
+    }
+    $("#pulseState").textContent = "第 " + (bi + 1) + " 拍 · " + state.slots.length + " 轨 · " + state.targetBpm.toFixed(1) + " BPM";
+
+    state.slots.forEach(function (s) {
+      if (s.ui) {
+        if (!s.started) {
+          var left = Math.max(0, s.entryClock - now);
+          s.ui.cd.textContent = "进入合拍 · " + Math.max(1, Math.ceil(left / beatDur())) + " 拍";
+        } else if (s.ended) {
+          s.ui.card.classList.remove("entering");
+        }
+        if (s.phaseErr == null || !s.started) {
+          s.ui.joint.textContent = s.started ? "--" : "待进场";
+          s.ui.joint.className = "joint";
+        } else {
+          var ms = Math.round(s.phaseErr), a = Math.abs(ms), sign = ms >= 0 ? "+" : "";
+          s.ui.joint.textContent = sign + ms + "ms";
+          s.ui.joint.className = "joint " + (a <= 15 ? "ok" : a <= 60 ? "warn" : "bad");
+        }
+      }
+    });
+
+    var el2 = now - state.originTime;
+    $("#tElapsed").textContent = fmtTime(el2);
+    var total = totalGridSeconds();
+    $("#seekFill").style.width = clamp(el2 / (total || 1), 0, 1) * 100 + "%";
+  }
+
+  /* ---------------- transport meta ---------------- */
+  function totalGridSeconds() {
+    var mx = 0;
+    state.slots.forEach(function (s) {
+      var dur = (s.t.duration || 0) - s.localStart;
+      var sec = Math.max(0, dur) / Math.max(0.05, rateOf(s));
+      mx = Math.max(mx, s.entryBeat * beatDur() + sec);
+    });
+    return mx || (state.slots.length ? 60 : 0);
+  }
+  function refreshTotal() {
+    var total = totalGridSeconds();
+    $("#tTotal").textContent = fmtTime(total);
+    renderSeekTicks(total);
+  }
+  function renderSeekTicks(total) {
+    var box = $("#seekTicks");
+    box.innerHTML = "";
+    if (!total) return;
+    var bars = Math.floor(total / (beatDur() * 4));
+    if (bars > 160) return;
+    for (var b = 0; b <= bars; b++) {
+      var i = document.createElement("i");
+      i.className = "bar";
+      i.style.left = (b * beatDur() * 4 / total) * 100 + "%";
+      box.appendChild(i);
+    }
+  }
+
+  /* ---------------- library UI ---------------- */
+  function renderLib() {
+    var box = $("#libList");
+    box.innerHTML = "";
+    var q = state.q.trim().toLowerCase();
+    var rows = TRACKS.filter(function (t) {
+      if (state.season !== "ALL" && t.season !== state.season) return false;
+      if (!q) return true;
+      return (t.title + " " + (t.style || "") + " " + (t.styleTag || "")).toLowerCase().indexOf(q) >= 0;
+    });
+    $("#libCount").textContent = rows.length + " 首";
+    var used = {};
+    state.slots.forEach(function (s) { used[s.key] = 1; });
+
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (t) {
+      var r = el("div", "librow" + (used[t.key] ? " used" : "") + (t.beatConf != null && t.beatConf < 3 ? " lowconf" : ""));
+      r.innerHTML = '<span class="lno">' + t.index + '</span>' +
+        '<div><div class="lt"></div><div class="ls"></div></div>' +
+        '<span class="rbpm">' + (+t.bpm).toFixed(0) + '<em>' + fmtTime(t.duration) + '</em></span>';
+      $(".lt", r).textContent = t.title;
+      $(".ls", r).textContent = (t.season === "S10" ? "S10 " : "S19 ") + (t.style || "");
+      r.title = t.title + " · " + (+t.bpm).toFixed(1) + " BPM · 首拍 " + (t.beatOffset || 0).toFixed(2) + "s";
+      r.addEventListener("click", function () { addTrack(t.key); });
+      frag.appendChild(r);
+    });
+    box.appendChild(frag);
+    if (!rows.length) box.appendChild(el("div", "hint", "没有匹配的曲目"));
+  }
+
+  /* ---------------- recording ---------------- */
+  function startRec() {
+    var ctx = ensureCtx();
+    if (ctx.state === "suspended") ctx.resume();
+    if (!window.MediaRecorder) { toast("当前浏览器不支持录制", "bad"); return; }
+    try {
+      var dest = ctx.createMediaStreamDestination();
+      state.master.connect(dest);
+      var mime = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"].filter(function (m) {
+        return window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(m);
+      })[0];
+      var rec = new MediaRecorder(dest.stream, mime ? { mimeType: mime } : undefined);
+      state.rec = { msg: rec, dest: dest, chunks: [], t0: Date.now(), on: true, mime: mime || "audio/webm" };
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) state.rec.chunks.push(e.data); };
+      rec.onstop = finishRec;
+      rec.start(250);
+      $("#recBtn").className = "btn rec on";
+      $("#recStop").disabled = false;
+      toast("开始录制合拍");
+    } catch (e) { toast("录制启动失败：" + e.message, "bad"); }
+  }
+
+  function stopRec() {
+    if (!state.rec.on || !state.rec.msg) return;
+    try { state.rec.msg.stop(); } catch (e) { }
+    state.rec.on = false;
+    $("#recBtn").className = "btn rec";
+    $("#recStop").disabled = true;
+  }
+
+  function finishRec() {
+    var chunks = state.rec.chunks || [];
+    if (!chunks.length) { toast("没有录到音频", "bad"); return; }
+    var blob = new Blob(chunks, { type: state.rec.mime.split(";")[0] });
+    downloadBlob(blob, "TFT-合拍-录制-" + stamp() + ".webm");
+    try { state.master.disconnect(state.rec.dest); } catch (e) { }
+    state.rec.chunks = [];
+    toast("录制完成，已下载 webm");
+  }
+
+  function stamp() {
+    var d = new Date(), p = function (n) { return ("0" + n).slice(-2); };
+    return "" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+  }
+
+  function downloadBlob(blob, name) {
+    var a = document.createElement("a"), url = URL.createObjectURL(blob);
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1200);
+  }
+
+  function getBuffer(slot) {
+    if (slot.buf) return Promise.resolve(slot.buf);
+    var url = mediaUrl(slot.t.file);
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.arrayBuffer();
+    }).catch(function () {
+      var f = state.files.get(norm(slot.t.file));
+      if (f) return f.arrayBuffer();
+      throw new Error("file:// 下无法读取音频，请用 启动混音台.bat 打开或手动指定曲库文件夹");
+    }).then(function (ab) {
+      return ensureCtx().decodeAudioData(ab.slice(0));
+    }).then(function (buf) { slot.buf = buf; return buf; });
+  }
+
+  function encodeWav(buffer) {
+    var ch = buffer.numberOfChannels, sr = buffer.sampleRate, len = buffer.length;
+    var bytes = 44 + len * ch * 2;
+    var ab = new ArrayBuffer(bytes), v = new DataView(ab);
+    var str = function (o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, "RIFF"); v.setUint32(4, bytes - 8, true); str(8, "WAVE");
+    str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+    v.setUint16(22, ch, true); v.setUint32(24, sr, true);
+    v.setUint32(28, sr * ch * 2, true); v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true);
+    str(36, "data"); v.setUint32(40, len * ch * 2, true);
+    var off = 44, chs = [];
+    for (var c = 0; c < ch; c++) chs.push(buffer.getChannelData(c));
+    for (var i = 0; i < len; i++) {
+      for (var c2 = 0; c2 < ch; c2++) {
+        var s = Math.max(-1, Math.min(1, chs[c2][i]));
+        v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        off += 2;
+      }
+    }
+    return new Blob([ab], { type: "audio/wav" });
+  }
+
+  function exportWav() {
+    if (!state.slots.length) { toast("先加入至少一轨再导出"); return; }
+    var secs = +$("#wavSeg").value || 60;
+    overlay(true, "正在离线渲染", "生成 " + secs + " 秒合拍混音…");
+    var slots = state.slots.slice();
+    Promise.all(slots.map(function (s) {
+      return getBuffer(s).then(function (b) { return { s: s, b: b }; }).catch(function () { return null; });
+    })).then(function (list) {
+      var valid = list.filter(Boolean);
+      if (!valid.length) throw new Error("没有可渲染的音轨（file:// 模式请用 启动混音台.bat 或手动指定曲库文件夹）");
+      var sr = 44100, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      var oac = new OAC(2, Math.ceil(sr * secs), sr);
+      var mg = oac.createGain(); mg.gain.value = state.masterVol; mg.connect(oac.destination);
+      var sa = soloActive();
+      valid.forEach(function (it) {
+        var s = it.s, b = it.b;
+        var src = oac.createBufferSource();
+        src.buffer = b;
+        src.playbackRate.value = rateOf(s);
+        var g = oac.createGain();
+        g.gain.value = (!s.muted && (!sa || s.solo)) ? s.vol : 0;
+        src.connect(g); g.connect(mg);
+        if (s.loop || state.loopAll) {
+          src.loop = true; src.loopStart = Math.min(s.localStart, b.duration - 0.05); src.loopEnd = b.duration;
+        }
+        var when = Math.max(0, s.entryBeat * beatDur());
+        if (when > secs) return;
+        var off = Math.min(s.localStart, Math.max(0, b.duration - 0.05));
+        try { src.start(when, off); } catch (e) { }
+      });
+      return oac.startRendering();
+    }).then(function (buf) {
+      var blob = encodeWav(buf);
+      downloadBlob(blob, "TFT-合拍-" + state.targetBpm.toFixed(0) + "BPM-" + (+$("#wavSeg").value) + "s-" + stamp() + ".wav");
+      overlay(false);
+      toast("WAV 已导出（离线渲染，变速会改变音高）");
+    }).catch(function (e) {
+      overlay(false);
+      toast(e.message || "导出失败", "bad");
+    });
+  }
+
+  /* ---------------- persist ---------------- */
+  function saveState() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        targetBpm: state.targetBpm, quant: state.quant, masterVol: state.masterVol, loopAll: state.loopAll,
+        slots: state.slots.map(function (s) {
+          return { key: s.key, vol: s.vol, muted: s.muted, solo: s.solo, loop: s.loop, rateScale: s.rateScale, offsetMs: s.offsetMs, bpmMul: s.bpmMul, bpm: s.t.bpm };
+        })
+      }));
+    } catch (e) { }
+  }
+
+  function restore() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { raw = null; }
+    if (!raw) return;
+    if (raw.masterVol != null) state.masterVol = raw.masterVol;
+    if (raw.quant) state.quant = raw.quant;
+    if (raw.loopAll != null) state.loopAll = raw.loopAll;
+    state.targetBpm = raw.targetBpm || state.targetBpm;
+    (raw.slots || []).forEach(function (o) {
+      var s = addTrack(o.key, true);
+      if (!s) return;
+      s.vol = o.vol != null ? o.vol : s.vol;
+      s.muted = !!o.muted; s.solo = !!o.solo; s.loop = !!o.loop;
+      s.rateScale = o.rateScale || 1; s.offsetMs = o.offsetMs || 0; s.bpmMul = o.bpmMul || 1;
+      if (o.bpm) s.t = Object.assign({}, s.t, { bpm: o.bpm });
+      if (s.ui) {
+        s.ui.vol.value = s.vol;
+        s.ui.rateR.value = s.rateScale;
+        s.ui.offR.value = s.offsetMs;
+        refreshCard(s);
+      }
+    });
+  }
+
+  /* ---------------- dir picking ---------------- */
+  function pickDir() {
+    var inp = $("#pickDir");
+    inp.value = "";
+    inp.click();
+  }
+  function onDir(e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    if (!files.length) return;
+    var map = {}, hit = 0;
+    files.forEach(function (f) {
+      var rel = (f.webkitRelativePath || f.name).split("/").slice(1).join("/");
+      if (!rel) rel = f.name;
+      var k = rel.toLowerCase();
+      if (!map[k]) { map[k] = f; hit++; }
+      var b = f.name.toLowerCase();
+      if (!map[b]) map[b] = f;
+    });
+    TRACKS.forEach(function (t) {
+      var f = map[norm(t.file)];
+      if (f) state.files.set(norm(t.file), f);
+    });
+    state.urlCache.clear();
+    state.slots.forEach(function (s) {
+      try { s.el.src = mediaUrl(s.t.file); } catch (err) { }
+    });
+    var matched = TRACKS.filter(function (t) { return state.files.has(norm(t.file)); }).length;
+    state.dirMode = "手动曲库 " + matched + " / " + TRACKS.length + " 首";
+    setStatus(state.dirMode + " · 可离线试听", matched === TRACKS.length ? "" : "warn");
+    renderLib();
+    toast("已连接本地曲库 " + matched + " / " + TRACKS.length + " 首");
+  }
+
+  /* ---------------- boot ---------------- */
+  function bind() {
+    $("#libToggle").addEventListener("click", function () { $("#libPanel").classList.toggle("on"); });
+    $("#filter").addEventListener("input", function () { state.q = $("#filter").value; renderLib(); });
+    $("#seasonSeg").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-season]"); if (!b) return;
+      state.season = b.dataset.season;
+      $("#seasonSeg").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      renderLib();
+    });
+    $("#quantSeg").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-q]"); if (!b) return;
+      state.quant = b.dataset.q;
+      $("#quantSeg").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      saveState();
+      toast("量化档位：" + (state.quant === "bar" ? "1 小节" : state.quant === "beat" ? "1 拍" : "立即"));
+    });
+
+    $("#playAll").addEventListener("click", togglePlay);
+    $("#stopAll").addEventListener("click", function () { stop(); toast("已停止"); });
+    $("#clearAll").addEventListener("click", function () { clearAll(); });
+    $("#loopAll").addEventListener("click", function () {
+      state.loopAll = !state.loopAll;
+      $("#loopAll").classList.toggle("on", state.loopAll);
+      saveState();
+      toast(state.loopAll ? "整体循环开启" : "整体循环关闭");
+    });
+    $("#masterVol").addEventListener("input", function () {
+      state.masterVol = +this.value;
+      this.style.setProperty("--p", Math.round(state.masterVol * 100) + "%");
+      if (state.master) state.master.gain.value = state.masterVol;
+      saveState();
+    });
+    $("#recBtn").addEventListener("click", startRec);
+    $("#recStop").addEventListener("click", stopRec);
+    $("#wavBtn").addEventListener("click", exportWav);
+    $("#pickDir").addEventListener("change", onDir);
+    $("#pickBtn").addEventListener("click", function () { pickDir(); });
+
+    $("#presetSel").addEventListener("change", function () {
+      var i = +this.value; this.value = "-1";
+      if (i < 0) return;
+      applyPreset(i);
+    });
+
+    $("#bpmBig").addEventListener("click", function (e) {
+      e.stopPropagation();
+      $("#bpmPop").classList.toggle("on");
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest("#bpmPop") && !e.target.closest("#bpmBig")) $("#bpmPop").classList.remove("on");
+    });
+    $("#bpmPop").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-d]"); if (!b) return;
+      setTargetBpm(state.targetBpm + parseFloat(b.dataset.d));
+    });
+    $("#bpmApply").addEventListener("click", function () { setTargetBpm(parseFloat($("#bpmIn").value) || state.targetBpm); });
+    $("#bpmIn").addEventListener("keydown", function (e) { if (e.key === "Enter") setTargetBpm(parseFloat(this.value) || state.targetBpm); });
+    $("#tapBtn").addEventListener("click", tapTempo);
+    $("#bpmFromSel").addEventListener("click", function () {
+      var s = curSlot(); if (!s) { toast("先选中一轨"); return; }
+      setTargetBpm(s.t.bpm);
+    });
+
+    $("#seekWrap").addEventListener("click", function (e) {
+      if (!state.playing) { toast("播放中才能跳转"); return; }
+      var r = this.getBoundingClientRect();
+      var ratio = clamp((e.clientX - r.left) / r.width, 0, 1);
+      var total = totalGridSeconds();
+      var targetSec = ratio * total;
+      var bar = Math.floor(targetSec / (beatDur() * 4));
+      var ctx = state.ctx;
+      state.originBeat = bar * 4;
+      state.originTime = ctx.currentTime + 0.12;
+      state.slots.forEach(function (s) {
+        s.entryBeat = state.originBeat; s.entryClock = state.originTime;
+        s.localStart = localStartOf(s); s.started = false; s.ended = false;
+        try { s.el.pause(); s.el.currentTime = s.localStart; } catch (err) { }
+        if (s.ui) s.ui.card.classList.remove("ended");
+      });
+      toast("跳到第 " + (bar + 1) + " 小节，所有轨重新咬合");
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+      if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+      if (e.key === "l" || e.key === "L") $("#libPanel").classList.toggle("on");
+    });
+
+    var ro = new ResizeObserver(function () {
+      state.slots.forEach(function (s) { sizeWave(s); });
+    });
+    ro.observe($("#cards"));
+    window.addEventListener("resize", function () {
+      fitCardHeights();
+      state.slots.forEach(function (s) { sizeWave(s); });
+      refreshTotal();
+    });
+  }
+
+  function curSlot() {
+    var s = state.slots.filter(function (x) { return x.id === state.selectedId; })[0];
+    return s || state.slots[0] || null;
+  }
+
+  function tapTempo() {
+    var now = performance.now();
+    state.tap = state.tap.filter(function (t) { return now - t < 3000; });
+    state.tap.push(now);
+    if (state.tap.length >= 2) {
+      var iv = [];
+      for (var i = 1; i < state.tap.length; i++) iv.push(state.tap[i] - state.tap[i - 1]);
+      var avg = iv.reduce(function (a, b) { return a + b; }, 0) / iv.length;
+      setTargetBpm(60000 / avg, true);
+      toast("点拍：" + state.targetBpm.toFixed(1) + " BPM（" + state.tap.length + " 击）");
+    } else {
+      toast("继续点拍…");
+    }
+  }
+
+  function applyPreset(i) {
+    var p = (window.PRESETS || [])[i];
+    if (!p) return;
+    var wasPlaying = state.playing;
+    clearAll(true);
+    state.season = "ALL";
+    $("#seasonSeg").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x.dataset.season === "ALL"); });
+    setTargetBpm(p.bpm, true);
+    p.keys.forEach(function (k) { addTrack(k, true); });
+    renderLib();
+    if (wasPlaying) play();
+    toast("已载入 " + p.name + " · " + p.keys.length + " 轨同网格");
+  }
+
+  function boot() {
+    if (!state.lib || !state.lib.seasons) { setStatus("曲库数据缺失", "bad"); return; }
+    TRACKS = allTracks();
+    bind();
+
+    $("#masterVol").value = state.masterVol;
+    $("#masterVol").style.setProperty("--p", Math.round(state.masterVol * 100) + "%");
+    $("#quantSeg").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.q === state.quant); });
+    $("#loopAll").classList.toggle("on", state.loopAll);
+
+    renderLib();
+    restore();
+    setTargetBpm(state.targetBpm, true);
+    renderCards();
+    refreshTotal();
+    requestAnimationFrame(frame);
+    setInterval(engineTick, 60);
+
+    var n = TRACKS.length;
+    if (location.protocol.indexOf("http") === 0) setStatus("自动加载 " + n + " / " + n + " 首原版 BGM · 拍网格已分析", "");
+    else if (state.files.size) setStatus(state.dirMode, "");
+    else setStatus("本地直读 " + n + " / " + n + " 首原版 BGM · file:// 模式", "");
+  }
+
+  /* pause-on-hide */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && state.playing) stop();
+  });
+
+  boot();
+  window.__BS = state;
+})();
+
+</script>
+</body>
+</html>

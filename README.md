@@ -1,0 +1,90 @@
+# TFT 混音舞台 · TFT Mix Studio
+
+云顶之弈 S10「强音争霸」与 S19「棱彩音乐盛典」的音乐玩法原型：自由选择真实弈子摆上舞台，他们的音乐羁绊实时改写 **Top 主旋律 / Chords 和声 / Drums(Bottom) 鼓点·低音** 多轨混音；中间是带时间标尺、真实波形、播放头、轨道头与 dB 读数的专业四轨音频时间线。
+
+> 非官方粉丝项目，与 Riot Games 无关。**本仓库不包含任何 Riot/TFT 音频文件**（版权归 Riot Games 所有）；音频通过 `tools/fetch_audio.py` 从公开的粉丝提取仓库下载，仅供个人、非商业学习使用。
+
+![S10 多轨音频台](screenshots/stage/v6-s10-timeline.png)
+
+![S19 预览](screenshots/stage/v6-s19-timeline.png)
+
+## 功能
+
+- **S10 强音争霸**（90 BPM 原速 Late 版）
+  - 60 个真实弈子形态、29 个羁绊（15 个音乐羁绊 + 14 个其他），来自 CommunityDragon TFT 13.24。
+  - 未激活任何音乐羁绊时播放 **Base（Plan for the Moments）**；有羁绊占层后，未覆盖的层仍由 Base 以较低音量垫底；三层全被覆盖后 Base 让位。
+  - **大羁绊按官方激活档位提高占比**：K/DA、心之钢、五杀摇滚（3/5/7/10）与真实伤害（2/4/6/9）对应青铜/白银/黄金/棱彩，权重与音量随档位提升；其他羁绊只按人数参与，不按档位额外加权。
+  - 独特羁绊优先：戏命师（烬）→ Top；大触打击乐（俄洛伊）、DJ娑娜 → Drums。
+- **S19 棱彩音乐（预览）**（94 BPM，Act1 Battle Gold）
+  - 8 个音乐羁绊、40 个精选弈子：高能流行、K/DA、心之钢、五杀摇滚、真实伤害、国风、电子舞曲、8比特。
+  - 三层为 Top / Chord / Bottom（映射到同一套混音引擎）；数据来自官方 S19 概览（2026-11-17）。
+  - 属于预览：只装了 Act1 Battle Gold 分层、没有 bronze/silver 变体、Base 仅 bottom、未实装全 94 弈子/解锁任务/备战战斗双态/Act2 等，详见页面帮助。
+- **多轨音频时间线**
+  - 四轨：Top、Chords、Drums（S19 显示为 Bottom）、Base。
+  - 每条轨显示当前所选羁绊/Base 的**真实分轨波形**（离线峰值）、轨道头（来源羁绊、人数档位、dB 增益），顶部有占比条展示所有已激活音乐羁绊的权重份额。
+  - 时间标尺按小节编号，播放头按 90/94 BPM 与真实音频时长同步循环；换层按当前拍点相位对齐。
+- **自由编排 / 操作**
+  - 底部弈子库：搜索、按音乐羁绊筛选、点击加入（可重复，最多 10 个），点舞台两侧令牌移除，清空舞台。
+  - 顶栏 `↻ 重新开始`（清空舞台、拍钟/播放头归零并重播 Base）、暂停/继续（空格）。
+  - 顶栏 `S10 强音争霸 / S19 棱彩音乐` 一键切换棋组（同一页面带 `?set=19` 重新载入对应数据与音源）。
+  - **无开场页**：打开即进入舞台；第一次点击任意位置或按任意键自动开启声音并播放 Base（顶栏也有 `🔊 开启声音` 按钮）。
+- 旧的 75 首 OST 混音台（`index.html`、`启动混音台.bat`）代码也保留在本仓库，但原始音频同样未包含。
+
+## 运行（Windows）
+
+1. 安装 Python 3（或使用本机已有的真实 Python）。
+2. 在仓库根目录执行一次音频下载（约 160 MB，会断点续传；可从 `data/xset90-assets.json` 与 `data/xset19-assets.json` 看到来源与大小）：
+   ```powershell
+   python tools/fetch_audio.py
+   ```
+   音频会放到 `library/stems/set10/xset90/` 与 `library/stems/set19/xset19/`。
+3. 启动（任选其一）：
+   - 双击 **`启动编曲台.bat`**（启动本地服务并打开 `http://127.0.0.1:8765/stage.html`）；
+   - 或双击 **`打开混音舞台.lnk`**（如果仓库随附了快捷方式；调用 `tools/launch.ps1`，隐藏启动服务后打开浏览器；换了目录/机器请改用 bat 或手动命令）；
+   - 或手动：
+     ```powershell
+     python serve.py 8765
+     ```
+     然后打开 `http://127.0.0.1:8765/stage.html`。
+4. 页面必须通过 `http://127.0.0.1:8765` 访问，不能直接 `file://` 打开（浏览器会拦截音频 fetch）。
+
+无 Python 时：`tools/serve.ps1` 是一个纯 PowerShell 的备选静态服务器，可由 `tools/launch.ps1` 兜底。
+首次点击页面任意位置/按键即可开声。
+
+## 目录
+
+```
+stage.html                 主页面：S10/S19 混音舞台
+index.html 等              旧的 75 首 OST 混音台与历史备份（音频未包含）
+data/                      set10-data.js / set19-data.js、CDragon 数据、xset 索引与音频下载清单
+tools/                     fetch_audio.py（下载音频）、serve.ps1（PowerShell 服务器）、launch.ps1 / launch.vbs
+library/                   仅保留 library.json / beats.json / waveforms.json 等元数据；音频目录由 fetch_audio.py 生成
+screenshots/               开发过程截图
+项目记录.md                详细的规则依据、验证记录、限制与变更日志
+```
+
+## 规则与近似说明（重要）
+
+- S10：每个羁绊曲目三层（Top/Chords/Drums），最多 3 种风格同时混。官方专访说明“K/DA 这类更复杂的大羁绊会随激活程度（青铜/银/金/彩）提高自己在音乐中的占比”；但**没有公开逐档位的精确配比/平票规则**。本作使用：大羁绊选层权重倍率 `1.0 / 1.5 / 2.2 / 3.0`、音量倍率 `1.00 / 1.10 / 1.20 / 1.32`；其他羁绊仅按人数；每层取已激活提供者中权重最高者。以上是确定性近似，不是官方逐音还原。
+- S10 `xset` 的分层命名 `main/secondary` 映射为 `Chords/Top` 为推断（依据 8-Bit 只有 Chords+Drums 反推）。
+- Base 是单个文件（S10 `piano_late`、S19 `base_bottom`），所以“Base 垫底”是整条按缺失层数调音量，不是游戏内真正按层替换。
+- 循环窗口：S10 Late@90 取原曲第 22–62 小节（41 小节 / 109.33s）；S19 Act1 gold 取第 33–80 小节（48 小节 / 122.55s），用于跳过各分轨 10–53 秒的前奏。
+- 详细依据与测试记录见 [项目记录.md](项目记录.md)。
+
+## 音源与数据来源
+
+- 分层音频：GitHub 粉丝项目 [Filarh/tft-remix-stems](https://github.com/Filarh/tft-remix-stems) Release v1（由 TFT Remix app 下载的数据；粉丝项目、免费、非商用；Riot 资产）。`tools/fetch_audio.py` 仅下载本项目用到的 56 个文件（S10 31 + S19 25），并在不重分发音频的前提下按需获取。
+- S10 弈子/羁绊数据：CommunityDragon TFT **13.24** `zh_cn` / `en_us`（`https://raw.communitydragon.org/13.24/cdragon/tft/zh_cn.json`）。
+- S19 羁绊/门槛/弈子名单：官方 S19「棱彩巡演」概览（繁体中文版，2026-11-17）人工整理为简体；S19 音频为 set19 `act1_battle_gold` 三层 + Base bottom。
+- 官方专访（规则口径）：网易《专访“云顶之弈”设计团队｜游戏音乐算是被他们玩明白了》(2024-02-01)。
+
+## 已知限制
+
+- 非完整 TFT：没有商店/金币/等级/天选/战斗伤害/装备/强化符文/海克斯等（按讨论暂时隐藏）。
+- S19 为预览：8/全部音乐羁绊、40 个精选弈子、仅 Act1 Battle Gold、无 bronze/silver 档文件、Base 仅 bottom、未实装备战/战斗切换与 Act2。
+- 未实装 Early 版（S10 140 BPM / S19 其他 act）。
+- Headless 环境静音测试，实际听感与混音平衡仍需戴耳机确认。
+
+## 许可与声明
+
+本项目代码仅用于学习/个人非商业用途。TFT、云顶之弈、Riot Games 及相关音乐、角色、商标均归 Riot Games 所有；本项目与 Riot Games 无关联、未获其背书。仓库不包含音乐/音频资产；如权利方要求，请勿再分发通过脚本下载的音频。

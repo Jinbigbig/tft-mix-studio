@@ -1,0 +1,26 @@
+# --- Audio assets (Riot Games / fan-extracted; not redistributed in this repo) ---
+*.mp3
+*.ogg
+*.wav
+*.m4a
+*.flac
+*.aac
+library/stems/
+library/S10/
+library/S19/
+
+# --- Windows shortcuts / local launchers output ---
+*.lnk
+
+# --- Temp / caches ---
+_tmp/
+tmp/
+.cache/
+_scratch/
+test-output/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.bak
+server.pid
