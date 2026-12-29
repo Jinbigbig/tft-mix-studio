@@ -1,18 +1,18 @@
-/* Auto-generated S19 preview data: traits/champions from official Set 19 overview (TW, 2026-11-17); audio = Filarh/tft-remix-stems set19 act1 prep/battle gold + baron monsterband */
+/* Auto-generated S19 preview data: traits/champions from official Set 19 overview (TW, 2026-11-17); audio = Filarh/tft-remix-stems set19 act1/act2 bronze/silver/gold + baron monsterband */
 window.SET19 = {
  "set": "19",
  "title": "TFT 混音舞台 · S19 棱彩音乐盛典",
  "pageTitle": "TFT 混音舞台 · S19 棱彩音乐 | 自由编排",
- "uiTitle": "S19 · 94 BPM · Act1 Gold 备战/战斗",
- "sourceLabel": "16 音乐羁绊 · Act1 黄金档 · 备战+战斗",
- "version": "S19 preview (official overview + xset act1 prep/battle gold + composer unlock / monsterband)",
+ "uiTitle": "S19 · 94 BPM · Act1/Act2 · 多档音轨",
+ "sourceLabel": "16 音乐羁绊 · Act1/Act2 · 3 档变体",
+ "version": "S19 preview (official overview + xset act1/act2, bronze/silver/gold tiers, composer unlock / monsterband)",
  "bpm": 94,
  "barSeconds": 2.5531914893617023,
  "fullLoopBars": 80,
- "loopBars": 48,
- "loopOffset": 81.70212765957447,
- "loopEnd": 204.25531914893617,
- "loopSeconds": 122.5531914893617,
+ "loopBars": 23,
+ "loopOffset": 0,
+ "loopEnd": 58.72340425531915,
+ "loopSeconds": 58.72340425531915,
  "totalFileSeconds": 205.535,
  "maxBoard": 10,
  "stemDir": "library/stems/set19/xset19/",
@@ -1067,5 +1067,30 @@ window.SET19 = {
   "unlockChampion": "TFT19_47",
   "unlockTrait": "一怪乐团",
   "unlockNote": "收集全部五种神秘乐器，并让最强的马尔扎哈累计造成 60,000 伤害后解锁纳什男爵。"
- }
+ },
+ "stages": {
+  "early": {
+   "name": "Act1 · 阶段 1–3",
+   "note": "阶段 1–3；S19 Act1 音轨，按羁绊档位选取 Bronze/Silver/Gold 版本",
+   "bpm": 94,
+   "loopOffset": 0,
+   "loopEnd": 58.72340425531915,
+   "loopBars": 23,
+   "loopSeconds": 58.72340425531915,
+   "suffix": ".ogg"
+  },
+  "late": {
+   "name": "Act2 · 阶段 4+",
+   "note": "阶段 4+；S19 Act2 音轨，按羁绊档位选取 Silver/Gold 版本",
+   "bpm": 94,
+   "loopOffset": 0,
+   "loopEnd": 58.72340425531915,
+   "loopBars": 23,
+   "loopSeconds": 58.72340425531915,
+   "suffix": ".ogg"
+  }
+ },
+ "defaultStage": "early",
+ "hasStage": true,
+ "tierVariants": true
 };

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Fetch the fan-extracted TFT stems needed by stage.html (S10 @90 + S19 act1 battle gold + Base).
+"""Fetch the fan-extracted TFT stems needed by stage.html
+(S10 early@94 + late@90, S19 act1/act2 x bronze/silver/gold + Base + Baron monsterband).
 Audio is NOT included in this repository (Riot Games assets, fan project, non-commercial).
 Usage: python tools/fetch_audio.py [--force]
 """
@@ -14,6 +15,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JOBS = [
     ("data/xset90-assets.json", "library/stems/set10/xset90"),
+    ("data/xset10-early-assets.json", "library/stems/set10/xset90"),
     ("data/xset19-assets.json", "library/stems/set19/xset19"),
 ]
 

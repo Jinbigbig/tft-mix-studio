@@ -1,6 +1,6 @@
-/* Auto-generated from CommunityDragon TFT 13.24 zh_cn + Filarh/tft-remix-stems xset.index.json (@90 original tempo) */
+/* Auto-generated S10 data: CommunityDragon TFT 13.24 traits/champions; audio = Filarh/tft-remix-stems set10 early@94 + late@90 */
 window.SET10 = {
- "version": "13.24",
+ "version": "S10 (xset @90 late + @94 early)",
  "generatedAt": "2026-12-28T08:28:11.442Z",
  "bpm": 90,
  "barSeconds": 2.6666666666666665,
@@ -13,7 +13,8 @@ window.SET10 = {
  "base": {
   "id": "piano_late",
   "file": "library/stems/set10/xset90/xset.set10.piano_late.90.ogg",
-  "note": "Base - Plan for the Moments (Late Game), internal name piano_late"
+  "note": "Base - Plan for the Moments (Late Game), internal name piano_late",
+  "earlyId": "piano_early"
  },
  "traits": [
   {
@@ -31,13 +32,15 @@ window.SET10 = {
      "id": "8bit_late_main",
      "file": "library/stems/set10/xset90/xset.set10.8bit_late_main.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "8bit_early_main"
     },
     "drums": {
      "id": "8bit_late_drums",
      "file": "library/stems/set10/xset90/xset.set10.8bit_late_drums.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "8bit_early_drums"
     }
    },
    "styles": [
@@ -61,13 +64,15 @@ window.SET10 = {
      "id": "country_late_main",
      "file": "library/stems/set10/xset90/xset.set10.country_late_main.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "country_early_main"
     },
     "drums": {
      "id": "country_late_drums",
      "file": "library/stems/set10/xset90/xset.set10.country_late_drums.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "country_early_drums"
     }
    },
    "styles": [
@@ -92,13 +97,15 @@ window.SET10 = {
      "id": "disco_late_main",
      "file": "library/stems/set10/xset90/xset.set10.disco_late_main.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "disco_early_main"
     },
     "drums": {
      "id": "disco_late_drums",
      "file": "library/stems/set10/xset90/xset.set10.disco_late_drums.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "disco_early_drums"
     }
    },
    "styles": [
@@ -124,13 +131,15 @@ window.SET10 = {
      "id": "edm_late_main",
      "file": "library/stems/set10/xset90/xset.set10.edm_late_main.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "edm_early_main"
     },
     "drums": {
      "id": "edm_late_drums",
      "file": "library/stems/set10/xset90/xset.set10.edm_late_drums.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "edm_early_drums"
     }
    },
    "styles": [
@@ -155,13 +164,15 @@ window.SET10 = {
      "id": "emo_late_main",
      "file": "library/stems/set10/xset90/xset.set10.emo_late_main.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "emo_early_main"
     },
     "drums": {
      "id": "emo_late_drums",
      "file": "library/stems/set10/xset90/xset.set10.emo_late_drums.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "emo_early_drums"
     }
    },
    "styles": [
@@ -185,13 +196,15 @@ window.SET10 = {
      "id": "punk_late_main",
      "file": "library/stems/set10/xset90/xset.set10.punk_late_main.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "punk_early_main"
     },
     "drums": {
      "id": "punk_late_drums",
      "file": "library/stems/set10/xset90/xset.set10.punk_late_drums.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "punk_early_drums"
     }
    },
    "styles": [
@@ -216,19 +229,22 @@ window.SET10 = {
      "id": "heartsteel_late_secondary",
      "file": "library/stems/set10/xset90/xset.set10.heartsteel_late_secondary.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "heartsteel_early_secondary"
     },
     "chords": {
      "id": "heartsteel_late_main",
      "file": "library/stems/set10/xset90/xset.set10.heartsteel_late_main.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "heartsteel_early_main"
     },
     "drums": {
      "id": "heartsteel_late_drums",
      "file": "library/stems/set10/xset90/xset.set10.heartsteel_late_drums.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "heartsteel_early_drums"
     }
    },
    "styles": [
@@ -254,19 +270,22 @@ window.SET10 = {
      "id": "kda_late_secondary",
      "file": "library/stems/set10/xset90/xset.set10.kda_late_secondary.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "kda_early_secondary"
     },
     "chords": {
      "id": "kda_late_main",
      "file": "library/stems/set10/xset90/xset.set10.kda_late_main.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "kda_early_main"
     },
     "drums": {
      "id": "kda_late_drums",
      "file": "library/stems/set10/xset90/xset.set10.kda_late_drums.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "kda_early_drums"
     }
    },
    "styles": [
@@ -292,19 +311,22 @@ window.SET10 = {
      "id": "pentakill_late_secondary",
      "file": "library/stems/set10/xset90/xset.set10.pentakill_late_secondary.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "pentakill_early_secondary"
     },
     "chords": {
      "id": "pentakill_late_main",
      "file": "library/stems/set10/xset90/xset.set10.pentakill_late_main.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "pentakill_early_main"
     },
     "drums": {
      "id": "pentakill_late_drums",
      "file": "library/stems/set10/xset90/xset.set10.pentakill_late_drums.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "pentakill_early_drums"
     }
    },
    "styles": [
@@ -330,19 +352,22 @@ window.SET10 = {
      "id": "truedamage_late_secondary",
      "file": "library/stems/set10/xset90/xset.set10.truedamage_late_secondary.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "truedamage_early_secondary"
     },
     "chords": {
      "id": "truedamage_late_main",
      "file": "library/stems/set10/xset90/xset.set10.truedamage_late_main.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "truedamage_early_main"
     },
     "drums": {
      "id": "truedamage_late_drums",
      "file": "library/stems/set10/xset90/xset.set10.truedamage_late_drums.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "truedamage_early_drums"
     }
    },
    "styles": [
@@ -368,7 +393,8 @@ window.SET10 = {
      "id": "hyperpop_late",
      "file": "library/stems/set10/xset90/xset.set10.hyperpop_late.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "hyperpop_early"
     }
    },
    "styles": [
@@ -393,7 +419,8 @@ window.SET10 = {
      "id": "jazz_late_main",
      "file": "library/stems/set10/xset90/xset.set10.jazz_late_main.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "jazz_early_main"
     }
    },
    "styles": [
@@ -415,7 +442,8 @@ window.SET10 = {
      "id": "maestro_late",
      "file": "library/stems/set10/xset90/xset.set10.maestro_late.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "maestro_early"
     }
    },
    "styles": [
@@ -435,7 +463,8 @@ window.SET10 = {
      "id": "mixmaster_late",
      "file": "library/stems/set10/xset90/xset.set10.mixmaster_late.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "mixmaster_early"
     }
    },
    "styles": [
@@ -455,7 +484,8 @@ window.SET10 = {
      "id": "illbeats_late",
      "file": "library/stems/set10/xset90/xset.set10.illbeats_late.90.ogg",
      "lufs": -20.4,
-     "exists": true
+     "exists": true,
+     "earlyId": "illbeats_early"
     }
    },
    "styles": [
@@ -1430,5 +1460,31 @@ window.SET10 = {
    "color": "#7fe3b0",
    "tag": "8bit"
   }
- ]
+ ],
+ "stages": {
+  "early": {
+   "name": "Early 版",
+   "bpm": 94,
+   "loopOffset": 53.61702127659575,
+   "loopEnd": 158.29787234042553,
+   "loopBars": 41,
+   "loopSeconds": 104.68085106382979,
+   "suffix": ".94.ogg",
+   "note": "阶段 1–3；官方 Early Game 版本（@94）"
+  },
+  "late": {
+   "name": "Late 原速",
+   "bpm": 90,
+   "loopOffset": 56,
+   "loopEnd": 165.33333333333334,
+   "loopBars": 41,
+   "loopSeconds": 109.33333333333334,
+   "suffix": ".90.ogg",
+   "note": "阶段 4+；官方 Late Game 原速（@90）"
+  }
+ },
+ "defaultStage": "late",
+ "hasStage": true,
+ "uiTitle": "S10 · 90/94 BPM · Early / Late",
+ "sourceLabel": "Base + Early/Late 两层"
 };
