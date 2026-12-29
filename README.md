@@ -6,19 +6,20 @@
 
 ![S10 多轨音频台](screenshots/stage/v7-s10-timeline-spectrum.png)
 
-![S19 预览：单独弈子羁绊与频谱](screenshots/stage/v7-s19-solo-spectrum.png)
+![S19 预览：单独弈子羁绊与频谱](screenshots/stage/v8-s19-prep.png)
 
 ## 功能
 
 - **S10 强音争霸**（90 BPM 原速 Late 版）
   - 60 个真实弈子形态、29 个羁绊（15 个音乐羁绊 + 14 个其他），来自 CommunityDragon TFT 13.24。
-  - 未激活任何音乐羁绊时播放 **Base（Plan for the Moments）**；有羁绊占层后，未覆盖的层仍由 Base 以较低音量垫底；三层全被覆盖后 Base 让位。
+  - 未激活任何音乐羁绊时播放 **Base（Plan for the Moments）**；一旦有音乐羁绊激活，Base 整体让位，只有被羁绊提供的层发声，未被提供的层保持静音。
   - **大羁绊按官方激活档位提高占比**：K/DA、心之钢、五杀摇滚（3/5/7/10）与真实伤害（2/4/6/9）对应青铜/白银/黄金/棱彩，权重与音量随档位提升；其他羁绊只按人数参与，不按档位额外加权。
   - 独特羁绊优先：戏命师（烬）→ Top；大触打击乐（俄洛伊）、DJ娑娜 → Drums。
-- **S19 棱彩音乐（预览）**（94 BPM，Act1 Battle Gold）
+- **S19 棱彩音乐（预览）**（94 BPM，Act1 Gold · 备战/战斗）
   - **16 个音乐羁绊、48 个精选弈子**：多人羁绊 7 个（高能流行、K/DA、心之钢、五杀摇滚、真实伤害、国风、电子舞曲）+ 单独弈子羁绊 9 个（8比特·厄运小姐、哥特·婕莉、探戈·崔斯特、迪斯科·努努和威朗普、制作人·娑娜、乡村音乐·阿利斯塔、情绪摇滚·阿木木、一怪乐团·纳什男爵、合成电音·盖伦）。
-  - 三层为 Top / Chord / Bottom（映射到同一套混音引擎）；数据来自官方 S19 概览（2026-11-17）。单独弈子羁绊（1 人档）优先占住自己提供的层；其中乡村音乐/情绪摇滚只提供和声层、一怪乐团只提供低音层、合成电音只提供主旋律层，其余层由 Base 垫底。
-  - 属于预览：只装了 Act1 Battle Gold 分层（16 个羁绊共 40 条 + Base bottom）、没有 bronze/silver 变体、Base 仅 bottom、未实装完整 94 弈子/其余音乐羁绊/解锁任务/备战战斗双态/Act2 等，详见页面帮助。
+  - **备战 / 战斗双态切换**（音轨台标题旁的分段按钮，仅 S19）：备战使用较平静的 `act1_prep_gold` 分层，战斗使用能量更高的 `act1_battle_gold` 分层；切换时所有轨按当前拍点相位平滑交叉淡入，占层与占比规则不变。S10 音源没有独立的 prep/battle 分轨（只有 early/late），因此 S10 不显示该开关。
+  - 三层为 Top / Chord / Bottom（映射到同一套混音引擎）；数据来自官方 S19 概览（2026-11-17）。单独弈子羁绊（1 人档）优先占住自己提供的层；其中乡村音乐/情绪摇滚只提供和声层、一怪乐团只提供低音层、合成电音只提供主旋律层，其余层保持静音。
+  - 属于预览：备战与战斗各只装了 Act1 Gold 分层（每态 16 个羁绊共 40 条 + Base bottom，合计 82 个文件）、没有 bronze/silver 变体、Base 仅 bottom、未实装完整 94 弈子/其余音乐羁绊/解锁任务/Early/Act2 等，详见页面帮助。
 - **多轨音频时间线**
   - 四轨：Top、Chords、Drums（S19 显示为 Bottom）、Base。
   - 每条轨显示当前所选羁绊/Base 的**真实分轨波形**（离线峰值）、轨道头（来源羁绊、人数档位、dB 增益），顶部有占比条展示所有已激活音乐羁绊的权重份额。
@@ -35,7 +36,7 @@
 ## 运行（Windows）
 
 1. 安装 Python 3（或使用本机已有的真实 Python）。
-2. 在仓库根目录执行一次音频下载（约 215 MB，会断点续传；可从 `data/xset90-assets.json` 与 `data/xset19-assets.json` 看到来源与大小）：
+2. 在仓库根目录执行一次音频下载（约 345 MB，会断点续传；可从 `data/xset90-assets.json` 与 `data/xset19-assets.json` 看到来源与大小）：
    ```powershell
    python tools/fetch_audio.py
    ```
@@ -69,21 +70,23 @@ screenshots/               开发过程截图
 
 - S10：每个羁绊曲目三层（Top/Chords/Drums），最多 3 种风格同时混。官方专访说明“K/DA 这类更复杂的大羁绊会随激活程度（青铜/银/金/彩）提高自己在音乐中的占比”；但**没有公开逐档位的精确配比/平票规则**。本作使用：大羁绊选层权重倍率 `1.0 / 1.5 / 2.2 / 3.0`、音量倍率 `1.00 / 1.10 / 1.20 / 1.32`；其他羁绊仅按人数；每层取已激活提供者中权重最高者。以上是确定性近似，不是官方逐音还原。
 - S10 `xset` 的分层命名 `main/secondary` 映射为 `Chords/Top` 为推断（依据 8-Bit 只有 Chords+Drums 反推）。
-- Base 是单个文件（S10 `piano_late`、S19 `base_bottom`），所以“Base 垫底”是整条按缺失层数调音量，不是游戏内真正按层替换。
-- 循环窗口：S10 Late@90 取原曲第 22–62 小节（41 小节 / 109.33s）；S19 Act1 gold 取第 33–80 小节（48 小节 / 122.55s），用于跳过各分轨 10–53 秒的前奏。
+- **Base 让位原则（按官方）**：Base 是单独的主题曲（S10 `piano_late`、S19 `base_bottom`），只在本局**没有任何激活音乐羁绊**时播放；一旦有羁绊激活，Base 整体停止，不是“缺层填充”。某个层如果没有被已激活羁绊提供，就保持静音，不再由 Base 垫底。依据：LoL Wiki 对 S10 Base 的说明“It is activated if no trait is active”，以及粉丝混音器把 Base 标为 `No Traits Late` / `No Traits Planning` / `No Traits Combat`。
+- 循环窗口：S10 Late@90 取原曲第 22–62 小节（41 小节 / 109.33s）；S19 Act1 gold（备战与战斗两套同长）取第 33–80 小节（48 小节 / 122.55s），用于跳过各分轨 10–53 秒的前奏。
 - 详细依据与测试记录见 [项目记录.md](项目记录.md)。
 
 ## 音源与数据来源
 
-- 分层音频：GitHub 粉丝项目 [Filarh/tft-remix-stems](https://github.com/Filarh/tft-remix-stems) Release v1（由 TFT Remix app 下载的数据；粉丝项目、免费、非商用；Riot 资产）。`tools/fetch_audio.py` 仅下载本项目用到的 72 个文件（S10 31 + S19 41），并在不重分发音频的前提下按需获取。
+- 分层音频：GitHub 粉丝项目 [Filarh/tft-remix-stems](https://github.com/Filarh/tft-remix-stems) Release v1（由 TFT Remix app 下载的数据；粉丝项目、免费、非商用；Riot 资产）。`tools/fetch_audio.py` 仅下载本项目用到的 113 个文件（S10 31 + S19 82：备战/战斗各 41），并在不重分发音频的前提下按需获取。
 - S10 弈子/羁绊数据：CommunityDragon TFT **13.24** `zh_cn` / `en_us`（`https://raw.communitydragon.org/13.24/cdragon/tft/zh_cn.json`）。
-- S19 羁绊/门槛/弈子名单：官方 S19「棱彩巡演」概览（繁体中文版，2026-11-17）人工整理为简体；S19 音频为 set19 `act1_battle_gold` 三层 + Base bottom。
+- S19 羁绊/门槛/弈子名单：官方 S19「棱彩巡演」概览（繁体中文版，2026-11-17）人工整理为简体；S19 音频为 set19 `act1_prep_gold` 与 `act1_battle_gold` 两态各三层 + Base bottom。
 - 官方专访（规则口径）：网易《专访“云顶之弈”设计团队｜游戏音乐算是被他们玩明白了》(2024-02-01)。
+- Base 播放条件：[LoL Wiki – Remix Rumble (Soundtrack)](https://wiki.leagueoflegends.com/en-us/Remix_Rumble_(Soundtrack))（“It is activated if no trait is active”）；“No Traits”标签参照 [OfficiallySp/tftmixer](https://github.com/OfficiallySp/tftmixer) 的 `sets.js`。
+- S19 备战/战斗与独奏机制：[Inven Global – Music Changes with Your Board: TFT Set 19 'Prismatic Tour'](https://www.invenglobal.com/articles/28609/music-changes-with-your-board-tft-set-19-prismatic-tour)。
 
 ## 已知限制
 
 - 非完整 TFT：没有商店/金币/等级/天选/战斗伤害/装备/强化符文/海克斯等（按讨论暂时隐藏）。
-- S19 为预览：16 个音乐羁绊 / 48 个精选弈子、仅 Act1 Battle Gold、无 bronze/silver 档文件、Base 仅 bottom、未实装完整羁绊与 94 弈子/备战战斗切换与 Act2。
+- S19 为预览：16 个音乐羁绊 / 48 个精选弈子、备战与战斗均为 Act1 Gold、无 bronze/silver 档文件、Base 仅 bottom、未实装完整羁绊与 94 弈子/Early/Act2。
 - 未实装 Early 版（S10 140 BPM / S19 其他 act）。
 - Headless 环境静音测试，实际听感与混音平衡仍需戴耳机确认。
 

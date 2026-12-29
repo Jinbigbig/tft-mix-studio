@@ -1,11 +1,11 @@
-/* Auto-generated S19 preview data: traits/champions from official Set 19 overview (TW, 2026-11-17); audio = Filarh/tft-remix-stems set19 act1 battle gold */
+/* Auto-generated S19 preview data: traits/champions from official Set 19 overview (TW, 2026-11-17); audio = Filarh/tft-remix-stems set19 act1 prep/battle gold */
 window.SET19 = {
  "set": "19",
  "title": "TFT 混音舞台 · S19 棱彩音乐盛典",
  "pageTitle": "TFT 混音舞台 · S19 棱彩音乐 | 自由编排",
- "uiTitle": "S19 · 94 BPM · Act1 Battle Gold 预览",
- "sourceLabel": "16 音乐羁绊 · Act1 黄金档分层",
- "version": "S19 preview (official overview + xset act1 battle gold)",
+ "uiTitle": "S19 · 94 BPM · Act1 Gold 备战/战斗",
+ "sourceLabel": "16 音乐羁绊 · Act1 黄金档 · 备战+战斗",
+ "version": "S19 preview (official overview + xset act1 prep/battle gold)",
  "bpm": 94,
  "barSeconds": 2.5531914893617023,
  "fullLoopBars": 80,
@@ -20,7 +20,8 @@ window.SET19 = {
  "stemSuffix": ".ogg",
  "base": {
   "id": "a_music_me_set19_base_bottom_act1_battle_gold_a",
-  "gainDb": -1
+  "gainDb": -1,
+  "prepId": "a_music_me_set19_base_bottom_act1_prep_gold_a"
  },
  "bigTraits": [
   "K/DA",
@@ -87,15 +88,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_hyperpop_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_hyperpop_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_hyperpop_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_hyperpop_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_hyperpop_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_hyperpop_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -123,15 +127,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_kda_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_kda_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_kda_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_kda_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_kda_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_kda_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -155,15 +162,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_heartsteel_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_heartsteel_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_heartsteel_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_heartsteel_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_heartsteel_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_heartsteel_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -185,15 +195,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_pentakill_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_pentakill_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_pentakill_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_pentakill_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_pentakill_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_pentakill_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -213,15 +226,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_truedamage_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_truedamage_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_truedamage_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_truedamage_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_truedamage_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_truedamage_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -243,15 +259,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_guofeng_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_guofeng_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_guofeng_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_guofeng_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_guofeng_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_guofeng_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -269,15 +288,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_edm_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_edm_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_edm_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_edm_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_edm_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_edm_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -295,15 +317,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_8bit_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_8bit_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_8bit_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_8bit_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_8bit_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_8bit_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -321,15 +346,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_goth_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_goth_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_goth_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_goth_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_goth_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_goth_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -347,15 +375,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_tango_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_tango_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_tango_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_tango_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_tango_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_tango_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -373,15 +404,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_disco_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_disco_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_disco_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_disco_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_disco_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_disco_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -399,15 +433,18 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_djsona_top_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_djsona_top_act1_prep_gold_a"
     },
     "chords": {
      "id": "a_music_me_set19_djsona_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_djsona_chord_act1_prep_gold_a"
     },
     "drums": {
      "id": "a_music_me_set19_djsona_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_djsona_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -425,7 +462,8 @@ window.SET19 = {
    "layers": {
     "chords": {
      "id": "a_music_me_set19_alistar_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_alistar_chord_act1_prep_gold_a"
     }
    }
   },
@@ -443,7 +481,8 @@ window.SET19 = {
    "layers": {
     "chords": {
      "id": "a_music_me_set19_emo_chord_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_emo_chord_act1_prep_gold_a"
     }
    }
   },
@@ -461,7 +500,8 @@ window.SET19 = {
    "layers": {
     "drums": {
      "id": "a_music_me_set19_baron_bottom_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_baron_bottom_act1_prep_gold_a"
     }
    }
   },
@@ -479,7 +519,8 @@ window.SET19 = {
    "layers": {
     "top": {
      "id": "a_music_me_set19_garen_melody_act1_battle_gold_a",
-     "gainDb": 0
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_garen_melody_act1_prep_gold_a"
     }
    }
   }
@@ -1013,5 +1054,6 @@ window.SET19 = {
    "color": "#ffd166",
    "tag": "garen"
   }
- ]
+ ],
+ "hasPrep": true
 };
