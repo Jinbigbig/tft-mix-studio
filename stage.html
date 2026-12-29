@@ -73,6 +73,27 @@
   .emptyHint{font-size:11px;color:#9a8bb8;line-height:1.65;padding:4px 2px}
   .ruleCard{font-size:10.5px;line-height:1.62;color:var(--dim);flex:0 0 auto}
   .ruleCard b{color:var(--pink2)}
+  .composerPanel{display:none;flex:0 0 auto;border-color:rgba(255,209,102,.28);background:linear-gradient(160deg,rgba(255,209,102,.10),rgba(255,94,219,.06) 55%,rgba(8,4,20,.34))}
+  .composerPanel.show{display:block}
+  .cpHead{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px;color:#fff}
+  .cpHead b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cpHead span{font-size:11px;color:#ffd166;font-weight:800;white-space:nowrap}
+  .instRow{display:flex;gap:4px;margin-top:6px}
+  .instBtn{flex:1;min-width:0;height:25px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#b9a9d8;font-size:13px;font-weight:800;padding:0;cursor:pointer;font-family:inherit}
+  .instBtn:hover:not(:disabled){border-color:#ffd166;color:#fff}
+  .instBtn.on{color:#1b0d24;border-color:#ffd166;background:linear-gradient(135deg,#ffe08a,#ffb84c);box-shadow:0 0 12px -5px #ffd166}
+  .instBtn:disabled{cursor:default;opacity:1}
+  .cpLine{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:6px;font-size:9.5px;line-height:1.4;color:#cbbce6}
+  .cpLine label{display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;min-width:0}
+  .cpLine input{accent-color:#ffd166;width:12px;height:12px;margin:0;flex:0 0 auto}
+  .cpReset{border:none;background:none;color:#a391c2;font-size:9.5px;text-decoration:underline;cursor:pointer;padding:0;font-family:inherit;white-space:nowrap}
+  .cpReset:hover{color:#fff}
+  .cpState{margin-top:4px;font-size:9.5px;line-height:1.45;color:#ffb0ec}
+  .cpState.locked{color:#a99bc4}
+  .cpState.ready{color:#ffd166}
+  .cpState b{color:#fff}
+  .pick.locked{opacity:.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+  .pick.locked .pCost{color:#ffd166}
 
   /* arena */
   section.arena{position:relative;border-radius:20px;overflow:hidden;min-height:0;border:1px solid rgba(255,94,219,.28);
@@ -252,11 +273,17 @@
         <div class="sideHead"><b>🎵 羁绊</b><span>T主 C和 D鼓</span></div>
         <div id="traitList"></div>
       </div>
+      <div class="panel composerPanel" id="composerPanel">
+        <div class="cpHead"><b>🎼 作曲家 · 马尔扎哈</b><span id="instCount">0/5</span></div>
+        <div class="instRow" id="instRow"></div>
+        <div class="cpLine"><label title="官方：最强马尔扎哈累计造成 60,000 伤害，且集齐五件乐器后解锁纳什男爵"><input type="checkbox" id="damageChk">伤害 60,000 达标</label><button class="cpReset" id="composerReset" title="重置作曲家进度；若纳什男爵在阵上会一并下场">重置</button></div>
+        <div class="cpState locked" id="composerState">集齐五件神秘乐器并满足伤害要求后解锁纳什男爵。</div>
+      </div>
       <div class="panel ruleCard">
         <b>规则</b><br>
         没有任何激活音乐羁绊时播放 <b>Base 主题曲</b>；一旦有羁绊激活，Base 整体让位，只有被羁绊提供的层发声，未覆盖的层保持静音。<br>
-        每层由已激活且提供该层的羁绊中权重最高者出任（权重 = 人数 × 档位加成，档位越高占比越大）；主旋律优先给人数最多的羁绊。<br>
-        烬优先 Top；俄洛伊、娑娜优先 Drums。
+        每层由已激活且提供该层的羁绊中权重最高者出任（权重 = 人数 × 档位加成，档位越高占比越大）；<b>独奏 / 1 人档单个羁绊优先占一层</b>，高于其他乐队档位。<br>
+        S10：烬优先 Top；俄洛伊、娑娜优先 Drums。S19：一怪乐团解锁后战斗态使用专属 One Monster Band 层。
       </div>
     </aside>
 
@@ -321,7 +348,7 @@
       <li><b>只有达到激活门槛的音乐羁绊</b>才有资格占层发声：高能流行/戏命师/DJ娑娜/大触打击乐 1 人，8比特/电子舞曲/EMO/朋克/真实伤害/爵士乐 2 人，乡村音乐/迪斯科/心之钢/K/DA/五杀摇滚 3 人（之后还有更高档位，见左栏每个羁绊旁的数字）。</li>
       <li><b>Base 让位原则（按官方）</b>：LoL Wiki 对 S10 Base 主题曲的说明是“It is activated if no trait is active”，即 Base 只在<b>没有任何激活音乐羁绊</b>时播放。只要有一个音乐羁绊激活，Base 整体停止，不再给未覆盖的层垫底；某个层如果没有被任何已激活羁绊提供，就保持静音。Base 不会作为“缺层填充”继续响。</li>
       <li><b>大羁绊按官方激活档位提高占比</b>：官方公开说明 K/DA、心之钢、五杀摇滚、真实伤害这类大羁绊会随激活程度（青铜/白银/黄金/棱彩）提高在音乐中的占比。本原型按官方门槛读取档位（K/DA 3/5/7/10、真实伤害 2/4/6/9 等），给大羁绊的选层权重倍率 1.0 / 1.5 / 2.2 / 3.0，音量倍率 1.00 / 1.10 / 1.20 / 1.32。因此真实伤害 9 人（棱彩）会比 6 人（黄金）明显更突出；其他羁绊不按档位额外加权，只按人数参与。精确配比官方未公开，倍率为本项目近似。</li>
-      <li>人数最多的音乐羁绊通常成为主旋律（Top）；<b>戏命师·烬</b>优先 Top；<b>大触打击乐·俄洛伊</b>、<b>DJ娑娜</b>优先 Drums。</li>
+      <li>人数最多的音乐羁绊通常成为主旋律（Top）；<b>戏命师·烬</b>优先 Top；<b>大触打击乐·俄洛伊</b>、<b>DJ娑娜</b>优先 Drums。<b>官方口径</b>：较小或者单一羁绊（如戏命师烬）始终会占据 3 层音乐中的一层，所以本页对 1 人档 / 单人羁绊给 +1000 优先分，高于任何乐队的档位分（官方未公布具体数值，这是本页实现）。</li>
       <li>没有公开逐档位配比/同层抢占的精确阈值，以上权重与档位音量为确定性近似；Base 的播放条件按官方说明处理。</li>
     </ul>
     <h3>音源与数据</h3>
@@ -380,12 +407,23 @@
   const PALETTE_CHAMPS = [...D.champions].sort((a, b) => a.cost - b.cost || MUSIC.findIndex(t => t.name === a.music) - MUSIC.findIndex(t => t.name === b.music) || a.name.localeCompare(b.name, 'zh'));
   // S19 同时有备战（prep，较平静）与战斗（battle，能量版）两套分层；S10 没有独立 prep/battle 分轨，不启用切换。
   const HAS_PHASE = SET_KEY === '19' && !!D.hasPrep;
-  function currentStem(ld) { return (HAS_PHASE && S.phase === 'prep' && ld && ld.prepId) ? ld.prepId : (ld ? ld.id : null); }
+  // 作曲家：马尔扎哈集齐五件神秘乐器并满足 60,000 伤害后解锁纳什男爵；一怪乐团战斗态改用专属 One Monster Band 层。
+  const HAS_COMPOSER = SET_KEY === '19' && !!D.composer;
+  const SOLO_PRIORITY = 1000;
+  function instCount() { return S.inst.filter(Boolean).length; }
+  function baronUnlocked() { return HAS_COMPOSER && instCount() >= (D.composer.instruments || 5) && !!S.damageDone; }
+  function currentStem(ld, trait) {
+    if (!ld) return null;
+    // 一怪乐团：解锁后的战斗态使用 baron_monsterband_act1_combat_gold_a；备战态仍用 prepId（官方音源只有 combat 的 monsterband 层）。
+    if (HAS_COMPOSER && trait && trait.id === 'baron' && S.phase !== 'prep' && ld.monsterId && baronUnlocked()) return ld.monsterId;
+    return (HAS_PHASE && S.phase === 'prep' && ld.prepId) ? ld.prepId : ld.id;
+  }
   function currentBase() { return (HAS_PHASE && S.phase === 'prep' && D.base && D.base.prepId) ? D.base.prepId : (D.base ? D.base.id : null); }
 
   let uidSeq = 0;
   const S = {
     started:false, board:[], phase:'battle', capMain:'', capSub:'', capUntilBeat:-1, capKey:'', lastBeatInt:-1,
+    inst:[false,false,false,false,false], damageDone:false,
     toastTimer:null, filter:'all', query:'',
     canvasW:0, canvasH:0, dpr:1
   };
@@ -497,7 +535,7 @@
         const sel = mix[L.id];
         if (!sel) continue;
         const ld = sel.trait.layers[L.id]; if (!ld) continue;
-        out[L.id] = { key:sel.trait.id, file:currentStem(ld), gain:this.targetGain(L.id, sel) };
+        out[L.id] = { key:sel.trait.id, file:currentStem(ld, sel.trait), gain:this.targetGain(L.id, sel) };
       }
       // 官方口径：Base 主题曲只在没有任何激活音乐羁绊时播放；一旦有羁绊激活，Base 整体停用，未覆盖的层保持静音。
       if (!anyActive && D.base) {
@@ -622,14 +660,16 @@
       const big = BIG_TRAITS.has(t.name);
       // 大羁绊（K/DA、心之钢、五杀摇滚、真实伤害）按官方激活档位提高占比；其他羁绊不按档位额外加权
       const tierMult = big ? BIG_MULT[Math.min(3, ti)] : 1;
-      let bonus = 0;
-      if (t.breakpoints.length === 1) bonus = 1000;      // 单独弈子羁绊（1 人档）优先占自己提供的层
-      if (t.id === 'maestro') bonus = 1000;
-      if (t.id === 'illbeats') bonus = 1000;
-      if (t.id === 'mixmaster') bonus = 900;
+      // 官方：S10 较小或单一羁绊（如戏命师烬）始终占据 3 层中的一层；S19 独奏艺人可在伴奏上加入 solo / 领奏。
+      // 因此 1 人档独奏羁绊获得远高于乐队档位（最高棱彩约 45）的优先分，确保单个羁绊不会被青铜乐队挤掉。
+      const solo = t.breakpoints.length === 1;
+      let bonus = solo ? SOLO_PRIORITY : 0;
+      if (t.id === 'maestro') bonus = SOLO_PRIORITY;
+      if (t.id === 'illbeats') bonus = SOLO_PRIORITY;
+      if (t.id === 'mixmaster') bonus = SOLO_PRIORITY;
       const score = cnt * tierMult + bonus;
-      activeMap[t.name] = { trait:t, count:cnt, tier:ti, score, big };
-      for (const L of ['top','chords','drums']) if (t.layers[L]) cand[L][t.name] = { trait:t, count:cnt, tier:ti, score, big };
+      activeMap[t.name] = { trait:t, count:cnt, tier:ti, score, big, solo };
+      for (const L of ['top','chords','drums']) if (t.layers[L]) cand[L][t.name] = { trait:t, count:cnt, tier:ti, score, big, solo };
     }
     const out = { top:null, chords:null, drums:null, counts, activeMusic:[], missing:0 };
     const activeList = Object.values(activeMap).sort((a,b) => b.score - a.score);
@@ -698,6 +738,10 @@
 
   function addChampion(champId) {
     const c = CHAMPS[champId]; if (!c) return;
+    if (HAS_COMPOSER && c.music === D.composer.unlockTrait && !baronUnlocked()) {
+      toast('纳什男爵尚未解锁：先让作曲家集齐 5 件神秘乐器，并让伤害 60,000 达标');
+      blip(260, 0.1); return;
+    }
     if (S.board.length >= MAX_BOARD) { toast('舞台最多 ' + MAX_BOARD + ' 个弈子'); return; }
     const before = traitCounts();
     const oldCnt = before[c.music] || 0;
@@ -717,6 +761,9 @@
     else if (ti > oldTier && BIG_TRAITS.has(c.music)) eventCaption(u.music + ' 升到' + tierNow + '（' + cnt + ' 人）· 大羁绊占比提高', '当前占全队音乐权重 ' + sharePct + '% · 权重与音量随官方激活档位上升 → ' + captionTip(), 8);
     else if (ti > oldTier) eventCaption(u.music + ' 升到' + tierNow + '（' + cnt + ' 人）', '小羁绊不按档位额外提高音乐占比，仍按人数参与三层分配 → ' + captionTip(), 7);
     else eventCaption(u.name + ' 上阵：' + u.music + ' ' + cnt + ' 人（' + tierNow + '）', captionTip(), 6);
+    if (HAS_COMPOSER && c.music === D.composer.unlockTrait) {
+      eventCaption('纳什男爵上阵：一怪乐团启动', S.phase === 'prep' ? '备战态使用原版 bottom 层（音源没有 prep 的 monsterband 文件）' : '战斗态使用 One Monster Band 专属层（monsterband_act1_combat_gold）', 9);
+    }
     blip(620 + c.cost * 50, 0.07);
   }
   function removeUnit(uid) {
@@ -764,7 +811,7 @@
       const ti = tierIndexOf(t.name, cnt);
       const row = document.createElement('div');
       row.className = 'traitRow ' + (t.music && active ? 'active ' : '') + (active ? '' : 'inactive');
-      row.title = t.name + '：' + t.breakpoints.join(' / ') + (active ? '（已激活）' : '（未激活）');
+      row.title = t.name + '：' + t.breakpoints.join(' / ') + (active ? '（已激活）' : '（未激活）') + ((t.music && t.breakpoints.length === 1) ? ' · 独奏/单个羁绊优先占一层（官方口径）' : '');
       let html = '<span class="dot" style="background:' + (t.music ? t.color : '#776b96') + '"></span><span class="tname">' + t.name + '</span>';
       if (t.music) html += '<span class="layerDots">' + ['top','chords','drums'].map(L => '<i class="' + (t.layers[L] && active ? 'on' : '') + '" style="--c:' + t.color + '">' + L[0].toUpperCase() + '</i>').join('') + '</span>';
       html += '<span class="breaks">' + t.breakpoints.map((bp, i) => '<span class="' + (i === ti ? 'on' : '') + '">' + bp + '</span>').join('') + '</span>';
@@ -811,11 +858,83 @@
     if (!list.length) { paletteEl.innerHTML = '<div class="emptyHint">没有匹配的弈子，试试清空搜索或切换筛选。</div>'; return; }
     const full = S.board.length >= MAX_BOARD;
     for (const c of list) {
-      const b = document.createElement('button'); b.className = 'pick' + (full ? ' disabled' : '');
-      b.style.setProperty('--c', c.color); b.title = c.name + (c.cost ? '（' + c.cost + '费）' : '') + '｜' + c.traits.join(' / ');
-      b.innerHTML = '<span class="pEmoji">' + musicIcon(c.music) + '</span><span class="pTxt"><span class="pName">' + c.name + '</span><span class="pMusic">' + c.music + '</span></span>' + (c.cost ? '<span class="pCost">' + c.cost + '</span>' : '');
-      if (!full) b.addEventListener('click', () => addChampion(c.id));
+      const lockedBaron = HAS_COMPOSER && c.music === D.composer.unlockTrait && !baronUnlocked();
+      const b = document.createElement('button'); b.className = 'pick' + ((full || lockedBaron) ? ' disabled' : '') + (lockedBaron ? ' locked' : '');
+      b.style.setProperty('--c', c.color);
+      b.title = lockedBaron
+        ? '纳什男爵尚未解锁：作曲家集齐 5 件神秘乐器 + 伤害 60,000 达标后可选'
+        : (c.name + (c.cost ? '（' + c.cost + '费）' : '') + '｜' + c.traits.join(' / '));
+      b.innerHTML = '<span class="pEmoji">' + musicIcon(c.music) + '</span><span class="pTxt"><span class="pName">' + c.name + '</span><span class="pMusic">' + c.music + (lockedBaron ? ' · 未解锁' : '') + '</span></span>' + (lockedBaron ? '<span class="pCost">🔒</span>' : (c.cost ? '<span class="pCost">' + c.cost + '</span>' : ''));
+      if (!full && !lockedBaron) b.addEventListener('click', () => addChampion(c.id));
       paletteEl.appendChild(b);
+    }
+  }
+  /* ===================== 作曲家 · 乐器收集 / 纳什男爵解锁 ===================== */
+  const INST_ICONS = ['①', '②', '③', '④', '⑤'];
+  function syncComposerUnlock(wasUnlocked) {
+    const now = baronUnlocked();
+    if (wasUnlocked && !now) {
+      const idx = S.board.findIndex(u => u.music === D.composer.unlockTrait);
+      if (idx >= 0) S.board.splice(idx, 1);
+    }
+    recompute(); renderAll(); setStateCaption();
+    if (!wasUnlocked && now) {
+      if (S.started) eventCaption('作曲家集齐五件乐器 + 伤害达标：纳什男爵已解锁', '在下方弈子库选择纳什男爵；战斗态将使用 One Monster Band 专属层', 10);
+      else toast('纳什男爵已解锁：在弈子库选择纳什男爵');
+      blip(880, 0.12);
+    } else if (wasUnlocked && !now) {
+      if (S.started) eventCaption('解锁条件失效：纳什男爵已下场', '需要集齐全部五件神秘乐器并满足 60,000 伤害要求', 8);
+    }
+  }
+  function collectInstrument(i) {
+    if (!HAS_COMPOSER || S.inst[i]) return;
+    const was = baronUnlocked();
+    S.inst[i] = true;
+    syncComposerUnlock(was);
+  }
+  function resetComposer() {
+    if (!HAS_COMPOSER) return;
+    const was = baronUnlocked();
+    S.inst = S.inst.map(() => false); S.damageDone = false;
+    if (was) {
+      const idx = S.board.findIndex(u => u.music === D.composer.unlockTrait);
+      if (idx >= 0) S.board.splice(idx, 1);
+      recompute(); renderAll(); setStateCaption();
+      if (S.started) eventCaption('作曲家进度已重置', '纳什男爵重新锁定，需要再次集齐五件神秘乐器并满足伤害要求', 7);
+    } else {
+      recompute(); renderAll(); setStateCaption();
+    }
+  }
+  function renderComposerUi() {
+    const panel = $('composerPanel'); if (!panel) return;
+    panel.classList.toggle('show', HAS_COMPOSER);
+    if (!HAS_COMPOSER) return;
+    const need = D.composer.instruments || 5;
+    const have = instCount();
+    const chk = $('damageChk'); if (chk) chk.checked = !!S.damageDone;
+    const row = $('instRow');
+    if (row && row.children.length !== need) {
+      row.innerHTML = '';
+      for (let i = 0; i < need; i++) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'instBtn'; b.textContent = INST_ICONS[i] || String(i + 1);
+        b.addEventListener('click', () => collectInstrument(i));
+        row.appendChild(b);
+      }
+    }
+    if (row) [...row.children].forEach((b, i) => {
+      b.classList.toggle('on', !!S.inst[i]); b.disabled = !!S.inst[i];
+      b.title = S.inst[i] ? ('神秘乐器 ' + (i + 1) + ' 已收集') : ('收藏神秘乐器 ' + (i + 1) + ' / ' + need + '（五种稀有度各一件）');
+    });
+    $('instCount').textContent = have + '/' + need;
+    const state = $('composerState');
+    if (baronUnlocked()) {
+      state.className = 'cpState ready';
+      const onBoard = S.board.some(u => u.music === D.composer.unlockTrait);
+      state.innerHTML = '已解锁 <b>纳什男爵</b>，可在弈子库选择；' + (onBoard ? (S.phase === 'prep' ? '备战态使用原版 bottom，切到战斗态改为 <b>One Monster Band</b> 专属层' : '战斗态正在使用 <b>One Monster Band</b> 专属层') : '战斗态将使用 <b>One Monster Band</b> 专属层');
+    } else {
+      state.className = 'cpState locked';
+      if (have < need) state.textContent = '还差 ' + (need - have) + ' 件神秘乐器；集齐后还需满足伤害要求，才能解锁纳什男爵。';
+      else state.textContent = '五件乐器已集齐，还需勾选「伤害 60,000 达标」才能解锁纳什男爵。';
     }
   }
   function renderShareBar() {
@@ -827,9 +946,9 @@
       const pct = Math.max(1, Math.round(x.share * 100));
       const d = document.createElement('div');
       d.className = 'shareSeg' + (pct < 9 ? ' small' : (pct < 28 ? ' tight' : ''));
-      d.style.flex = String(Math.max(7, pct)); d.style.setProperty('--c', x.trait.color);
-      d.title = x.trait.name + ' ' + x.count + '人 · ' + tierLabel(x) + ' · 权重占比 ' + (x.share * 100).toFixed(1) + '%';
-      d.innerHTML = '<i></i><b>' + x.trait.name + '</b><span>' + x.count + '人·' + tierLabel(x) + ' ' + pct + '%</span>';
+      d.style.flex = String(Math.max(14, pct)); d.style.setProperty('--c', x.trait.color);
+      d.title = x.trait.name + ' ' + x.count + '人 · ' + tierLabel(x) + ' · 权重占比 ' + (x.share * 100).toFixed(1) + '%' + (x.solo ? ' · 独奏/单个羁绊优先占层' : '');
+      d.innerHTML = '<i></i><b>' + (x.solo ? '★ ' : '') + x.trait.name + '</b><span>' + x.count + '人·' + tierLabel(x) + ' ' + pct + '%</span>';
       bar.appendChild(d);
     }
   }
@@ -849,7 +968,7 @@
     $('bpmPill').textContent = 'S19 · 94 BPM · ' + (S.phase === 'prep' ? 'Act1 Prep Gold（备战）' : 'Act1 Battle Gold（战斗）');
   }
   function renderAll() {
-    renderTop(); renderTraits(); renderLineup(); renderPalette(); renderRollHead(); renderPhaseUi();
+    renderTop(); renderTraits(); renderLineup(); renderPalette(); renderRollHead(); renderPhaseUi(); renderComposerUi();
     const mix = computeMix(); if (Audio.playing) Audio.setMix(mix);
   }
 
@@ -883,8 +1002,9 @@
     const sel = mix[id];
     if (sel) {
       const ld = sel.trait.layers[id];
-      return { title:L.name + ' · ' + L.cn, name:sel.trait.name, meta:sel.count + '人 · ' + tierLabel(sel),
-        color:sel.trait.color, file:ld ? currentStem(ld) : null, active:true, gain:ld ? Audio.targetGain(id, sel) : 0, isBase:false };
+      const soloMeta = sel.solo ? '独奏优先 · ' : '';
+      return { title:L.name + ' · ' + L.cn, name:sel.trait.name, meta:soloMeta + sel.count + '人 · ' + tierLabel(sel),
+        color:sel.trait.color, file:ld ? currentStem(ld, sel.trait) : null, active:true, gain:ld ? Audio.targetGain(id, sel) : 0, isBase:false };
     }
     const anyActive = mix.activeMusic.length > 0;
     return { title:L.name + ' · ' + L.cn, name: anyActive ? '无人提供' : '—', meta: anyActive ? '未覆盖 · 静音' : '未激活 · Base 播放中',
@@ -1083,6 +1203,13 @@
   /* ===================== 绑定与初始化 ===================== */
   $('clearBtn').addEventListener('click', clearBoard);
   $('restartBtn').addEventListener('click', restartAll);
+  $('damageChk').addEventListener('change', e => {
+    if (!HAS_COMPOSER) return;
+    const was = baronUnlocked();
+    S.damageDone = !!e.target.checked;
+    syncComposerUnlock(was);
+  });
+  $('composerReset').addEventListener('click', resetComposer);
   function setPhase(phase) {
     if (!HAS_PHASE || (phase !== 'prep' && phase !== 'battle') || S.phase === phase) return;
     S.phase = phase;
@@ -1143,19 +1270,21 @@
       '<h3>界面与操作</h3><ul>' +
       '<li>顶部 <b>S10 / S19</b> 按钮可随时切换棋组（切换会重新载入该棋组的音频与数据）。</li>' +
       '<li>音轨台标题旁的 <b>备战 / 战斗</b> 开关（仅 S19）对应游戏里的两个音乐状态：<b>备战</b>使用较平静的 <code>act1_prep_gold</code> 分层，<b>战斗</b>使用能量更高的 <code>act1_battle_gold</code> 分层。切换时当前所有轨按拍点相位交叉淡入，占层与占比规则不变。</li>' +
+      '<li>左栏 <b>作曲家 · 马尔扎哈</b> 面板：依次点击五件神秘乐器收集（五种稀有度各一件），并勾选“伤害 60,000 达标”。两项都满足后才解锁纳什男爵，届时在下方弈子库选择纳什男爵即可加入一怪乐团；未解锁时纳什男爵卡片锁定、不可加入。点“重置”会清空收集进度并让在阵的纳什男爵下场。</li>' +
       '<li>底部弈子库：S19 精选 <b>16 个音乐羁绊共 48 个弈子</b>（7 个多人音乐羁绊 + 9 个单独弈子羁绊）；点卡片加入舞台（可重复），最多 10 个；搜索 / 羁绊筛选 / 清空舞台。</li>' +
       '<li>舞台两侧各 5 枚令牌，点击移除；空格暂停/继续；<b>↻ 重新开始</b>：清空舞台、节拍与播放头归零，从头播放 Base。</li>' +
       '</ul><h3>S19 音乐规则</h3><ul>' +
       '<li>三层：Top 主旋律 / Chord 和声 / Bottom 低音·节奏；每层由已激活且提供该层的羁绊中权重最高者出任。<b>Base 主题曲只在没有任何激活音乐羁绊时播放</b>；有羁绊激活后 Base 整体让位，未覆盖的层保持静音（不再由 Base 垫底）。</li>' +
       '<li>多人门槛：高能流行 2/3/4/5、K/DA 3/5/7/10/13/15、心之钢 1/3/5/7、五杀摇滚 3/5/7、真实伤害 3/5、国风 2/3/4、电子舞曲 2。单独弈子羁绊（1 人档）：8比特（厄运小姐）、哥特（婕莉）、探戈（崔斯特）、迪斯科（努努和威朗普）、制作人（娑娜）、乡村音乐（阿利斯塔）、情绪摇滚（阿木木）、一怪乐团（纳什男爵）、合成电音（盖伦）；它们会优先占住自己提供的层。</li>' +
+      '<li><b>独奏 / 单个羁绊优先（官方口径）</b>：S10 官方专访明确说“较小或者单一羁绊，比如戏命师‘烬’上场时，始终会占据 3 层音乐中的一层”；S19 官方媒体采访（InvenGlobal，2026-11-15）说独奏艺人可以在既有伴奏之上加入 solo，或直接领奏，多个独奏单位同场时会轮换 solo。<b>所以一怪乐团这类 1 人档单羁绊的优先级高于青铜/白银/黄金/棱彩乐队</b>。本页对所有 1 人档独奏羁绊加 <b>+1000 优先分</b>（远高于乐队的最高分），保证它们优先占层；官方没有公布具体数值倍率，这个分数是本页的确定性实现。</li>' +
       '<li>大羁绊（K/DA、心之钢、五杀摇滚、真实伤害）按官方激活档位提高在音乐中的占比；本预览的权重/音量倍率与 S10 相同（权重 1.0/1.5/2.2/3.0，音量 1.00/1.10/1.20/1.32），精确配比官方未公开。</li>' +
       '<li>中间的四轨音频时间线显示真实分轨波形（离线峰值）+ 时间标尺 + 播放头 + 轨道头增益；顶部占比条展示所有已激活音乐羁绊的权重份额。</li>' +
       '</ul><h3>S19 预览限制</h3><ul>' +
-      '<li>只实装 16 个音乐羁绊 / 48 个精选弈子（其他 S19 音乐羁绊与 94 个完整弈子名单未实装）；未实装弈子费用/职业/解锁任务。单独弈子羁绊中：乡村音乐/情绪摇滚只提供和声层，一怪乐团只提供低音层，合成电音只提供主旋律层，其余层保持静音。</li>' +
+      '<li>只实装 16 个音乐羁绊 / 48 个精选弈子（其他 S19 音乐羁绊与 94 个完整弈子名单未实装）；除作曲家 → 纳什男爵外，未实装其他弈子的解锁任务与费用/职业。单独弈子羁绊中：乡村音乐/情绪摇滚只提供和声层，一怪乐团提供低音层（解锁后<b>战斗态</b>改用专属 <code>baron_monsterband_act1_combat_gold_a</code>，备战态仍用原版 <code>baron_bottom_*_prep_gold_a</code>——官方音源里 monsterband 只有 combat 一个文件），合成电音只提供主旋律层，其余层保持静音。</li>' +
       '<li>备战与战斗两态都只使用 Act1 <b>Gold</b> 档分层（没有 bronze/silver 变体；没有 Early 版），BPM 94、80 小节原文件；循环取第 33–80 小节（48 小节 / 122.55s）以跳过前奏。</li>' +
       '<li>Base 在音源里只有 bottom 文件（没有 base chord/top）；按官方口径 Base 只在没有任何激活音乐羁绊时整首播放，不作为缺层填充。</li>' +
-      '<li>已实装 S19 备战/战斗双态（各 40 条分层 + 1 条 Base bottom）；未实装 Early/Act2、D 牌/解锁等玩法；Boost/Shop 等已按之前要求隐藏。</li>' +
-      '<li>音源：Filarh/tft-remix-stems 的 set19 act1 prep/battle gold 分层（每态 16 个音乐羁绊共 40 条 + Base bottom，合计 82 个文件）；羁绊/弈子名单来自官方 S19 概览（2026-11-17），非商用粉丝资源。</li>' +
+      '<li>已实装 S19 备战/战斗双态（各 40 条分层 + 1 条 Base bottom，共 82 条）、作曲家集齐五件乐器 + 伤害达标解锁纳什男爵、以及一怪乐团战斗态专属 One Monster Band 层（另 1 条，共 83 条）。官方音源只有“原版 bottom”与“monsterband”两个版本，<b>没有按每件乐器拆分的 5 条音轨</b>，所以本页实现的是“集齐前锁定 / 集齐后战斗态切换专属层”，而不是逐件乐器叠加五层；未实装 Early/Act2、其他 D 牌/解锁等玩法。</li>' +
+      '<li>音源：Filarh/tft-remix-stems 的 set19 act1 prep/battle gold 分层 + baron monsterband combat（合计 83 个文件）；羁绊/弈子名单来自官方 S19 概览（2026-11-17），非商用粉丝资源。</li>' +
       '</ul><div class="closeRow"><button class="btn primary" id="helpClose2">知道了</button></div>';
     $('helpClose2').addEventListener('click', () => $('help').classList.add('hidden'));
   }
@@ -1168,7 +1297,7 @@
   resizeSpectrum();
   requestAnimationFrame(() => { resizeCanvas(); resizeSpectrum(); requestAnimationFrame(frame); });
 
-  window.__stage = { S, Audio, computeMix, renderAll, addChampion, removeUnit, clearBoard, restartAll, setPhase, HAS_PHASE, traitCounts, tierIndexOf, tierLabel, D, MAX_BOARD, drawRoll, nowBeat, SET_KEY };
+  window.__stage = { S, Audio, computeMix, renderAll, addChampion, removeUnit, clearBoard, restartAll, setPhase, HAS_PHASE, HAS_COMPOSER, collectInstrument, resetComposer, baronUnlocked, instCount, traitCounts, tierIndexOf, tierLabel, D, MAX_BOARD, drawRoll, nowBeat, SET_KEY };
 })();
 </script>
 </body>

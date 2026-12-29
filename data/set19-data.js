@@ -1,11 +1,11 @@
-/* Auto-generated S19 preview data: traits/champions from official Set 19 overview (TW, 2026-11-17); audio = Filarh/tft-remix-stems set19 act1 prep/battle gold */
+/* Auto-generated S19 preview data: traits/champions from official Set 19 overview (TW, 2026-11-17); audio = Filarh/tft-remix-stems set19 act1 prep/battle gold + baron monsterband */
 window.SET19 = {
  "set": "19",
  "title": "TFT 混音舞台 · S19 棱彩音乐盛典",
  "pageTitle": "TFT 混音舞台 · S19 棱彩音乐 | 自由编排",
  "uiTitle": "S19 · 94 BPM · Act1 Gold 备战/战斗",
  "sourceLabel": "16 音乐羁绊 · Act1 黄金档 · 备战+战斗",
- "version": "S19 preview (official overview + xset act1 prep/battle gold)",
+ "version": "S19 preview (official overview + xset act1 prep/battle gold + composer unlock / monsterband)",
  "bpm": 94,
  "barSeconds": 2.5531914893617023,
  "fullLoopBars": 80,
@@ -501,9 +501,12 @@ window.SET19 = {
     "drums": {
      "id": "a_music_me_set19_baron_bottom_act1_battle_gold_a",
      "gainDb": 0,
-     "prepId": "a_music_me_set19_baron_bottom_act1_prep_gold_a"
+     "prepId": "a_music_me_set19_baron_bottom_act1_prep_gold_a",
+     "monsterId": "a_music_me_set19_baron_monsterband_act1_combat_gold_a",
+     "monsterNote": "One Monster Band / 作曲家集齐五件乐器解锁后的战斗专属层（act1_combat_gold）"
     }
-   }
+   },
+   "unlock": "composer"
   },
   {
    "name": "合成电音",
@@ -1055,5 +1058,14 @@ window.SET19 = {
    "tag": "garen"
   }
  ],
- "hasPrep": true
+ "hasPrep": true,
+ "composer": {
+  "name": "作曲家",
+  "champion": "马尔扎哈",
+  "instruments": 5,
+  "damage": 60000,
+  "unlockChampion": "TFT19_47",
+  "unlockTrait": "一怪乐团",
+  "unlockNote": "收集全部五种神秘乐器，并让最强的马尔扎哈累计造成 60,000 伤害后解锁纳什男爵。"
+ }
 };

@@ -1,412 +1,417 @@
-﻿[
-    {
-        "name":  "set19.a_music_me_set19_hyperpop_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_bottom_act1_battle_gold_a.ogg",
-        "size":  3898431
-    },
-    {
-        "name":  "set19.a_music_me_set19_hyperpop_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_chord_act1_battle_gold_a.ogg",
-        "size":  3804982
-    },
-    {
-        "name":  "set19.a_music_me_set19_hyperpop_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_top_act1_battle_gold_a.ogg",
-        "size":  3768884
-    },
-    {
-        "name":  "set19.a_music_me_set19_kda_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_bottom_act1_battle_gold_a.ogg",
-        "size":  3462416
-    },
-    {
-        "name":  "set19.a_music_me_set19_kda_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_chord_act1_battle_gold_a.ogg",
-        "size":  3776562
-    },
-    {
-        "name":  "set19.a_music_me_set19_kda_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_top_act1_battle_gold_a.ogg",
-        "size":  3709567
-    },
-    {
-        "name":  "set19.a_music_me_set19_heartsteel_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_bottom_act1_battle_gold_a.ogg",
-        "size":  3589430
-    },
-    {
-        "name":  "set19.a_music_me_set19_heartsteel_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_chord_act1_battle_gold_a.ogg",
-        "size":  3558943
-    },
-    {
-        "name":  "set19.a_music_me_set19_heartsteel_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_top_act1_battle_gold_a.ogg",
-        "size":  3470866
-    },
-    {
-        "name":  "set19.a_music_me_set19_pentakill_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_bottom_act1_battle_gold_a.ogg",
-        "size":  3251073
-    },
-    {
-        "name":  "set19.a_music_me_set19_pentakill_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_chord_act1_battle_gold_a.ogg",
-        "size":  3281034
-    },
-    {
-        "name":  "set19.a_music_me_set19_pentakill_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_top_act1_battle_gold_a.ogg",
-        "size":  2976218
-    },
-    {
-        "name":  "set19.a_music_me_set19_truedamage_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_bottom_act1_battle_gold_a.ogg",
-        "size":  3711823
-    },
-    {
-        "name":  "set19.a_music_me_set19_truedamage_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_chord_act1_battle_gold_a.ogg",
-        "size":  3290317
-    },
-    {
-        "name":  "set19.a_music_me_set19_truedamage_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_top_act1_battle_gold_a.ogg",
-        "size":  3130903
-    },
-    {
-        "name":  "set19.a_music_me_set19_guofeng_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_bottom_act1_battle_gold_a.ogg",
-        "size":  3503952
-    },
-    {
-        "name":  "set19.a_music_me_set19_guofeng_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_chord_act1_battle_gold_a.ogg",
-        "size":  3601400
-    },
-    {
-        "name":  "set19.a_music_me_set19_guofeng_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_top_act1_battle_gold_a.ogg",
-        "size":  3756845
-    },
-    {
-        "name":  "set19.a_music_me_set19_edm_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_bottom_act1_battle_gold_a.ogg",
-        "size":  3601509
-    },
-    {
-        "name":  "set19.a_music_me_set19_edm_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_chord_act1_battle_gold_a.ogg",
-        "size":  3510754
-    },
-    {
-        "name":  "set19.a_music_me_set19_edm_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_top_act1_battle_gold_a.ogg",
-        "size":  3579118
-    },
-    {
-        "name":  "set19.a_music_me_set19_8bit_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_bottom_act1_battle_gold_a.ogg",
-        "size":  3633778
-    },
-    {
-        "name":  "set19.a_music_me_set19_8bit_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_chord_act1_battle_gold_a.ogg",
-        "size":  4000690
-    },
-    {
-        "name":  "set19.a_music_me_set19_8bit_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_top_act1_battle_gold_a.ogg",
-        "size":  3531985
-    },
-    {
-        "name":  "set19.a_music_me_set19_base_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_base_bottom_act1_battle_gold_a.ogg",
-        "size":  3679096
-    },
-    {
-        "name":  "set19.a_music_me_set19_goth_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_top_act1_battle_gold_a.ogg",
-        "size":  2599427
-    },
-    {
-        "name":  "set19.a_music_me_set19_goth_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_chord_act1_battle_gold_a.ogg",
-        "size":  3258767
-    },
-    {
-        "name":  "set19.a_music_me_set19_goth_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_bottom_act1_battle_gold_a.ogg",
-        "size":  3831400
-    },
-    {
-        "name":  "set19.a_music_me_set19_tango_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_top_act1_battle_gold_a.ogg",
-        "size":  3864678
-    },
-    {
-        "name":  "set19.a_music_me_set19_tango_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_chord_act1_battle_gold_a.ogg",
-        "size":  3360522
-    },
-    {
-        "name":  "set19.a_music_me_set19_tango_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_bottom_act1_battle_gold_a.ogg",
-        "size":  3692610
-    },
-    {
-        "name":  "set19.a_music_me_set19_disco_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_top_act1_battle_gold_a.ogg",
-        "size":  3162411
-    },
-    {
-        "name":  "set19.a_music_me_set19_disco_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_chord_act1_battle_gold_a.ogg",
-        "size":  3665005
-    },
-    {
-        "name":  "set19.a_music_me_set19_disco_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_bottom_act1_battle_gold_a.ogg",
-        "size":  3767951
-    },
-    {
-        "name":  "set19.a_music_me_set19_djsona_top_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_top_act1_battle_gold_a.ogg",
-        "size":  3586717
-    },
-    {
-        "name":  "set19.a_music_me_set19_djsona_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_chord_act1_battle_gold_a.ogg",
-        "size":  3320589
-    },
-    {
-        "name":  "set19.a_music_me_set19_djsona_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_bottom_act1_battle_gold_a.ogg",
-        "size":  3889922
-    },
-    {
-        "name":  "set19.a_music_me_set19_alistar_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_alistar_chord_act1_battle_gold_a.ogg",
-        "size":  3789790
-    },
-    {
-        "name":  "set19.a_music_me_set19_emo_chord_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_emo_chord_act1_battle_gold_a.ogg",
-        "size":  4355072
-    },
-    {
-        "name":  "set19.a_music_me_set19_baron_bottom_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_baron_bottom_act1_battle_gold_a.ogg",
-        "size":  4038465
-    },
-    {
-        "name":  "set19.a_music_me_set19_garen_melody_act1_battle_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_garen_melody_act1_battle_gold_a.ogg",
-        "size":  3366794
-    },
-    {
-        "name":  "set19.a_music_me_set19_hyperpop_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_top_act1_prep_gold_a.ogg",
-        "size":  3705659
-    },
-    {
-        "name":  "set19.a_music_me_set19_hyperpop_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_chord_act1_prep_gold_a.ogg",
-        "size":  3617305
-    },
-    {
-        "name":  "set19.a_music_me_set19_hyperpop_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_bottom_act1_prep_gold_a.ogg",
-        "size":  3592277
-    },
-    {
-        "name":  "set19.a_music_me_set19_kda_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_top_act1_prep_gold_a.ogg",
-        "size":  3405032
-    },
-    {
-        "name":  "set19.a_music_me_set19_kda_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_chord_act1_prep_gold_a.ogg",
-        "size":  3483383
-    },
-    {
-        "name":  "set19.a_music_me_set19_kda_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_bottom_act1_prep_gold_a.ogg",
-        "size":  3436444
-    },
-    {
-        "name":  "set19.a_music_me_set19_heartsteel_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_top_act1_prep_gold_a.ogg",
-        "size":  2708471
-    },
-    {
-        "name":  "set19.a_music_me_set19_heartsteel_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_chord_act1_prep_gold_a.ogg",
-        "size":  3352884
-    },
-    {
-        "name":  "set19.a_music_me_set19_heartsteel_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_bottom_act1_prep_gold_a.ogg",
-        "size":  3291303
-    },
-    {
-        "name":  "set19.a_music_me_set19_pentakill_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_top_act1_prep_gold_a.ogg",
-        "size":  3201715
-    },
-    {
-        "name":  "set19.a_music_me_set19_pentakill_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_chord_act1_prep_gold_a.ogg",
-        "size":  3224714
-    },
-    {
-        "name":  "set19.a_music_me_set19_pentakill_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_bottom_act1_prep_gold_a.ogg",
-        "size":  2904750
-    },
-    {
-        "name":  "set19.a_music_me_set19_truedamage_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_top_act1_prep_gold_a.ogg",
-        "size":  2438407
-    },
-    {
-        "name":  "set19.a_music_me_set19_truedamage_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_chord_act1_prep_gold_a.ogg",
-        "size":  3174760
-    },
-    {
-        "name":  "set19.a_music_me_set19_truedamage_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_bottom_act1_prep_gold_a.ogg",
-        "size":  3188418
-    },
-    {
-        "name":  "set19.a_music_me_set19_guofeng_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_top_act1_prep_gold_a.ogg",
-        "size":  3531181
-    },
-    {
-        "name":  "set19.a_music_me_set19_guofeng_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_chord_act1_prep_gold_a.ogg",
-        "size":  3615526
-    },
-    {
-        "name":  "set19.a_music_me_set19_guofeng_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_bottom_act1_prep_gold_a.ogg",
-        "size":  3395290
-    },
-    {
-        "name":  "set19.a_music_me_set19_edm_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_top_act1_prep_gold_a.ogg",
-        "size":  3444888
-    },
-    {
-        "name":  "set19.a_music_me_set19_edm_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_chord_act1_prep_gold_a.ogg",
-        "size":  3437380
-    },
-    {
-        "name":  "set19.a_music_me_set19_edm_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_bottom_act1_prep_gold_a.ogg",
-        "size":  3507120
-    },
-    {
-        "name":  "set19.a_music_me_set19_8bit_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_top_act1_prep_gold_a.ogg",
-        "size":  3475131
-    },
-    {
-        "name":  "set19.a_music_me_set19_8bit_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_chord_act1_prep_gold_a.ogg",
-        "size":  3824455
-    },
-    {
-        "name":  "set19.a_music_me_set19_8bit_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_bottom_act1_prep_gold_a.ogg",
-        "size":  3457754
-    },
-    {
-        "name":  "set19.a_music_me_set19_goth_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_top_act1_prep_gold_a.ogg",
-        "size":  2213637
-    },
-    {
-        "name":  "set19.a_music_me_set19_goth_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_chord_act1_prep_gold_a.ogg",
-        "size":  3367607
-    },
-    {
-        "name":  "set19.a_music_me_set19_goth_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_bottom_act1_prep_gold_a.ogg",
-        "size":  3828806
-    },
-    {
-        "name":  "set19.a_music_me_set19_tango_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_top_act1_prep_gold_a.ogg",
-        "size":  3143659
-    },
-    {
-        "name":  "set19.a_music_me_set19_tango_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_chord_act1_prep_gold_a.ogg",
-        "size":  3375407
-    },
-    {
-        "name":  "set19.a_music_me_set19_tango_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_bottom_act1_prep_gold_a.ogg",
-        "size":  3151926
-    },
-    {
-        "name":  "set19.a_music_me_set19_disco_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_top_act1_prep_gold_a.ogg",
-        "size":  3310963
-    },
-    {
-        "name":  "set19.a_music_me_set19_disco_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_chord_act1_prep_gold_a.ogg",
-        "size":  3451927
-    },
-    {
-        "name":  "set19.a_music_me_set19_disco_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_bottom_act1_prep_gold_a.ogg",
-        "size":  3706404
-    },
-    {
-        "name":  "set19.a_music_me_set19_djsona_top_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_top_act1_prep_gold_a.ogg",
-        "size":  3271494
-    },
-    {
-        "name":  "set19.a_music_me_set19_djsona_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_chord_act1_prep_gold_a.ogg",
-        "size":  3342029
-    },
-    {
-        "name":  "set19.a_music_me_set19_djsona_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_bottom_act1_prep_gold_a.ogg",
-        "size":  3595101
-    },
-    {
-        "name":  "set19.a_music_me_set19_alistar_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_alistar_chord_act1_prep_gold_a.ogg",
-        "size":  3663338
-    },
-    {
-        "name":  "set19.a_music_me_set19_emo_chord_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_emo_chord_act1_prep_gold_a.ogg",
-        "size":  4026855
-    },
-    {
-        "name":  "set19.a_music_me_set19_baron_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_baron_bottom_act1_prep_gold_a.ogg",
-        "size":  3732137
-    },
-    {
-        "name":  "set19.a_music_me_set19_garen_melody_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_garen_melody_act1_prep_gold_a.ogg",
-        "size":  3329483
-    },
-    {
-        "name":  "set19.a_music_me_set19_base_bottom_act1_prep_gold_a.ogg",
-        "url":  "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_base_bottom_act1_prep_gold_a.ogg",
-        "size":  3603464
-    }
+[
+  {
+    "name": "set19.a_music_me_set19_hyperpop_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_bottom_act1_battle_gold_a.ogg",
+    "size": 3898431
+  },
+  {
+    "name": "set19.a_music_me_set19_hyperpop_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_chord_act1_battle_gold_a.ogg",
+    "size": 3804982
+  },
+  {
+    "name": "set19.a_music_me_set19_hyperpop_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_top_act1_battle_gold_a.ogg",
+    "size": 3768884
+  },
+  {
+    "name": "set19.a_music_me_set19_kda_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_bottom_act1_battle_gold_a.ogg",
+    "size": 3462416
+  },
+  {
+    "name": "set19.a_music_me_set19_kda_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_chord_act1_battle_gold_a.ogg",
+    "size": 3776562
+  },
+  {
+    "name": "set19.a_music_me_set19_kda_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_top_act1_battle_gold_a.ogg",
+    "size": 3709567
+  },
+  {
+    "name": "set19.a_music_me_set19_heartsteel_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_bottom_act1_battle_gold_a.ogg",
+    "size": 3589430
+  },
+  {
+    "name": "set19.a_music_me_set19_heartsteel_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_chord_act1_battle_gold_a.ogg",
+    "size": 3558943
+  },
+  {
+    "name": "set19.a_music_me_set19_heartsteel_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_top_act1_battle_gold_a.ogg",
+    "size": 3470866
+  },
+  {
+    "name": "set19.a_music_me_set19_pentakill_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_bottom_act1_battle_gold_a.ogg",
+    "size": 3251073
+  },
+  {
+    "name": "set19.a_music_me_set19_pentakill_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_chord_act1_battle_gold_a.ogg",
+    "size": 3281034
+  },
+  {
+    "name": "set19.a_music_me_set19_pentakill_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_top_act1_battle_gold_a.ogg",
+    "size": 2976218
+  },
+  {
+    "name": "set19.a_music_me_set19_truedamage_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_bottom_act1_battle_gold_a.ogg",
+    "size": 3711823
+  },
+  {
+    "name": "set19.a_music_me_set19_truedamage_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_chord_act1_battle_gold_a.ogg",
+    "size": 3290317
+  },
+  {
+    "name": "set19.a_music_me_set19_truedamage_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_top_act1_battle_gold_a.ogg",
+    "size": 3130903
+  },
+  {
+    "name": "set19.a_music_me_set19_guofeng_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_bottom_act1_battle_gold_a.ogg",
+    "size": 3503952
+  },
+  {
+    "name": "set19.a_music_me_set19_guofeng_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_chord_act1_battle_gold_a.ogg",
+    "size": 3601400
+  },
+  {
+    "name": "set19.a_music_me_set19_guofeng_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_top_act1_battle_gold_a.ogg",
+    "size": 3756845
+  },
+  {
+    "name": "set19.a_music_me_set19_edm_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_bottom_act1_battle_gold_a.ogg",
+    "size": 3601509
+  },
+  {
+    "name": "set19.a_music_me_set19_edm_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_chord_act1_battle_gold_a.ogg",
+    "size": 3510754
+  },
+  {
+    "name": "set19.a_music_me_set19_edm_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_top_act1_battle_gold_a.ogg",
+    "size": 3579118
+  },
+  {
+    "name": "set19.a_music_me_set19_8bit_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_bottom_act1_battle_gold_a.ogg",
+    "size": 3633778
+  },
+  {
+    "name": "set19.a_music_me_set19_8bit_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_chord_act1_battle_gold_a.ogg",
+    "size": 4000690
+  },
+  {
+    "name": "set19.a_music_me_set19_8bit_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_top_act1_battle_gold_a.ogg",
+    "size": 3531985
+  },
+  {
+    "name": "set19.a_music_me_set19_base_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_base_bottom_act1_battle_gold_a.ogg",
+    "size": 3679096
+  },
+  {
+    "name": "set19.a_music_me_set19_goth_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_top_act1_battle_gold_a.ogg",
+    "size": 2599427
+  },
+  {
+    "name": "set19.a_music_me_set19_goth_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_chord_act1_battle_gold_a.ogg",
+    "size": 3258767
+  },
+  {
+    "name": "set19.a_music_me_set19_goth_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_bottom_act1_battle_gold_a.ogg",
+    "size": 3831400
+  },
+  {
+    "name": "set19.a_music_me_set19_tango_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_top_act1_battle_gold_a.ogg",
+    "size": 3864678
+  },
+  {
+    "name": "set19.a_music_me_set19_tango_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_chord_act1_battle_gold_a.ogg",
+    "size": 3360522
+  },
+  {
+    "name": "set19.a_music_me_set19_tango_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_bottom_act1_battle_gold_a.ogg",
+    "size": 3692610
+  },
+  {
+    "name": "set19.a_music_me_set19_disco_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_top_act1_battle_gold_a.ogg",
+    "size": 3162411
+  },
+  {
+    "name": "set19.a_music_me_set19_disco_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_chord_act1_battle_gold_a.ogg",
+    "size": 3665005
+  },
+  {
+    "name": "set19.a_music_me_set19_disco_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_bottom_act1_battle_gold_a.ogg",
+    "size": 3767951
+  },
+  {
+    "name": "set19.a_music_me_set19_djsona_top_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_top_act1_battle_gold_a.ogg",
+    "size": 3586717
+  },
+  {
+    "name": "set19.a_music_me_set19_djsona_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_chord_act1_battle_gold_a.ogg",
+    "size": 3320589
+  },
+  {
+    "name": "set19.a_music_me_set19_djsona_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_bottom_act1_battle_gold_a.ogg",
+    "size": 3889922
+  },
+  {
+    "name": "set19.a_music_me_set19_alistar_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_alistar_chord_act1_battle_gold_a.ogg",
+    "size": 3789790
+  },
+  {
+    "name": "set19.a_music_me_set19_emo_chord_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_emo_chord_act1_battle_gold_a.ogg",
+    "size": 4355072
+  },
+  {
+    "name": "set19.a_music_me_set19_baron_bottom_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_baron_bottom_act1_battle_gold_a.ogg",
+    "size": 4038465
+  },
+  {
+    "name": "set19.a_music_me_set19_garen_melody_act1_battle_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_garen_melody_act1_battle_gold_a.ogg",
+    "size": 3366794
+  },
+  {
+    "name": "set19.a_music_me_set19_hyperpop_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_top_act1_prep_gold_a.ogg",
+    "size": 3705659
+  },
+  {
+    "name": "set19.a_music_me_set19_hyperpop_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_chord_act1_prep_gold_a.ogg",
+    "size": 3617305
+  },
+  {
+    "name": "set19.a_music_me_set19_hyperpop_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_hyperpop_bottom_act1_prep_gold_a.ogg",
+    "size": 3592277
+  },
+  {
+    "name": "set19.a_music_me_set19_kda_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_top_act1_prep_gold_a.ogg",
+    "size": 3405032
+  },
+  {
+    "name": "set19.a_music_me_set19_kda_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_chord_act1_prep_gold_a.ogg",
+    "size": 3483383
+  },
+  {
+    "name": "set19.a_music_me_set19_kda_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_kda_bottom_act1_prep_gold_a.ogg",
+    "size": 3436444
+  },
+  {
+    "name": "set19.a_music_me_set19_heartsteel_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_top_act1_prep_gold_a.ogg",
+    "size": 2708471
+  },
+  {
+    "name": "set19.a_music_me_set19_heartsteel_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_chord_act1_prep_gold_a.ogg",
+    "size": 3352884
+  },
+  {
+    "name": "set19.a_music_me_set19_heartsteel_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_heartsteel_bottom_act1_prep_gold_a.ogg",
+    "size": 3291303
+  },
+  {
+    "name": "set19.a_music_me_set19_pentakill_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_top_act1_prep_gold_a.ogg",
+    "size": 3201715
+  },
+  {
+    "name": "set19.a_music_me_set19_pentakill_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_chord_act1_prep_gold_a.ogg",
+    "size": 3224714
+  },
+  {
+    "name": "set19.a_music_me_set19_pentakill_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_pentakill_bottom_act1_prep_gold_a.ogg",
+    "size": 2904750
+  },
+  {
+    "name": "set19.a_music_me_set19_truedamage_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_top_act1_prep_gold_a.ogg",
+    "size": 2438407
+  },
+  {
+    "name": "set19.a_music_me_set19_truedamage_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_chord_act1_prep_gold_a.ogg",
+    "size": 3174760
+  },
+  {
+    "name": "set19.a_music_me_set19_truedamage_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_truedamage_bottom_act1_prep_gold_a.ogg",
+    "size": 3188418
+  },
+  {
+    "name": "set19.a_music_me_set19_guofeng_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_top_act1_prep_gold_a.ogg",
+    "size": 3531181
+  },
+  {
+    "name": "set19.a_music_me_set19_guofeng_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_chord_act1_prep_gold_a.ogg",
+    "size": 3615526
+  },
+  {
+    "name": "set19.a_music_me_set19_guofeng_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_guofeng_bottom_act1_prep_gold_a.ogg",
+    "size": 3395290
+  },
+  {
+    "name": "set19.a_music_me_set19_edm_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_top_act1_prep_gold_a.ogg",
+    "size": 3444888
+  },
+  {
+    "name": "set19.a_music_me_set19_edm_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_chord_act1_prep_gold_a.ogg",
+    "size": 3437380
+  },
+  {
+    "name": "set19.a_music_me_set19_edm_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_edm_bottom_act1_prep_gold_a.ogg",
+    "size": 3507120
+  },
+  {
+    "name": "set19.a_music_me_set19_8bit_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_top_act1_prep_gold_a.ogg",
+    "size": 3475131
+  },
+  {
+    "name": "set19.a_music_me_set19_8bit_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_chord_act1_prep_gold_a.ogg",
+    "size": 3824455
+  },
+  {
+    "name": "set19.a_music_me_set19_8bit_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_8bit_bottom_act1_prep_gold_a.ogg",
+    "size": 3457754
+  },
+  {
+    "name": "set19.a_music_me_set19_goth_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_top_act1_prep_gold_a.ogg",
+    "size": 2213637
+  },
+  {
+    "name": "set19.a_music_me_set19_goth_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_chord_act1_prep_gold_a.ogg",
+    "size": 3367607
+  },
+  {
+    "name": "set19.a_music_me_set19_goth_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_goth_bottom_act1_prep_gold_a.ogg",
+    "size": 3828806
+  },
+  {
+    "name": "set19.a_music_me_set19_tango_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_top_act1_prep_gold_a.ogg",
+    "size": 3143659
+  },
+  {
+    "name": "set19.a_music_me_set19_tango_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_chord_act1_prep_gold_a.ogg",
+    "size": 3375407
+  },
+  {
+    "name": "set19.a_music_me_set19_tango_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_tango_bottom_act1_prep_gold_a.ogg",
+    "size": 3151926
+  },
+  {
+    "name": "set19.a_music_me_set19_disco_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_top_act1_prep_gold_a.ogg",
+    "size": 3310963
+  },
+  {
+    "name": "set19.a_music_me_set19_disco_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_chord_act1_prep_gold_a.ogg",
+    "size": 3451927
+  },
+  {
+    "name": "set19.a_music_me_set19_disco_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_disco_bottom_act1_prep_gold_a.ogg",
+    "size": 3706404
+  },
+  {
+    "name": "set19.a_music_me_set19_djsona_top_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_top_act1_prep_gold_a.ogg",
+    "size": 3271494
+  },
+  {
+    "name": "set19.a_music_me_set19_djsona_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_chord_act1_prep_gold_a.ogg",
+    "size": 3342029
+  },
+  {
+    "name": "set19.a_music_me_set19_djsona_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_djsona_bottom_act1_prep_gold_a.ogg",
+    "size": 3595101
+  },
+  {
+    "name": "set19.a_music_me_set19_alistar_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_alistar_chord_act1_prep_gold_a.ogg",
+    "size": 3663338
+  },
+  {
+    "name": "set19.a_music_me_set19_emo_chord_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_emo_chord_act1_prep_gold_a.ogg",
+    "size": 4026855
+  },
+  {
+    "name": "set19.a_music_me_set19_baron_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_baron_bottom_act1_prep_gold_a.ogg",
+    "size": 3732137
+  },
+  {
+    "name": "set19.a_music_me_set19_garen_melody_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_garen_melody_act1_prep_gold_a.ogg",
+    "size": 3329483
+  },
+  {
+    "name": "set19.a_music_me_set19_base_bottom_act1_prep_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_base_bottom_act1_prep_gold_a.ogg",
+    "size": 3603464
+  },
+  {
+    "name": "set19.a_music_me_set19_baron_monsterband_act1_combat_gold_a.ogg",
+    "url": "https://github.com/Filarh/tft-remix-stems/releases/download/v1/set19.a_music_me_set19_baron_monsterband_act1_combat_gold_a.ogg",
+    "size": 3791557
+  }
 ]
