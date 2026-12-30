@@ -4,11 +4,11 @@
 
 > 非官方粉丝项目，与 Riot Games 无关。**本仓库不包含任何 Riot/TFT 音频文件**（版权归 Riot Games 所有）；音频通过 `tools/fetch_audio.py` 从公开的粉丝提取仓库下载，仅供个人、非商业学习使用。
 
-![S10 阶段 1–3：140 BPM 原速 Early 曲与调音台（浅色）](screenshots/stage/v13-s10-early-light.png)
+![S10：1:1 商店大卡、140 BPM Early 与调音台（浅色）](screenshots/stage/v14-s10-light.png)
 
-![S19：调音台与 K/DA 阿卡丽封面示例（浅色）](screenshots/stage/v13-s19-light.png)
+![S19：1:1 商店大卡（浅色）](screenshots/stage/v14-s19-light.png)
 
-![S19：调音台与封面示例（深色）](screenshots/stage/v13-s19-dark.png)
+![S19：1:1 商店大卡（深色）](screenshots/stage/v14-s19-dark.png)
 
 ## 功能
 
@@ -35,7 +35,7 @@
   - **作曲家 → 一怪乐团解锁**（S19 左栏面板）：马尔扎哈收集全部 5 件神秘乐器（五种稀有度各一件）并累计造成 60,000 伤害后，纳什男爵才会解锁；未解锁时弈子库的纳什男爵卡片锁定。解锁后可加入舞台，一怪乐团**战斗态**改用专属 `baron_monsterband_act1_combat_gold_a`（Act1）或 `..._act2_combat_gold_a`（Act2）；**备战态**仍用原版 bottom（`baron_bottom_*_prep_gold_a` / Act2 版）。重置会清空乐器/伤害进度并让在阵男爵下场。
   - 三层为 Top / Chord / Bottom（映射到同一套混音引擎）；数据来自官方 S19 概览（2026-11-17）。单独弈子羁绊（1 人档）优先占住自己提供的层；其中乡村音乐/情绪摇滚只提供和声层、一怪乐团提供低音层（解锁后战斗态为专属 monsterband 层）、合成电音只提供主旋律层，其余层保持静音。
   - **独奏 / 单个羁绊高于青铜乐队（官方口径）**：S10 官方专访说“较小或者单一羁绊，比如戏命师‘烬’上场时，始终会占据 3 层音乐中的一层”；S19 官方媒体采访（InvenGlobal，2026-11-15）说独奏艺人可以在既有伴奏上加入 solo 或直接领奏、多个独奏单位会轮换。因此本页对 1 人档独奏羁绊加 `+1000` 优先分，一怪乐团（1 人档）不会输给青铜 K/DA 等乐队。官方没有公布具体数值倍率，分值是本页的确定性实现。
-  - **K/DA 总星级**：K/DA 羁绊档位按场上 K/DA 弈子的总星级求和，不是按人数；点令牌右上角 `★` 可在 1★→2★→3★ 循环，跨过 3/5/7/10/13/15 星门槛会切换档位与音轨。其他羁绊仍按弈子数量计算。
+  - **K/DA 总星级**：K/DA 羁绊档位按场上 K/DA 弈子的总星级求和，不是按人数；点 K/DA 大卡右上角 `★` 可在 1★→2★→3★ 循环，跨过 3/5/7/10/13/15 星门槛会切换档位与音轨。其他羁绊仍按弈子数量计算。
   - **上阵不同人**：官方分轨资源只有按羁绊/档位/阶段拆分的音频，没有按单个英雄命名的专属音轨；不同弈子通过激活不同音乐羁绊、人数、K/DA 总星级改变音乐。同一个多档羁绊换人但人数/总星级相同，听到的版本不变；跨档才会换音轨。S10 同理：不同弈子通过激活不同羁绊/独特羁绊改变音乐，S10 资源没有按单个英雄拆分的音轨。
   - 属于预览：已装 Act1/Act2、备战/战斗、多档乐队的 Bronze/Silver/Gold 变体，阶段与档位对所有相关层同步生效；未实装完整 94 弈子、其余音乐羁绊、除作曲家外的解锁任务等，详见页面帮助。
   - **S19 Act2 仍是 94 BPM / 23 小节的统一近似窗口**（为了让各档位变体同拍点）；官方/粉丝数据的 Act2 原速为 124 BPM，后续若要更贴近原版需要按 124 BPM 重算窗口与循环点（当前未改）。
@@ -47,8 +47,8 @@
   - **节拍点闪烁**：顶部 `● BPM` 指示点与右上角拍点圆点随每拍闪烁；音轨区、播放头与波形不再随节拍泛光或律动。
   - **主输出频谱**：`MASTER · SPECTRUM` 实时频谱（64 段对数频段 + 峰值保持），读取主输出 AnalyserNode 的真实频谱数据（FFT 2048）。
 - **自由编排 / 操作**
-  - 底部弈子库：搜索、按音乐羁绊筛选、点击加入（可重复，最多 10 个），点舞台两侧令牌移除，清空舞台。S19 的 K/DA 令牌右上角有 `★` 星级按钮。
-  - **封面示例（V7）**：参照 [MaomiTFT S19 模拟器](https://maomitft.com/index.html#rolldown) 的弈子卡面，先为 **S19 K/DA 阿卡丽**接入真实头像封面。数据里用 `cover` 字段指定图片；未配置的头像仍用 emoji 回退。图片存放在本仓库 `assets/covers/s19/akali-kda.webp`（来自 MaomiTFT 的 `S19Preview_Unit_c7a63281dbd0.webp`）。
+  - 底部弈子库：搜索、按音乐羁绊筛选、点击加入（可重复，最多 10 个），点音轨两侧大卡移除，清空舞台。
+  - **1:1 商店大卡（V7.1）**：底部弈子库和音轨左右两侧都改用 1:1 卡片：方形原画、按费用着色的边框与名称条、音乐羁绊、名称和费用。两侧每边 5 张（2 列网格），点击卡片移除；S19 K/DA 卡片右上角 `★` 切换星级。已为 **全部 108 个弈子**（S10 60 + S19 48）接入封面，图片加载失败时回退 emoji。
   - 左上角播放器的停止 / 播放 / 暂停 / 录音；空格键播放或暂停；时间线点击/拖动选位。
   - 顶栏 `S10 强音争霸 / S19 棱彩音乐` 一键切换棋组（同一页面带 `?set=19` 重新载入对应数据与音源）。
   - **无开场页**：打开即进入舞台；点击播放或第一次与舞台区域交互时自动开启声音并播放 Base。
@@ -105,7 +105,7 @@ screenshots/               开发过程截图
 
 - 分层音频：GitHub 粉丝项目 [Filarh/tft-remix-stems](https://github.com/Filarh/tft-remix-stems) Release v1（由 TFT Remix app 下载的数据；粉丝项目、免费、非商用；Riot 资产）。`tools/fetch_audio.py` 仅下载本项目用到的 **321** 个文件（S10 61 = Late@90 31 + Early@140 原速 30；S19 260 = Act1/Act2 × 多档位 + Baron monsterband），共约 709 MB，在不重分发音频的前提下按需获取。
 - **140 BPM 原速的依据**：TFT Remix 应用内嵌的分析表显示 S10 early 的 `src_bpm=140`，`@94` 条目是 `dst_bpm=94` 的变速版本（`ratio=0.671429`）；其发布包同时提供 `.140.ogg`、`.124.ogg`、`.94.ogg` 三套。本项目改用 `.140.ogg` 原速文件，而不再使用 `.94.ogg` 降速版（详见 `项目记录.md`）。
-- **弈子封面示例**：`assets/covers/s19/akali-kda.webp` 来自 [MaomiTFT S19 模拟器](https://maomitft.com/index.html#rolldown) 的 S19 弈子头像（Riot 资产，粉丝非商用示例；仅接入 K/DA 阿卡丽一个，后续可按 `cover` 字段批量扩展）。
+- **弈子封面（1:1 大卡）**：`assets/covers/s10/*.webp`（60 张，S10）来自 CommunityDragon 13.24 TFT 方形原画（512×512 源，裁成 320×320 WebP）；`assets/covers/s19/*.webp`（48 张，S19）来自 [MaomiTFT S19 模拟器](https://maomitft.com/index.html#rolldown) 的 `tf_splashes` 方形裁切。两侧与弈子库共用同一套图片；费用颜色取自 S10 CDragon 费用和 MaomiTFT S19 费用。Riot 资产，粉丝非商用示例。
 - S10 弈子/羁绊数据：CommunityDragon TFT **13.24** `zh_cn` / `en_us`（`https://raw.communitydragon.org/13.24/cdragon/tft/zh_cn.json`）。
 - S19 羁绊/门槛/弈子名单：官方 S19「棱彩巡演」概览（繁体中文版，2026-11-17，[链接](https://teamfighttactics.leagueoflegends.com/zh-tw/news/media/tft-set-19-prismatic-tour-overview/)）人工整理为简体；S19 音频为 set19 Act1/Act2 × Bronze/Silver/Gold × 备战/战斗分层 + Base bottom + Baron `monsterband` combat；K/DA 总星级来自官方专访《音浪背后》（2026-12-10）与 InvenGlobal 采访。
 - 官方专访（规则口径）：网易《专访“云顶之弈”设计团队｜游戏音乐算是被他们玩明白了》(2024-02-01)。
@@ -118,13 +118,13 @@ screenshots/               开发过程截图
 - 采用的规范：
   - **系统字体与字阶**：使用 `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", ...` 系统字体栈与 `typography.md › Using system fonts`；标题/正文/脚注按 skill 的 rem 字阶。
   - **语义色与浅/深色自动**：按 `color.md` / `dark-mode.md` 使用 `--label`、`--label-2`、`--bg-cell`、`--bg-grouped`、`--accent-fill` 等 token，跟随 `prefers-color-scheme`，不提供应用内主题开关。
-  - **布局**：宽屏（≥900px）使用左侧 260px 侧栏 + 顶部工具栏 + 内容区（`layout.md › Visual hierarchy`、web-build.md 的 macOS-like 宽屏布局）；窄屏自适应为单列。
+  - **布局**：宽屏（≥1281px）使用左侧 260px 侧栏 + 顶部工具栏 + 内容区（`layout.md › Visual hierarchy`、web-build.md 的 macOS-like 宽屏布局）；≤1280px 改为单列（侧栏在音频台上方，页面可滚动），宽屏但屏幕高度 <760px 时也允许页面滚动，避免把波形与轨道头压扁。
   - **按钮**：左上角停止/播放/录音三键均为至少 44×44px 的点击区域，带按下缩放/透明度反馈（`buttons.md › Best practices`、`Style`）；每屏最多两个 prominent 按钮（播放蓝色、录音红色，停止为中性）。
   - **分段控件**：S10/S19 切换、阶段、备战/战斗采用 segmented control（web-build.md Components）；选中态用中性/白色或深灰底，不再用霓虹渐变。
   - **材质**：只有顶部工具栏使用带回退的半透明材质（`materials.md › Liquid Glass`：工具/导航层，且 `prefers-reduced-transparency` 退回实色）；内容卡片用普通 `--bg-cell`，音频台是刻意保留的深色媒体表面，不在正文内容上使用玻璃材质。
   - **动效**：0.15s 按压反馈、0.35s 过渡，并支持 `prefers-reduced-motion`。
   - **可访问性**：关键文字对比度按 4.5:1 检查（`accessibility.md › Vision`）；实测最小 4.55:1（白字 `#de332a` 录音按钮），其余关键配对 4.59–13.24:1（`tokens.md` / 自算）。
-  - 不使用 Apple 商标；不使用外部字体或图标字体；本轮唯一的弈子封面示例是本地存放的 MaomiTFT 头像（见上），其余视觉仍用系统字体与 emoji/Canvas。
+  - 不使用 Apple 商标；不使用外部字体或图标字体；弈子卡面是本地存放的 Riot 原画裁切图（见上），其余视觉仍用系统字体、emoji 与 Canvas。
 
 ## 版本归档
 

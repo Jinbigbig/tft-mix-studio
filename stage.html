@@ -224,21 +224,34 @@ section.arena { position: relative; min-height: 0; display: flex; flex-direction
   #capMain span, #capSub span { display: inline-block; animation: capPop var(--dur-base) var(--ease-sheet) both; animation-delay: calc(var(--i) * 0.012s); }
   #capSub span { display: inline; }
 @keyframes capPop { 0% { opacity: 0; transform: translateY(2px); } 100% { opacity: 1; transform: none; } }
-.arenaBody { flex: 1; min-height: 0; display: grid; grid-template-columns: 132px minmax(0, 1fr) 132px; gap: 12px; padding: 6px 16px 14px; align-items: stretch; }
-.lineup { min-height: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
-.token { position: relative; flex: 1; min-height: 48px; max-height: 70px; display: flex; align-items: center; gap: 8px; overflow: hidden; padding: 8px 10px 8px 12px; border-radius: var(--radius-md); border: 0.5px solid var(--studio-sep); background: var(--studio-fill); color: var(--studio-label); text-align: left; cursor: pointer; transition: background var(--dur-fast) ease-out, opacity var(--dur-fast) ease-out; }
-.token::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--c, #ffffff); }
-.token:hover { background: var(--studio-fill-2); border-color: rgba(255, 255, 255, 0.24); }
-.token.dim { opacity: 0.55; border-style: dashed; }
-.token .tEmoji { flex: 0 0 auto; font-size: 21px; line-height: 1; }
-.token .tTxt { flex: 1; min-width: 0; }
-.token .tName { display: block; color: #ffffff; font-size: var(--text-footnote); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.token .tMeta { display: block; color: var(--studio-label-2); font-size: var(--text-caption-2); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.token .tX { position: absolute; right: 5px; top: 4px; color: rgba(255, 255, 255, 0.42); font-size: 11px; }
-.token:hover .tX { color: #ffffff; }
-.token .tStar { position: absolute; right: 18px; top: 4px; border: 0; border-radius: 4px; padding: 0 3px; background: rgba(255, 214, 10, 0.14); color: #ffd60a; font-size: 9px; font-weight: 700; line-height: 1.35; cursor: pointer; white-space: nowrap; }
-.token .tStar:hover { background: rgba(255, 214, 10, 0.28); color: #ffffff; }
-.tokenEmpty { flex: 1; min-height: 48px; max-height: 70px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); border: 0.5px dashed var(--studio-sep); color: rgba(255, 255, 255, 0.18); font-size: var(--text-subhead); }
+.arenaBody { flex: 1; min-height: 0; display: grid; grid-template-columns: 176px minmax(0, 1fr) 176px; gap: 10px; padding: 6px 12px 14px; align-items: stretch; }
+.lineup { min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-content: center; align-items: start; }
+.cardSlot { width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px dashed rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.025); color: rgba(255, 255, 255, 0.16); font-size: 22px; }
+/* 1:1 shop card — used by the pool (big) and by both sides of the audio tracks (compact). */
+.shopCard { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; margin: 0; border: 1.5px solid var(--cc, #8e8e93); border-radius: 10px; overflow: hidden; background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.16), rgba(8,8,12,.97) 72%), #0b0d12; color: #fff; font: inherit; text-align: left; cursor: pointer; container-type: inline-size; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 10px rgba(0,0,0,.32); transition: transform var(--dur-fast) ease-out, box-shadow var(--dur-fast) ease-out, filter var(--dur-fast) ease-out; }
+.shopCard:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.45), 0 0 0 1px color-mix(in srgb, var(--cc) 55%, transparent), 0 0 16px color-mix(in srgb, var(--cc) 32%, transparent); z-index: 2; }
+.shopCard:active { transform: scale(.985); }
+.shopCard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shopCard.disabled, .shopCard.locked { cursor: not-allowed; }
+.shopCard.disabled { filter: saturate(.45) brightness(.62); }
+.shopCard.disabled:hover, .shopCard.locked:hover { transform: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 10px rgba(0,0,0,.32); }
+.shopCard.dim { filter: grayscale(.45) brightness(.72); }
+.shopCard.dim:hover { filter: grayscale(.15) brightness(.9); }
+.shopCard .scFallback { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34cqw; line-height: 1; z-index: 0; opacity: .82; }
+.shopCard .scArt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; z-index: 0; }
+.shopCard .scShade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(4,6,10,.04) 0%, rgba(4,6,10,0) 34%, rgba(4,6,10,.18) 58%, rgba(4,6,10,.84) 100%); }
+.shopCard.noArt .scShade { opacity: 0; }
+.shopCard .scTrait { position: absolute; left: 5%; bottom: 24%; z-index: 2; display: inline-flex; align-items: center; gap: 3px; max-width: 90%; padding: 1px 5px 1px 4px; border-radius: 999px; background: rgba(6,9,14,.72); color: #f7f4ee; font-size: clamp(7px, 7.6cqw, 11.5px); font-weight: 700; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px #000; }
+.shopCard .scTrait i { width: 5px; height: 5px; border-radius: 50%; background: var(--c, #fff); flex: 0 0 auto; }
+.shopCard .scBar { position: absolute; left: 0; right: 0; bottom: 0; height: 23%; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 6%; background: var(--cc, #666); background: linear-gradient(90deg, var(--cc, #666) 0%, color-mix(in srgb, var(--cc, #666) 62%, #000) 100%); border-top: 1px solid color-mix(in srgb, var(--cc, #666) 55%, #fff); }
+.shopCard .scName { color: #fff; font-size: clamp(8px, 10cqw, 14px); font-weight: 800; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+.shopCard .scCost { flex: 0 0 auto; color: rgba(255,255,255,.94); font-size: clamp(7px, 7.6cqw, 11px); font-weight: 800; line-height: 1; text-shadow: 0 1px 2px rgba(0,0,0,.85); }
+.shopCard .scRemove { position: absolute; left: 4%; top: 4%; z-index: 5; display: grid; place-items: center; width: 22%; aspect-ratio: 1 / 1; border-radius: 50%; background: rgba(6,9,14,.66); color: rgba(255,255,255,.82); font-size: clamp(9px, 9cqw, 14px); line-height: 1; padding-bottom: 2px; pointer-events: none; }
+.shopCard:hover .scRemove { background: rgba(255,69,58,.92); color: #fff; }
+.shopCard .scStar { position: absolute; right: 4%; top: 4%; z-index: 6; padding: 2px 5px; border-radius: 999px; background: rgba(10,10,14,.8); color: #ffd60a; border: 1px solid rgba(255,214,10,.5); font-size: clamp(7px, 7.6cqw, 10.5px); font-weight: 800; line-height: 1.1; cursor: pointer; white-space: nowrap; }
+.shopCard .scStar:hover { background: #ffd60a; color: #1c1c1e; }
+.shopCard .scInactive { position: absolute; left: 50%; top: 5%; transform: translateX(-50%); z-index: 5; padding: 1px 5px; border-radius: 999px; background: rgba(6,9,14,.78); color: rgba(255,255,255,.78); font-size: clamp(6px, 6.6cqw, 9px); font-weight: 700; white-space: nowrap; }
+.shopCard .scLock { position: absolute; left: 5%; top: 5%; z-index: 6; display: grid; place-items: center; width: 24%; aspect-ratio: 1 / 1; border-radius: 50%; background: rgba(4,6,10,.74); font-size: clamp(9px, 8.8cqw, 14px); }
 
 .rollPanel { min-height: 0; min-width: 0; display: flex; flex-direction: column; padding: 12px 14px 10px; border-radius: 18px; background: #141416; border: 0.5px solid var(--studio-sep); color: var(--studio-label); }
 .rollHead { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; min-height: 36px; margin-bottom: 8px; }
@@ -294,8 +307,8 @@ section.arena { position: relative; min-height: 0; display: flex; flex-direction
 .rollFoot { flex: 0 0 auto; padding-top: 8px; color: var(--studio-label-2); font-size: 10px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rollFoot b { color: #ffffff; font-weight: 600; }
 .mixer { flex: 0 0 auto; display: flex; align-items: stretch; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: thin; }
-.mixCh { flex: 1 1 0; min-width: 118px; display: flex; flex-direction: column; gap: 3px; padding: 5px 8px 6px; border-radius: 8px; background: var(--studio-fill); }
-.mixCh.master { flex: 0 0 150px; min-width: 140px; }
+.mixCh { flex: 1 1 0; min-width: 104px; display: flex; flex-direction: column; gap: 3px; padding: 5px 8px 6px; border-radius: 8px; background: var(--studio-fill); container-type: inline-size; }
+.mixCh.master { flex: 0 0 140px; min-width: 132px; }
 .mixCh.off { opacity: 0.5; }
 .mixHead { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 .mixHead b { color: #ffffff; font-size: 9.5px; font-weight: 600; letter-spacing: 0.02em; }
@@ -315,6 +328,7 @@ section.arena { position: relative; min-height: 0; display: flex; flex-direction
 .mixMeter i { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left center; background: linear-gradient(90deg, #30d158 0%, #30d158 62%, #ffd60a 82%, #ff453a 100%); }
 .mixReset { flex: 0 0 auto; padding: 0 9px; border: 0.5px solid rgba(255,255,255,.16); border-radius: 8px; background: transparent; color: var(--studio-label-2); font-size: 10px; cursor: pointer; }
 .mixReset:hover { color: #ffffff; background: var(--studio-fill-2); }
+@container (max-width: 118px) { .mixDb { display: none; } }
 
 #toast { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 8; max-width: 88%; padding: 8px 14px; border-radius: var(--radius-pill); background: rgba(28, 28, 30, 0.92); color: #ffffff; font-size: var(--text-footnote); opacity: 0; pointer-events: none; transition: opacity 0.2s ease-out; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #toast.show { opacity: 1; }
@@ -336,22 +350,9 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
 .chip:hover { background: var(--fill); }
 .chip.on { background: var(--accent-fill); color: #ffffff; }
 .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, #8e8e93); flex: 0 0 auto; }
-.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; max-height: 108px; overflow-y: auto; padding: 1px 2px 2px; scrollbar-width: thin; }
-.pick { position: relative; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 10px; border: 0.5px solid var(--separator); border-radius: var(--radius-md); background: var(--bg); color: var(--label); text-align: left; cursor: pointer; transition: border-color var(--dur-fast) ease-out, background var(--dur-fast) ease-out; overflow: hidden; }
-.pick:hover { border-color: var(--accent); background: var(--fill-2); }
-.pick.disabled, .pick.locked { opacity: 0.45; cursor: not-allowed; }
-.pick.locked { opacity: 0.5; }
-.pick .pArt { position: relative; flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; }
-.pick .pEmoji { font-size: 19px; line-height: 1; }
-.pick .pCover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.pick.hasCover { padding: 0 10px 0 0; align-items: stretch; gap: 9px; border-color: color-mix(in srgb, var(--c) 55%, var(--separator)); }
-.pick.hasCover .pArt { width: 47px; height: 100%; min-height: 48px; border-radius: 0; }
-.pick.hasCover .pEmoji { display: none; }
-.pick.hasCover .pTxt { justify-content: center; }
-.pick .pTxt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.pick .pName { color: var(--label); font-size: var(--text-footnote); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pick .pMusic { color: var(--label-2); font-size: var(--text-caption-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pick .pCost { position: absolute; right: 7px; top: 4px; color: var(--label-2); font-size: var(--text-caption-2); font-weight: 600; }
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; max-height: 108px; overflow-y: auto; padding: 1px 2px 3px; align-items: start; scrollbar-width: thin; }
+.palette .shopCard { width: 100%; }
+.emptyHint { grid-column: 1 / -1; padding: 28px 10px; color: var(--label-2); font-size: var(--text-footnote); text-align: center; }
 
 /* ---------- Help / overlay ---------- */
 .overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, 0.36); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -365,14 +366,25 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
 .helpBox .closeRow { margin-top: 16px; text-align: right; }
 
 /* ---------- Smaller widths ---------- */
-@media (max-width: 1280px) {
+@media (max-width: 1400px) {
   #sourcePill { display: none; }
 }
 @media (max-width: 1080px) {
   .brand span { display: none; }
   #bpmPill { display: none; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1400px) {
+  .arenaBody { grid-template-columns: 160px minmax(0, 1fr) 160px; gap: 8px; padding-left: 10px; padding-right: 10px; }
+  .mixCh { min-width: 100px; }
+  .mixCh.master { flex-basis: 132px; min-width: 122px; }
+}
+@media (max-width: 1300px) {
+  .arenaBody { grid-template-columns: 136px minmax(0, 1fr) 136px; }
+  .mixCh { min-width: 90px; }
+  .mixCh.master { flex-basis: 120px; min-width: 112px; }
+  .mixReset { padding: 0 6px; }
+}
+@media (max-width: 1280px) {
   body { overflow: auto; }
   #app { height: auto; min-height: 100vh; }
   .topbar { position: relative; padding: 10px 14px; }
@@ -381,11 +393,11 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
   aside.left { display: grid; grid-template-columns: 1fr; margin-bottom: 12px; }
   .traitsPanel { max-height: 220px; }
   section.arena { min-height: 520px; }
-  .arenaBody { grid-template-columns: 110px minmax(0, 1fr) 110px; gap: 8px; padding: 6px 10px 12px; }
+  .arenaBody { grid-template-columns: 128px minmax(0, 1fr) 128px; gap: 8px; padding: 6px 10px 12px; }
   .trackHeads { flex-basis: 126px; width: 126px; }
   .trackHead .thMeta { display: none; }
   footer.picker { width: calc(100% - 28px); margin: 0 auto 12px; }
-  .palette { max-height: 150px; }
+  .palette { max-height: 112px; }
   .recStatus { max-width: 160px; }
   #captions { min-height: 62px; padding: 12px 12px 2px; }
   #capMain { font-size: var(--text-title-3); line-height: 1.5rem; }
@@ -393,14 +405,17 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
 @media (max-width: 640px) {
   .modeSwitch .mode { padding: 0 9px; font-size: var(--text-caption-1); }
   .arenaBody { grid-template-columns: minmax(0, 1fr); }
-  .lineup { flex-direction: row; overflow-x: auto; }
-  .token, .tokenEmpty { flex: 0 0 118px; max-height: 60px; }
+  .lineup { display: flex; flex-direction: row; overflow-x: auto; justify-content: flex-start; align-items: stretch; padding-bottom: 2px; }
+  .lineup .shopCard, .lineup .cardSlot { flex: 0 0 84px; width: 84px; }
   .rollPanel { min-height: 430px; }
   #champSearch { width: 100%; max-width: none; }
 }
-@media (max-height: 760px) and (min-width: 901px) {
-  .palette { max-height: 76px; }
-  .pick { min-height: 44px; }
+@media (max-height: 760px) and (min-width: 1281px) {
+  body { overflow-y: auto; }
+  #app { height: auto; min-height: 100vh; }
+  main.stage { flex: 1 0 auto; }
+  section.arena { min-height: 500px; }
+  .palette { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); max-height: 80px; }
   .brand span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -528,8 +543,9 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
       <li><b>左上角播放器</b>：<b>停止</b>只停止播放并回到开头，不清空舞台；<b>播放</b>可开始 / 暂停 / 继续（空格键同效）；<b>录音</b>录制从当前位置开始的当前循环段落，再次点击或录满一个循环后自动生成 WAV 文件并显示「下载 WAV」。</li>
       <li><b>时间线</b>：在中间波形区域点击或按住拖动，即可自由选择播放位置；聚焦时间线后可用 ← / → 跳 2 秒，Shift + ← / → 跳 10 秒。</li>
       <li><b>调音台</b>：Top / Chords / Drums / Base 四条通道各有 <b>M</b>（静音）、<b>S</b>（独奏）、推子（0–150%，默认 0 dB）和实时电平表；右侧 MASTER 为总音量，<b>复位</b>会清除静音/独奏并把所有推子归零。独奏任意通道后只有被独奏且未静音的通道发声；Base 让位时该通道变暗。推子只微调当前算法给出的音量，不会改变羁绊占层与占比。</li>
-      <li>底部<b>弈子库</b>列出 S10 正式服 60 个可选弈子形态。点卡片即可加入舞台，可重复选择；<b>最多 10 个</b>（对应 S10 默认 10 人口上限）。</li>
-      <li>选中的弈子以小令牌分列在音轨台两侧（左 5 右 5）；<b>点舞台上的弈子即可移除</b>；「清空舞台」全部移除。</li>
+      <li>底部<b>弈子库</b>列出 S10 正式服 60 个可选弈子形态，全部为 <b>1:1 商店大卡</b>（方形原画、费用色边框/名称条、音乐羁绊、名称与费用）。点卡片即可加入舞台，可重复选择；<b>最多 10 个</b>（对应 S10 默认 10 人口上限）。</li>
+      <li>选中的弈子以同样的 1:1 商店大卡分列在音轨台两侧（每侧 5 张，2 列网格）；<b>点舞台上的大卡即可移除</b>；「清空舞台」全部移除。</li>
+      <li><b>封面与回退</b>：S10 封面来自 CommunityDragon 13.24 的 TFT 方形原画（<code>assets/covers/s10/</code>，每个弈子一张）；加载失败会自动回退为音乐 emoji。S19 同理，封面来自 MaomiTFT 的 S19 图像。卡片按 1 费灰、2 费绿、3 费蓝、4 费紫、5 费金、7 费棱彩着色。</li>
       <li>可用搜索框与音乐羁绊筛选（全部 / 15 个音乐羁绊）。</li>
       <li>界面不再显示规则卡；详细规则统一收在本「使用说明」中，可随时点右上角打开。</li>
     </ul>
@@ -573,7 +589,16 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
   const MUSIC = D.traits.filter(t => t.music);
   const CHAMPS = Object.fromEntries(D.champions.map(c => [c.id, c]));
   const EMOJI = Object.assign({ '8bit':'🎮', country:'🤠', disco:'🪩', edm:'🎛️', emo:'🖤', punk:'🎸', heartsteel:'💙', kda:'🌟', pentakill:'⚔️', truedamage:'⚡', hyperpop:'💗', jazz:'🎷', maestro:'🎻', mixmaster:'🎧', illbeats:'🥁' }, D.emoji || {});
-  const COST_COLOR = { 1:'#b8c0cc', 2:'#6fe39a', 3:'#5fb8ff', 4:'#c98cff', 5:'#ffd166' };
+const COST_COLOR = { 1:'#b8c0cc', 2:'#6fe39a', 3:'#5fb8ff', 4:'#c98cff', 5:'#ffd166', 7:'#ff7ad9' };
+const cardColor = c => COST_COLOR[c.cost] || (TRAITS[c.music] ? TRAITS[c.music].color : '#b6a7d4');
+function shopCardHtml(c) {
+  const mc = TRAITS[c.music] ? TRAITS[c.music].color : '#b6a7d4';
+  return '<span class="scFallback" aria-hidden="true">' + musicIcon(c.music) + '</span>' +
+    '<img class="scArt" src="' + (c.cover || '') + '" alt="" onerror="this.parentNode.classList.add(\'noArt\'); this.remove();">' +
+    '<span class="scShade"></span>' +
+    '<span class="scTrait"><i style="--c:' + mc + '"></i>' + c.music + '</span>' +
+    '<span class="scBar"><span class="scName">' + c.name + '</span>' + (c.cost ? '<span class="scCost">' + c.cost + '</span>' : '') + '</span>';
+}
   const LAYERS = D.layersMeta || [
     { id:'top', name:'Top', cn:'主旋律', color:'#ff7ad9' },
     { id:'chords', name:'Chords', cn:'和声', color:'#b98cff' },
@@ -654,7 +679,7 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
     started:false, board:[], phase:(D.defaultPhase || 'battle'), stage:(D.defaultStage || 'late'), scrubTime:null, scrubbing:false, capMain:'', capSub:'', capUntilBeat:-1, capKey:'', lastBeatInt:-1,
     inst:[false,false,false,false,false], damageDone:false,
     mixer:{ vol:{top:1, chords:1, drums:1, base:1}, mute:{}, solo:{}, master:1 },
-    toastTimer:null, filter:'all', query:'',
+    toastTimer:null, filter:'all', query:'', paletteKey:'',
     canvasW:0, canvasH:0, dpr:1
   };
 
@@ -1150,7 +1175,7 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
     const before = traitCounts();
     const oldCnt = before[c.music] || 0;
     const oldTier = tierIndexOf(c.music, oldCnt);
-    const u = { uid:++uidSeq, id:c.id, name:c.name, cost:c.cost, traits:c.traits, music:c.music, stars:1 };
+    const u = { uid:++uidSeq, id:c.id, name:c.name, cost:c.cost, traits:c.traits, music:c.music, color:c.color, cover:c.cover, stars:1 };
     S.board.push(u);
     recompute(); renderAll();
     const cnt = traitCounts()[c.music] || 0;
@@ -1231,15 +1256,15 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
       const wrap = $(id); wrap.innerHTML = '';
       for (let k = 0; k < 5; k++) {
         const u = S.board[start + k];
-        if (!u) { const e = document.createElement('div'); e.className = 'tokenEmpty'; e.textContent = '＋'; wrap.appendChild(e); continue; }
-        const col = COST_COLOR[u.cost] || (TRAITS[u.music] ? TRAITS[u.music].color : '#fff');
+        if (!u) { const e = document.createElement('div'); e.className = 'cardSlot'; e.textContent = '＋'; wrap.appendChild(e); continue; }
         const active = isActive(u.music, traitCounts()[u.music] || 0);
         const b = document.createElement('button');
-        b.className = 'token' + (active ? '' : ' dim'); b.style.setProperty('--c', active ? col : '#a79ac0');
+        b.type = 'button';
+        b.className = 'shopCard sideCard' + (active ? '' : ' dim'); b.style.setProperty('--cc', cardColor(u));
         b.title = u.name + '（' + u.cost + '费）｜' + u.traits.join(' / ') + '｜点击移除' + (SET_KEY === '19' && u.music === 'K/DA' ? '；点右上角 ★ 切换星级（1★→2★→3★），K/DA 按总星级计算档位' : '');
-        b.innerHTML = '<span class="tX">×</span><span class="tEmoji">' + musicIcon(u.music) + '</span><span class="tTxt"><span class="tName">' + u.name + '</span><span class="tMeta">' + u.music + (active ? '' : ' · 未激活') + '</span></span>';
+        b.innerHTML = shopCardHtml(u) + '<span class="scRemove">✕</span>' + (active ? '' : '<span class="scInactive">未激活</span>');
         if (SET_KEY === '19' && u.music === 'K/DA') {
-          const stars = document.createElement('span'); stars.className = 'tStar'; stars.textContent = '★' + (u.stars || 1);
+          const stars = document.createElement('span'); stars.className = 'scStar'; stars.textContent = '★' + (u.stars || 1);
           stars.title = '点击切换星级：1★ → 2★ → 3★（K/DA 按总星级计算档位）';
           stars.addEventListener('click', e => {
             e.stopPropagation();
@@ -1274,21 +1299,26 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
       if (!q) return true;
       return c.name.toLowerCase().includes(q) || c.traits.some(t => t.toLowerCase().includes(q)) || c.music.toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
     });
+    const pkey = S.filter + '|' + q;
+    const keepScroll = S.paletteKey === pkey ? paletteEl.scrollTop : 0;
+    S.paletteKey = pkey;
     paletteEl.innerHTML = '';
-    if (!list.length) { paletteEl.innerHTML = '<div class="emptyHint">没有匹配的弈子，试试清空搜索或切换筛选。</div>'; return; }
+    if (!list.length) { paletteEl.innerHTML = '<div class="emptyHint">没有匹配的弈子，试试清空搜索或切换筛选。</div>'; paletteEl.scrollTop = 0; return; }
     const full = S.board.length >= MAX_BOARD;
     for (const c of list) {
       const lockedBaron = HAS_COMPOSER && c.music === D.composer.unlockTrait && !baronUnlocked();
-      const b = document.createElement('button'); b.className = 'pick' + ((full || lockedBaron) ? ' disabled' : '') + (lockedBaron ? ' locked' : '');
-      b.style.setProperty('--c', c.color);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'shopCard poolCard' + ((full || lockedBaron) ? ' disabled' : '') + (lockedBaron ? ' locked' : '');
+      b.style.setProperty('--cc', cardColor(c));
       b.title = lockedBaron
         ? '纳什男爵尚未解锁：作曲家集齐 5 件神秘乐器 + 伤害 60,000 达标后可选'
-        : (c.name + (c.cost ? '（' + c.cost + '费）' : '') + '｜' + c.traits.join(' / '));
-      if (c.cover) b.classList.add('hasCover');
-      b.innerHTML = '<span class="pArt">' + (c.cover ? '<img class="pCover" src="' + c.cover + '" alt="" loading="lazy" onerror="this.parentNode.parentNode.classList.remove(\'hasCover\'); this.remove();">' : '') + '<span class="pEmoji">' + musicIcon(c.music) + '</span></span><span class="pTxt"><span class="pName">' + c.name + '</span><span class="pMusic">' + c.music + (lockedBaron ? ' · 未解锁' : '') + '</span></span>' + (lockedBaron ? '<span class="pCost">🔒</span>' : (c.cost ? '<span class="pCost">' + c.cost + '</span>' : ''));
+        : (c.name + (c.cost ? '（' + c.cost + '费）' : '') + '｜' + c.traits.join(' / ') + (full ? '｜舞台已满' : ''));
+      b.innerHTML = shopCardHtml(c) + (lockedBaron ? '<span class="scLock">🔒</span>' : '');
       if (!full && !lockedBaron) b.addEventListener('click', () => addChampion(c.id));
       paletteEl.appendChild(b);
     }
+    paletteEl.scrollTop = keepScroll;
   }
   /* ===================== 作曲家 · 乐器收集 / 纳什男爵解锁 ===================== */
   const INST_ICONS = ['①', '②', '③', '④', '⑤'];
@@ -1380,7 +1410,7 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
       : (!Audio.playing ? '已停止' : (ctxState === 'suspended' ? '已暂停' : ((S.board.length && mix.activeMusic.length) ? '实时混音中' : 'Base 主题曲')));
     const baseOn = mix.activeMusic.length === 0;
     const stageFoot = HAS_PHASE ? (S.stage === 'late' ? 'Act2 · 阶段4+' : 'Act1 · 阶段1–3') : (S.stage === 'late' ? 'Late · 阶段4+' : 'Early · 阶段1–3');
-    $('rollFoot').innerHTML = 'Top ← ' + (mix.top ? mix.top.trait.name : '未覆盖') + ' ｜ Chords ← ' + (mix.chords ? mix.chords.trait.name : '未覆盖') + ' ｜ ' + LAYERS[2].name + ' ← ' + (mix.drums ? mix.drums.trait.name : '未覆盖') + (baseOn ? ' ｜ <b>Base 主题曲播放中</b>' : ' ｜ <b>Base 已让位</b>') + (HAS_PHASE ? ' ｜ <b>' + (S.phase === 'prep' ? '备战版 · Prep' : '战斗版 · Battle') + '</b>' : '') + ' ｜ <b>' + stageFoot + '</b> ｜ ' + D.bpm + ' BPM · ' + (D.loopBars || 41) + ' 小节循环 ｜ 拖动时间线跳转';
+    $('rollFoot').innerHTML = 'Top ← ' + (mix.top ? mix.top.trait.name : '未覆盖') + ' ｜ Chords ← ' + (mix.chords ? mix.chords.trait.name : '未覆盖') + ' ｜ ' + LAYERS[2].name + ' ← ' + (mix.drums ? mix.drums.trait.name : '未覆盖') + (baseOn ? ' ｜ <b>Base 主题曲播放中</b>' : ' ｜ <b>Base 已让位</b>') + (HAS_PHASE ? ' ｜ <b>' + (S.phase === 'prep' ? '备战' : '战斗') + '</b>' : '') + ' ｜ <b>' + stageFoot + '</b> ｜ ' + D.bpm + ' BPM · ' + (D.loopBars || 41) + ' 小节循环 ｜ 拖动选位';
     renderShareBar(); renderTrackHeads(); renderMixer();
   }
   function renderPhaseUi() {
@@ -1878,14 +1908,14 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
       '<li>音轨台标题旁的 <b>阶段 1–3 / 阶段 4+</b> 开关对应游戏进程：<b>阶段 1–3</b> 使用 Act1 音轨，<b>阶段 4+</b> 使用 Act2 音轨；同一个羁绊（如 K/DA）在两阶段是不同音频版本。</li>' +
       '<li>S19 还有 <b>备战 / 战斗</b> 开关：备战时使用较平静的 prep 分层，战斗时使用能量更高的 battle 分层（Baron 解锁后的战斗态使用 monsterband combat）。阶段、备战/战斗、档位三者会共同决定最终播放的音频文件；按拍点相位切换。</li>' +
       '<li>左栏 <b>作曲家 · 马尔扎哈</b> 面板：依次点击五件神秘乐器收集（五种稀有度各一件），并勾选“伤害 60,000 达标”。两项都满足后才解锁纳什男爵，届时在下方弈子库选择纳什男爵即可加入一怪乐团；未解锁时纳什男爵卡片锁定、不可加入。点“重置”会清空收集进度并让在阵的纳什男爵下场。</li>' +
-      '<li>底部弈子库：S19 精选 <b>16 个音乐羁绊共 48 个弈子</b>（7 个多人音乐羁绊 + 9 个单独弈子羁绊）；点卡片加入舞台（可重复），最多 10 个；搜索 / 羁绊筛选 / 清空舞台。</li>' +
-      '<li>弈子封面示例：参照 MaomiTFT S19 模拟器卡面，仅为 K/DA 阿卡丽接入真实头像（<code>assets/covers/s19/akali-kda.webp</code>），其余仍用 emoji；图片加载失败会自动回退 emoji。</li>' +
-      '<li>舞台两侧各 5 枚令牌，点击移除；底部「清空舞台」清空所有弈子；K/DA 令牌右上角 ★ 可切换 1★/2★/3★。界面不再显示规则卡，详细规则统一收在本说明中。</li>' +
+      '<li>底部弈子库：S19 精选 <b>16 个音乐羁绊共 48 个弈子</b>（7 个多人音乐羁绊 + 9 个单独弈子羁绊），全部为 <b>1:1 商店大卡</b>（方形原画、费用色边框/名称条、音乐羁绊、名称与费用）；点卡片加入舞台（可重复），最多 10 个；搜索 / 羁绊筛选 / 清空舞台。</li>' +
+      '<li>封面来源：参照 MaomiTFT S19 模拟器卡面，全部 48 个 S19 弈子都接入了对应的方形原画（<code>assets/covers/s19/</code>）；图片加载失败会自动回退 emoji。</li>' +
+      '<li>舞台两侧各 5 张 1:1 商店大卡（2 列网格），点击移除；底部「清空舞台」清空所有弈子；K/DA 卡片右上角 ★ 可切换 1★/2★/3★。界面不再显示规则卡，详细规则统一收在本说明中。</li>' +
       '</ul><h3>S19 音乐规则</h3><ul>' +
       '<li>三层：Top 主旋律 / Chord 和声 / Bottom 低音·节奏；每层由已激活且提供该层的羁绊中权重最高者出任。<b>Base 主题曲只在没有任何激活音乐羁绊时播放</b>；有羁绊激活后 Base 整体让位，未覆盖的层保持静音（不再由 Base 垫底）。</li>' +
       '<li>多人门槛：高能流行 2/3/4/5、K/DA 3/5/7/10/13/15、心之钢 1/3/5/7、五杀摇滚 3/5/7、真实伤害 3/5、国风 2/3/4、电子舞曲 2。单独弈子羁绊（1 人档）：8比特（厄运小姐）、哥特（婕莉）、探戈（崔斯特）、迪斯科（努努和威朗普）、制作人（娑娜）、乡村音乐（阿利斯塔）、情绪摇滚（阿木木）、一怪乐团（纳什男爵）、合成电音（盖伦）；它们会优先占住自己提供的层。</li>' +
       '<li><b>档位改变音轨（官方：羁绊升阶时音乐也升级）</b>：高能流行、K/DA、心之钢、五杀摇滚、真实伤害、国风这些多档羁绊，会按当前档位选用官方 <b>Bronze / Silver / Gold</b> 音频版本（高能流行/真实伤害在 Act1 只有 Bronze/Gold，K/DA、心之钢、五杀摇滚、国风有 Silver）。Act2 没有 Bronze 文件，所以阶段 4+ 的青铜档会使用 Silver 版本。单档/独奏羁绊（8比特、哥特、探戈、迪斯科、制作人、乡村音乐、情绪摇滚、一怪乐团、合成电音、电子舞曲）保持 Gold 完整版，保证独奏音乐的完整度。</li>' +
-      '<li><b>K/DA 按总星级计算</b>：点 K/DA 弈子令牌右上角的 ★，可在 1★→2★→3★ 之间循环；K/DA 的羁绊档位按所有 K/DA 弈子的总星级求和（3/5/7/10/13/15…），不是按人数。总星级跨过门槛会同时改变档位与 Bronze/Silver/Gold 音轨版本。其他羁绊仍按弈子数量计算。</li>' +
+      '<li><b>K/DA 按总星级计算</b>：点 K/DA 卡片右上角的 ★，可在 1★→2★→3★ 之间循环；K/DA 的羁绊档位按所有 K/DA 弈子的总星级求和（3/5/7/10/13/15…），不是按人数。总星级跨过门槛会同时改变档位与 Bronze/Silver/Gold 音轨版本。其他羁绊仍按弈子数量计算。</li>' +
       '<li><b>上阵不同人</b>：官方资源只有按羁绊、档位、阶段拆分的分轨，<b>没有按单个英雄命名的专属音频</b>；不同弈子通过激活不同音乐羁绊、增加人数/提升 K/DA 总星级来改变音乐。S19 的多人羁绊换人但人数/星级相同、档位相同，听到的音频版本相同；人数或星级跨档才会换音轨。</li>' +
       '<li><b>独奏 / 单个羁绊优先（官方口径）</b>：S10 官方专访明确说“较小或者单一羁绊，比如戏命师‘烬’上场时，始终会占据 3 层音乐中的一层”；S19 官方媒体采访（InvenGlobal，2026-11-15）说独奏艺人可以在既有伴奏之上加入 solo，或直接领奏，多个独奏单位同场时会轮换 solo。<b>所以一怪乐团这类 1 人档单羁绊的优先级高于青铜/白银/黄金/棱彩乐队</b>。本页对所有 1 人档独奏羁绊加 <b>+1000 优先分</b>（远高于乐队的最高分），保证它们优先占层；官方没有公布具体数值倍率，这个分数是本页的确定性实现。</li>' +
       '<li>大羁绊（K/DA、心之钢、五杀摇滚、真实伤害）按官方激活档位提高在音乐中的占比；本预览的权重/音量倍率与 S10 相同（权重 1.0/1.5/2.2/3.0，音量 1.00/1.10/1.20/1.32），精确配比官方未公开。</li>' +

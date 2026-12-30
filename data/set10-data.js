@@ -738,7 +738,8 @@ window.SET10 = {
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s10/TFT10_Ahri.webp"
   },
   {
    "id": "TFT10_Akali",
@@ -751,7 +752,8 @@ window.SET10 = {
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s10/TFT10_Akali.webp"
   },
   {
    "id": "TFT10_Amumu",
@@ -763,7 +765,8 @@ window.SET10 = {
    ],
    "music": "EMO",
    "color": "#b58cff",
-   "tag": "emo"
+   "tag": "emo",
+   "cover": "assets/covers/s10/TFT10_Amumu.webp"
   },
   {
    "id": "TFT10_Annie",
@@ -775,7 +778,8 @@ window.SET10 = {
    ],
    "music": "EMO",
    "color": "#b58cff",
-   "tag": "emo"
+   "tag": "emo",
+   "cover": "assets/covers/s10/TFT10_Annie.webp"
   },
   {
    "id": "TFT10_Aphelios",
@@ -787,7 +791,8 @@ window.SET10 = {
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s10/TFT10_Aphelios.webp"
   },
   {
    "id": "TFT10_Bard",
@@ -799,7 +804,8 @@ window.SET10 = {
    ],
    "music": "爵士乐",
    "color": "#f7c56b",
-   "tag": "jazz"
+   "tag": "jazz",
+   "cover": "assets/covers/s10/TFT10_Bard.webp"
   },
   {
    "id": "TFT10_Blitzcrank",
@@ -811,7 +817,8 @@ window.SET10 = {
    ],
    "music": "迪斯科",
    "color": "#ff70d9",
-   "tag": "disco"
+   "tag": "disco",
+   "cover": "assets/covers/s10/TFT10_Blitzcrank.webp"
   },
   {
    "id": "TFT10_Caitlyn",
@@ -823,7 +830,8 @@ window.SET10 = {
    ],
    "music": "8比特",
    "color": "#7fe3b0",
-   "tag": "8bit"
+   "tag": "8bit",
+   "cover": "assets/covers/s10/TFT10_Caitlyn.webp"
   },
   {
    "id": "TFT10_Corki",
@@ -835,7 +843,8 @@ window.SET10 = {
    ],
    "music": "8比特",
    "color": "#7fe3b0",
-   "tag": "8bit"
+   "tag": "8bit",
+   "cover": "assets/covers/s10/TFT10_Corki.webp"
   },
   {
    "id": "TFT10_Ekko",
@@ -848,7 +857,8 @@ window.SET10 = {
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s10/TFT10_Ekko.webp"
   },
   {
    "id": "TFT10_Evelynn",
@@ -860,7 +870,8 @@ window.SET10 = {
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s10/TFT10_Evelynn.webp"
   },
   {
    "id": "TFT10_Ezreal",
@@ -872,7 +883,8 @@ window.SET10 = {
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s10/TFT10_Ezreal.webp"
   },
   {
    "id": "TFT10_Gnar",
@@ -885,7 +897,8 @@ window.SET10 = {
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s10/TFT10_Gnar.webp"
   },
   {
    "id": "TFT10_Gragas",
@@ -898,7 +911,8 @@ window.SET10 = {
    ],
    "music": "迪斯科",
    "color": "#ff70d9",
-   "tag": "disco"
+   "tag": "disco",
+   "cover": "assets/covers/s10/TFT10_Gragas.webp"
   },
   {
    "id": "TFT10_Illaoi",
@@ -910,7 +924,8 @@ window.SET10 = {
    ],
    "music": "大触打击乐",
    "color": "#ff8a64",
-   "tag": "illbeats"
+   "tag": "illbeats",
+   "cover": "assets/covers/s10/TFT10_Illaoi.webp"
   },
   {
    "id": "TFT10_Jax",
@@ -922,7 +937,8 @@ window.SET10 = {
    ],
    "music": "电子舞曲",
    "color": "#6cd9ff",
-   "tag": "edm"
+   "tag": "edm",
+   "cover": "assets/covers/s10/TFT10_Jax.webp"
   },
   {
    "id": "TFT10_Jhin",
@@ -934,7 +950,8 @@ window.SET10 = {
    ],
    "music": "戏命师",
    "color": "#efe8ff",
-   "tag": "maestro"
+   "tag": "maestro",
+   "cover": "assets/covers/s10/TFT10_Jhin.webp"
   },
   {
    "id": "TFT10_Jinx",
@@ -946,7 +963,8 @@ window.SET10 = {
    ],
    "music": "朋克",
    "color": "#ff5a82",
-   "tag": "punk"
+   "tag": "punk",
+   "cover": "assets/covers/s10/TFT10_Jinx.webp"
   },
   {
    "id": "TFT10_Karthus",
@@ -958,7 +976,8 @@ window.SET10 = {
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s10/TFT10_Karthus.webp"
   },
   {
    "id": "TFT10_Katarina",
@@ -970,7 +989,8 @@ window.SET10 = {
    ],
    "music": "乡村音乐",
    "color": "#e3a95a",
-   "tag": "country"
+   "tag": "country",
+   "cover": "assets/covers/s10/TFT10_Katarina.webp"
   },
   {
    "id": "TFT10_Kayle",
@@ -982,7 +1002,8 @@ window.SET10 = {
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s10/TFT10_Kayle.webp"
   },
   {
    "id": "TFT10_Kayn",
@@ -995,7 +1016,8 @@ window.SET10 = {
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s10/TFT10_Kayn.webp"
   },
   {
    "id": "TFT10_Kennen",
@@ -1008,7 +1030,8 @@ window.SET10 = {
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s10/TFT10_Kennen.webp"
   },
   {
    "id": "TFT10_Lillia",
@@ -1021,7 +1044,8 @@ window.SET10 = {
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s10/TFT10_Lillia.webp"
   },
   {
    "id": "TFT10_Lucian",
@@ -1033,7 +1057,8 @@ window.SET10 = {
    ],
    "music": "爵士乐",
    "color": "#f7c56b",
-   "tag": "jazz"
+   "tag": "jazz",
+   "cover": "assets/covers/s10/TFT10_Lucian.webp"
   },
   {
    "id": "TFT10_Lulu",
@@ -1045,7 +1070,8 @@ window.SET10 = {
    ],
    "music": "高能流行",
    "color": "#ff66c4",
-   "tag": "hyperpop"
+   "tag": "hyperpop",
+   "cover": "assets/covers/s10/TFT10_Lulu.webp"
   },
   {
    "id": "TFT10_Lux",
@@ -1057,7 +1083,8 @@ window.SET10 = {
    ],
    "music": "电子舞曲",
    "color": "#6cd9ff",
-   "tag": "edm"
+   "tag": "edm",
+   "cover": "assets/covers/s10/TFT10_Lux.webp"
   },
   {
    "id": "TFT10_Mordekaiser",
@@ -1069,7 +1096,8 @@ window.SET10 = {
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s10/TFT10_Mordekaiser.webp"
   },
   {
    "id": "TFT10_Nami",
@@ -1081,7 +1109,8 @@ window.SET10 = {
    ],
    "music": "迪斯科",
    "color": "#ff70d9",
-   "tag": "disco"
+   "tag": "disco",
+   "cover": "assets/covers/s10/TFT10_Nami.webp"
   },
   {
    "id": "TFT10_Neeko",
@@ -1094,7 +1123,8 @@ window.SET10 = {
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s10/TFT10_Neeko.webp"
   },
   {
    "id": "TFT10_Pantheon",
@@ -1106,7 +1136,8 @@ window.SET10 = {
    ],
    "music": "朋克",
    "color": "#ff5a82",
-   "tag": "punk"
+   "tag": "punk",
+   "cover": "assets/covers/s10/TFT10_Pantheon.webp"
   },
   {
    "id": "TFT10_Poppy",
@@ -1118,7 +1149,8 @@ window.SET10 = {
    ],
    "music": "EMO",
    "color": "#b58cff",
-   "tag": "emo"
+   "tag": "emo",
+   "cover": "assets/covers/s10/TFT10_Poppy.webp"
   },
   {
    "id": "TFT10_Qiyana",
@@ -1130,7 +1162,8 @@ window.SET10 = {
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s10/TFT10_Qiyana.webp"
   },
   {
    "id": "TFT10_Riven",
@@ -1142,7 +1175,8 @@ window.SET10 = {
    ],
    "music": "8比特",
    "color": "#7fe3b0",
-   "tag": "8bit"
+   "tag": "8bit",
+   "cover": "assets/covers/s10/TFT10_Riven.webp"
   },
   {
    "id": "TFT10_Samira",
@@ -1154,7 +1188,8 @@ window.SET10 = {
    ],
    "music": "乡村音乐",
    "color": "#e3a95a",
-   "tag": "country"
+   "tag": "country",
+   "cover": "assets/covers/s10/TFT10_Samira.webp"
   },
   {
    "id": "TFT10_Senna",
@@ -1166,7 +1201,8 @@ window.SET10 = {
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s10/TFT10_Senna.webp"
   },
   {
    "id": "TFT10_Seraphine",
@@ -1178,7 +1214,8 @@ window.SET10 = {
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s10/TFT10_Seraphine.webp"
   },
   {
    "id": "TFT10_Sett",
@@ -1191,7 +1228,8 @@ window.SET10 = {
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s10/TFT10_Sett.webp"
   },
   {
    "id": "TFT10_Sona",
@@ -1203,7 +1241,8 @@ window.SET10 = {
    ],
    "music": "DJ娑娜",
    "color": "#6ff3ff",
-   "tag": "mixmaster"
+   "tag": "mixmaster",
+   "cover": "assets/covers/s10/TFT10_Sona.webp"
   },
   {
    "id": "TFT10_Taric",
@@ -1215,7 +1254,8 @@ window.SET10 = {
    ],
    "music": "迪斯科",
    "color": "#ff70d9",
-   "tag": "disco"
+   "tag": "disco",
+   "cover": "assets/covers/s10/TFT10_Taric.webp"
   },
   {
    "id": "TFT10_Thresh",
@@ -1227,7 +1267,8 @@ window.SET10 = {
    ],
    "music": "乡村音乐",
    "color": "#e3a95a",
-   "tag": "country"
+   "tag": "country",
+   "cover": "assets/covers/s10/TFT10_Thresh.webp"
   },
   {
    "id": "TFT10_Twitch",
@@ -1239,7 +1280,8 @@ window.SET10 = {
    ],
    "music": "朋克",
    "color": "#ff5a82",
-   "tag": "punk"
+   "tag": "punk",
+   "cover": "assets/covers/s10/TFT10_Twitch.webp"
   },
   {
    "id": "TFT10_Urgot",
@@ -1251,7 +1293,8 @@ window.SET10 = {
    ],
    "music": "乡村音乐",
    "color": "#e3a95a",
-   "tag": "country"
+   "tag": "country",
+   "cover": "assets/covers/s10/TFT10_Urgot.webp"
   },
   {
    "id": "TFT10_Vex",
@@ -1263,7 +1306,8 @@ window.SET10 = {
    ],
    "music": "EMO",
    "color": "#b58cff",
-   "tag": "emo"
+   "tag": "emo",
+   "cover": "assets/covers/s10/TFT10_Vex.webp"
   },
   {
    "id": "TFT10_Vi",
@@ -1275,7 +1319,8 @@ window.SET10 = {
    ],
    "music": "朋克",
    "color": "#ff5a82",
-   "tag": "punk"
+   "tag": "punk",
+   "cover": "assets/covers/s10/TFT10_Vi.webp"
   },
   {
    "id": "TFT10_Viego",
@@ -1287,7 +1332,8 @@ window.SET10 = {
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s10/TFT10_Viego.webp"
   },
   {
    "id": "TFT10_Yasuo",
@@ -1299,7 +1345,8 @@ window.SET10 = {
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s10/TFT10_Yasuo.webp"
   },
   {
    "id": "TFT10_Yone",
@@ -1312,7 +1359,8 @@ window.SET10 = {
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s10/TFT10_Yone.webp"
   },
   {
    "id": "TFT10_Yorick",
@@ -1325,7 +1373,8 @@ window.SET10 = {
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s10/TFT10_Yorick.webp"
   },
   {
    "id": "TFT10_Zac",
@@ -1337,7 +1386,8 @@ window.SET10 = {
    ],
    "music": "电子舞曲",
    "color": "#6cd9ff",
-   "tag": "edm"
+   "tag": "edm",
+   "cover": "assets/covers/s10/TFT10_Zac.webp"
   },
   {
    "id": "TFT10_Zed",
@@ -1349,7 +1399,8 @@ window.SET10 = {
    ],
    "music": "电子舞曲",
    "color": "#6cd9ff",
-   "tag": "edm"
+   "tag": "edm",
+   "cover": "assets/covers/s10/TFT10_Zed.webp"
   },
   {
    "id": "TFT10_Ziggs",
@@ -1361,7 +1412,8 @@ window.SET10 = {
    ],
    "music": "高能流行",
    "color": "#ff66c4",
-   "tag": "hyperpop"
+   "tag": "hyperpop",
+   "cover": "assets/covers/s10/TFT10_Ziggs.webp"
   },
   {
    "id": "TFT10_MissFortune",
@@ -1373,7 +1425,8 @@ window.SET10 = {
    ],
    "music": "爵士乐",
    "color": "#f7c56b",
-   "tag": "jazz"
+   "tag": "jazz",
+   "cover": "assets/covers/s10/TFT10_MissFortune.webp"
   },
   {
    "id": "TFT10_Olaf",
@@ -1385,7 +1438,8 @@ window.SET10 = {
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s10/TFT10_Olaf.webp"
   },
   {
    "id": "TFT10_TahmKench",
@@ -1397,7 +1451,8 @@ window.SET10 = {
    ],
    "music": "乡村音乐",
    "color": "#e3a95a",
-   "tag": "country"
+   "tag": "country",
+   "cover": "assets/covers/s10/TFT10_TahmKench.webp"
   },
   {
    "id": "TFT10_TwistedFate",
@@ -1409,7 +1464,8 @@ window.SET10 = {
    ],
    "music": "迪斯科",
    "color": "#ff70d9",
-   "tag": "disco"
+   "tag": "disco",
+   "cover": "assets/covers/s10/TFT10_TwistedFate.webp"
   },
   {
    "id": "TFT10_KSante",
@@ -1421,7 +1477,8 @@ window.SET10 = {
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s10/TFT10_KSante.webp"
   },
   {
    "id": "TFT10_Kaisa",
@@ -1433,7 +1490,8 @@ window.SET10 = {
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s10/TFT10_Kaisa.webp"
   },
   {
    "id": "TFT10_Akali_TrueDamage",
@@ -1446,7 +1504,8 @@ window.SET10 = {
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s10/TFT10_Akali_TrueDamage.webp"
   },
   {
    "id": "TFT10_Garen",
@@ -1458,7 +1517,8 @@ window.SET10 = {
    ],
    "music": "8比特",
    "color": "#7fe3b0",
-   "tag": "8bit"
+   "tag": "8bit",
+   "cover": "assets/covers/s10/TFT10_Garen.webp"
   }
  ],
  "stages": {

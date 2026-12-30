@@ -532,531 +532,578 @@ window.SET19 = {
   {
    "id": "TFT19_01",
    "name": "贾克斯",
-   "cost": 0,
+   "cost": 2,
    "traits": [
     "电子舞曲"
    ],
    "music": "电子舞曲",
    "color": "#6cd9ff",
-   "tag": "edm"
+   "tag": "edm",
+   "cover": "assets/covers/s19/TFT19_01.webp"
   },
   {
    "id": "TFT19_02",
    "name": "蔚",
-   "cost": 0,
+   "cost": 5,
    "traits": [
     "电子舞曲"
    ],
    "music": "电子舞曲",
    "color": "#6cd9ff",
-   "tag": "edm"
+   "tag": "edm",
+   "cover": "assets/covers/s19/TFT19_02.webp"
   },
   {
    "id": "TFT19_03",
    "name": "悟空",
-   "cost": 0,
+   "cost": 4,
    "traits": [
     "国风"
    ],
    "music": "国风",
    "color": "#ffb36b",
-   "tag": "guofeng"
+   "tag": "guofeng",
+   "cover": "assets/covers/s19/TFT19_03.webp"
   },
   {
    "id": "TFT19_04",
    "name": "霞",
-   "cost": 0,
+   "cost": 4,
    "traits": [
     "国风"
    ],
    "music": "国风",
    "color": "#ffb36b",
-   "tag": "guofeng"
+   "tag": "guofeng",
+   "cover": "assets/covers/s19/TFT19_04.webp"
   },
   {
    "id": "TFT19_05",
    "name": "迦娜",
-   "cost": 0,
+   "cost": 5,
    "traits": [
     "国风"
    ],
    "music": "国风",
    "color": "#ffb36b",
-   "tag": "guofeng"
+   "tag": "guofeng",
+   "cover": "assets/covers/s19/TFT19_05.webp"
   },
   {
    "id": "TFT19_06",
    "name": "李青",
-   "cost": 0,
+   "cost": 5,
    "traits": [
     "国风"
    ],
    "music": "国风",
    "color": "#ffb36b",
-   "tag": "guofeng"
+   "tag": "guofeng",
+   "cover": "assets/covers/s19/TFT19_06.webp"
   },
   {
    "id": "TFT19_07",
    "name": "凯隐",
-   "cost": 0,
+   "cost": 1,
    "traits": [
     "心之钢"
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s19/TFT19_07.webp"
   },
   {
    "id": "TFT19_08",
    "name": "瑟提",
-   "cost": 0,
+   "cost": 1,
    "traits": [
     "心之钢"
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s19/TFT19_08.webp"
   },
   {
    "id": "TFT19_09",
    "name": "伊泽瑞尔",
-   "cost": 0,
+   "cost": 2,
    "traits": [
     "心之钢"
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s19/TFT19_09.webp"
   },
   {
    "id": "TFT19_10",
    "name": "奎桑提",
-   "cost": 0,
+   "cost": 3,
    "traits": [
     "心之钢"
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s19/TFT19_10.webp"
   },
   {
    "id": "TFT19_11",
    "name": "亚卢妮",
-   "cost": 0,
+   "cost": 4,
    "traits": [
     "心之钢"
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s19/TFT19_11.webp"
   },
   {
    "id": "TFT19_12",
    "name": "永恩",
-   "cost": 0,
+   "cost": 4,
    "traits": [
     "心之钢"
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s19/TFT19_12.webp"
   },
   {
    "id": "TFT19_13",
    "name": "厄斐琉斯",
-   "cost": 0,
+   "cost": 5,
    "traits": [
     "心之钢"
    ],
    "music": "心之钢",
    "color": "#6f9bff",
-   "tag": "heartsteel"
+   "tag": "heartsteel",
+   "cover": "assets/covers/s19/TFT19_13.webp"
   },
   {
    "id": "TFT19_14",
    "name": "可酷伯",
-   "cost": 0,
+   "cost": 1,
    "traits": [
     "高能流行"
    ],
    "music": "高能流行",
    "color": "#ff66c4",
-   "tag": "hyperpop"
+   "tag": "hyperpop",
+   "cover": "assets/covers/s19/TFT19_14.webp"
   },
   {
    "id": "TFT19_15",
    "name": "吉格斯",
-   "cost": 0,
+   "cost": 1,
    "traits": [
     "高能流行"
    ],
    "music": "高能流行",
    "color": "#ff66c4",
-   "tag": "hyperpop"
+   "tag": "hyperpop",
+   "cover": "assets/covers/s19/TFT19_15.webp"
   },
   {
    "id": "TFT19_16",
    "name": "璐璐",
-   "cost": 0,
+   "cost": 2,
    "traits": [
     "高能流行"
    ],
    "music": "高能流行",
    "color": "#ff66c4",
-   "tag": "hyperpop"
+   "tag": "hyperpop",
+   "cover": "assets/covers/s19/TFT19_16.webp"
   },
   {
    "id": "TFT19_17",
    "name": "崔丝塔娜",
-   "cost": 0,
+   "cost": 2,
    "traits": [
     "高能流行"
    ],
    "music": "高能流行",
    "color": "#ff66c4",
-   "tag": "hyperpop"
+   "tag": "hyperpop",
+   "cover": "assets/covers/s19/TFT19_17.webp"
   },
   {
    "id": "TFT19_18",
    "name": "提莫",
-   "cost": 0,
+   "cost": 5,
    "traits": [
     "高能流行"
    ],
    "music": "高能流行",
    "color": "#ff66c4",
-   "tag": "hyperpop"
+   "tag": "hyperpop",
+   "cover": "assets/covers/s19/TFT19_18.webp"
   },
   {
    "id": "TFT19_19",
    "name": "莉莉娅",
-   "cost": 0,
+   "cost": 1,
    "traits": [
     "K/DA"
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s19/TFT19_19.webp"
   },
   {
    "id": "TFT19_20",
    "name": "妮蔻",
-   "cost": 0,
+   "cost": 1,
    "traits": [
     "K/DA"
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s19/TFT19_20.webp"
   },
   {
    "id": "TFT19_21",
    "name": "古拉加斯",
-   "cost": 0,
+   "cost": 2,
    "traits": [
     "K/DA"
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s19/TFT19_21.webp"
   },
   {
    "id": "TFT19_22",
    "name": "伊芙琳",
-   "cost": 0,
+   "cost": 3,
    "traits": [
     "K/DA"
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s19/TFT19_22.webp"
   },
   {
    "id": "TFT19_23",
    "name": "卡莎",
-   "cost": 0,
+   "cost": 3,
    "traits": [
     "K/DA"
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s19/TFT19_23.webp"
   },
   {
    "id": "TFT19_24",
    "name": "阿狸",
-   "cost": 0,
+   "cost": 4,
    "traits": [
     "K/DA"
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s19/TFT19_24.webp"
   },
   {
    "id": "TFT19_25",
    "name": "蕾欧娜",
-   "cost": 0,
+   "cost": 4,
    "traits": [
     "K/DA"
    ],
    "music": "K/DA",
    "color": "#c98cff",
-   "tag": "kda"
+   "tag": "kda",
+   "cover": "assets/covers/s19/TFT19_25.webp"
   },
   {
-  "id": "TFT19_26_kda",
-  "name": "阿卡丽",
-  "cost": 0,
-  "traits": [
+   "id": "TFT19_26_kda",
+   "name": "阿卡丽",
+   "cost": 5,
+   "traits": [
     "K/DA"
-  ],
-  "music": "K/DA",
-  "color": "#c98cff",
+   ],
+   "music": "K/DA",
+   "color": "#c98cff",
    "tag": "kda",
-   "cover": "assets/covers/s19/akali-kda.webp"
+   "cover": "assets/covers/s19/TFT19_26_kda.webp"
   },
   {
    "id": "TFT19_27",
    "name": "纳尔",
-   "cost": 0,
+   "cost": 1,
    "traits": [
     "五杀摇滚"
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s19/TFT19_27.webp"
   },
   {
    "id": "TFT19_28",
    "name": "奥拉夫",
-   "cost": 0,
+   "cost": 1,
    "traits": [
     "五杀摇滚"
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s19/TFT19_28.webp"
   },
   {
    "id": "TFT19_29",
    "name": "卡尔萨斯",
-   "cost": 0,
+   "cost": 2,
    "traits": [
     "五杀摇滚"
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s19/TFT19_29.webp"
   },
   {
    "id": "TFT19_30",
    "name": "佛耶戈",
-   "cost": 0,
+   "cost": 3,
    "traits": [
     "五杀摇滚"
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s19/TFT19_30.webp"
   },
   {
    "id": "TFT19_31",
    "name": "凯尔",
-   "cost": 0,
+   "cost": 4,
    "traits": [
     "五杀摇滚"
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s19/TFT19_31.webp"
   },
   {
    "id": "TFT19_32",
    "name": "约里克",
-   "cost": 0,
+   "cost": 4,
    "traits": [
     "五杀摇滚"
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s19/TFT19_32.webp"
   },
   {
    "id": "TFT19_33",
    "name": "莫德凯撒",
-   "cost": 0,
+   "cost": 5,
    "traits": [
     "五杀摇滚"
    ],
    "music": "五杀摇滚",
    "color": "#ff914d",
-   "tag": "pentakill"
+   "tag": "pentakill",
+   "cover": "assets/covers/s19/TFT19_33.webp"
   },
   {
    "id": "TFT19_34",
    "name": "凯南",
-   "cost": 0,
+   "cost": 1,
    "traits": [
     "真实伤害"
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s19/TFT19_34.webp"
   },
   {
    "id": "TFT19_35",
    "name": "奇亚娜",
-   "cost": 0,
+   "cost": 2,
    "traits": [
     "真实伤害"
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s19/TFT19_35.webp"
   },
   {
    "id": "TFT19_36",
    "name": "艾克",
-   "cost": 0,
+   "cost": 3,
    "traits": [
     "真实伤害"
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s19/TFT19_36.webp"
   },
   {
    "id": "TFT19_37",
    "name": "赛娜",
-   "cost": 0,
+   "cost": 3,
    "traits": [
     "真实伤害"
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s19/TFT19_37.webp"
   },
   {
    "id": "TFT19_38",
    "name": "亚索",
-   "cost": 0,
+   "cost": 4,
    "traits": [
     "真实伤害"
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s19/TFT19_38.webp"
   },
   {
    "id": "TFT19_39_td",
    "name": "阿卡丽",
-   "cost": 0,
+   "cost": 5,
    "traits": [
     "真实伤害"
    ],
    "music": "真实伤害",
    "color": "#ffe27a",
-   "tag": "truedamage"
+   "tag": "truedamage",
+   "cover": "assets/covers/s19/TFT19_39_td.webp"
   },
   {
    "id": "TFT19_40",
    "name": "厄运小姐",
-   "cost": 0,
+   "cost": 5,
    "traits": [
     "8比特"
    ],
    "music": "8比特",
    "color": "#7fe3b0",
-   "tag": "8bit"
+   "tag": "8bit",
+   "cover": "assets/covers/s19/TFT19_40.webp"
   },
   {
    "id": "TFT19_41",
    "name": "婕莉",
-   "cost": 0,
+   "cost": 5,
    "traits": [
     "哥特"
    ],
    "music": "哥特",
    "color": "#d98cff",
-   "tag": "goth"
+   "tag": "goth",
+   "cover": "assets/covers/s19/TFT19_41.webp"
   },
   {
    "id": "TFT19_42",
    "name": "崔斯特",
-   "cost": 0,
+   "cost": 5,
    "traits": [
     "探戈"
    ],
    "music": "探戈",
    "color": "#ff8a6b",
-   "tag": "tango"
+   "tag": "tango",
+   "cover": "assets/covers/s19/TFT19_42.webp"
   },
   {
    "id": "TFT19_43",
    "name": "努努和威朗普",
-   "cost": 0,
+   "cost": 5,
    "traits": [
     "迪斯科"
    ],
    "music": "迪斯科",
    "color": "#ff70d9",
-   "tag": "disco"
+   "tag": "disco",
+   "cover": "assets/covers/s19/TFT19_43.webp"
   },
   {
    "id": "TFT19_44",
    "name": "娑娜",
-   "cost": 0,
+   "cost": 7,
    "traits": [
     "制作人"
    ],
    "music": "制作人",
    "color": "#6ff3ff",
-   "tag": "djsona"
+   "tag": "djsona",
+   "cover": "assets/covers/s19/TFT19_44.webp"
   },
   {
    "id": "TFT19_45",
    "name": "阿利斯塔",
-   "cost": 0,
+   "cost": 4,
    "traits": [
     "乡村音乐"
    ],
    "music": "乡村音乐",
    "color": "#e3a95a",
-   "tag": "alistar"
+   "tag": "alistar",
+   "cover": "assets/covers/s19/TFT19_45.webp"
   },
   {
    "id": "TFT19_46",
    "name": "阿木木",
-   "cost": 0,
+   "cost": 3,
    "traits": [
     "情绪摇滚"
    ],
    "music": "情绪摇滚",
    "color": "#b58cff",
-   "tag": "emo"
+   "tag": "emo",
+   "cover": "assets/covers/s19/TFT19_46.webp"
   },
   {
    "id": "TFT19_47",
    "name": "纳什男爵",
-   "cost": 0,
+   "cost": 7,
    "traits": [
     "一怪乐团"
    ],
    "music": "一怪乐团",
    "color": "#c084fc",
-   "tag": "baron"
+   "tag": "baron",
+   "cover": "assets/covers/s19/TFT19_47.webp"
   },
   {
    "id": "TFT19_48",
    "name": "盖伦",
-   "cost": 0,
+   "cost": 4,
    "traits": [
     "合成电音"
    ],
    "music": "合成电音",
    "color": "#ffd166",
-   "tag": "garen"
+   "tag": "garen",
+   "cover": "assets/covers/s19/TFT19_48.webp"
   }
  ],
  "hasPrep": true,
