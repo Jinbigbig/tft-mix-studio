@@ -805,15 +805,16 @@ window.SET19 = {
    "tag": "kda"
   },
   {
-   "id": "TFT19_26_kda",
-   "name": "阿卡丽",
-   "cost": 0,
-   "traits": [
+  "id": "TFT19_26_kda",
+  "name": "阿卡丽",
+  "cost": 0,
+  "traits": [
     "K/DA"
-   ],
-   "music": "K/DA",
-   "color": "#c98cff",
-   "tag": "kda"
+  ],
+  "music": "K/DA",
+  "color": "#c98cff",
+   "tag": "kda",
+   "cover": "assets/covers/s19/akali-kda.webp"
   },
   {
    "id": "TFT19_27",

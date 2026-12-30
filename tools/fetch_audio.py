@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Fetch the fan-extracted TFT stems needed by stage.html
-(S10 early@94 + late@90, S19 act1/act2 x bronze/silver/gold + Base + Baron monsterband).
+(S10 early@140 native + late@90, S19 act1/act2 x bronze/silver/gold + Base + Baron monsterband).
 Audio is NOT included in this repository (Riot Games assets, fan project, non-commercial).
 Usage: python tools/fetch_audio.py [--force]
 """
@@ -13,6 +13,9 @@ import time
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Optional download mirrors (used only after two direct GitHub attempts fail; comma separated).
+# Set TFT_STEM_MIRRORS="" to force direct GitHub downloads.
+MIRRORS = [m.strip() for m in os.environ.get("TFT_STEM_MIRRORS", "https://gh-proxy.com/,https://ghproxy.net/").split(",") if m.strip()]
 JOBS = [
     ("data/xset90-assets.json", "library/stems/set10/xset90"),
     ("data/xset10-early-assets.json", "library/stems/set10/xset90"),
@@ -30,7 +33,10 @@ def download(item, out_dir):
             headers = {"User-Agent": "Mozilla/5.0 (tft-mix-studio fetch_audio)"}
             if have:
                 headers["Range"] = "bytes=%d-" % have
-            req = urllib.request.Request(url, headers=headers)
+            use_url = url if (attempt <= 2 or not MIRRORS) else (MIRRORS[(attempt - 3) % len(MIRRORS)] + url)
+            if attempt == 3 and MIRRORS:
+                print("  direct GitHub slow; trying mirror for %s" % name, flush=True)
+            req = urllib.request.Request(use_url, headers=headers)
             with urllib.request.urlopen(req, timeout=30) as r:
                 mode = "ab" if (have and getattr(r, "status", None) == 206) else "wb"
                 with open(out, mode) as f:

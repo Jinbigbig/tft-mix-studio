@@ -1,6 +1,6 @@
-/* Auto-generated S10 data: CommunityDragon TFT 13.24 traits/champions; audio = Filarh/tft-remix-stems set10 early@94 + late@90 */
+/* Auto-generated S10 data: CommunityDragon TFT 13.24 traits/champions; audio = Filarh/tft-remix-stems set10 early@140 (native) + late@90 */
 window.SET10 = {
- "version": "S10 (xset @90 late + @94 early)",
+ "version": "S10 (xset @90 late + @140 early native)",
  "generatedAt": "2026-12-28T08:28:11.442Z",
  "bpm": 90,
  "barSeconds": 2.6666666666666665,
@@ -1464,13 +1464,13 @@ window.SET10 = {
  "stages": {
   "early": {
    "name": "Early 版",
-   "bpm": 94,
-   "loopOffset": 53.61702127659575,
-   "loopEnd": 158.29787234042553,
+   "bpm": 140,
+   "loopOffset": 36,
+   "loopEnd": 106.28571428571429,
    "loopBars": 41,
-   "loopSeconds": 104.68085106382979,
-   "suffix": ".94.ogg",
-   "note": "阶段 1–3；官方 Early Game 版本（@94）"
+   "loopSeconds": 70.28571428571429,
+   "suffix": ".140.ogg",
+   "note": "阶段 1–3；官方 Early Game 原速（@140，未经 94 BPM 降速）"
   },
   "late": {
    "name": "Late 原速",
