@@ -169,6 +169,11 @@ button { color: inherit; }
 .pill.cyan { color: var(--label-2); }
 .stat { display: inline-flex; align-items: baseline; gap: 4px; color: var(--label-2); font-size: var(--text-caption-1); white-space: nowrap; }
 .stat b { color: var(--label); font-size: var(--text-footnote); font-weight: 600; }
+.panelBtn { display: none; border: 0; padding: 0; background: transparent; font: inherit; color: var(--label-2); cursor: pointer; }
+.panelBtn:hover { color: var(--label); }
+.panelBtn .panelChevron { color: var(--label-3); font-size: 1.15em; line-height: 1; }
+.drawerBackdrop { display: none; }
+.drawerBar { display: none; }
 .spacer { flex: 1; min-width: 4px; }
 .helpBtn { min-height: 40px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--fill-2); color: var(--accent-text); font-size: var(--text-footnote); font-weight: 600; }
 .iconbtn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fill-2); color: var(--label); font-size: var(--text-headline); }
@@ -237,13 +242,13 @@ section.arena { position: relative; min-height: 0; display: flex; flex-direction
 .shopCard.disabled:hover, .shopCard.locked:hover { transform: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 10px rgba(0,0,0,.32); }
 .shopCard.dim { filter: grayscale(.45) brightness(.72); }
 .shopCard.dim:hover { filter: grayscale(.15) brightness(.9); }
-.shopCard .scFallback { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34cqw; line-height: 1; z-index: 0; opacity: .82; }
-.shopCard .scArt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; z-index: 0; }
-.shopCard .scShade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(4,6,10,.04) 0%, rgba(4,6,10,0) 34%, rgba(4,6,10,.18) 58%, rgba(4,6,10,.84) 100%); }
+.shopCard .scFallback { position: absolute; left: 0; top: 0; width: 100%; height: 79%; display: grid; place-items: center; font-size: 34cqw; line-height: 1; z-index: 0; opacity: .82; }
+.shopCard .scArt { position: absolute; left: 0; top: 0; width: 100%; height: 79%; object-fit: cover; object-position: center 20%; display: block; z-index: 0; }
+.shopCard .scShade { position: absolute; left: 0; top: 0; width: 100%; height: 79%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(4,6,10,.02) 0%, rgba(4,6,10,0) 42%, rgba(4,6,10,.22) 78%, rgba(4,6,10,.65) 100%), linear-gradient(90deg, rgba(5,9,14,.58) 0%, rgba(5,9,14,.08) 46%, transparent 72%); }
 .shopCard.noArt .scShade { opacity: 0; }
-.shopCard .scTrait { position: absolute; left: 5%; bottom: 24%; z-index: 2; display: inline-flex; align-items: center; gap: 3px; max-width: 90%; padding: 1px 5px 1px 4px; border-radius: 999px; background: rgba(6,9,14,.72); color: #f7f4ee; font-size: clamp(7px, 7.6cqw, 11.5px); font-weight: 700; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px #000; }
+.shopCard .scTrait { position: absolute; left: 5%; bottom: calc(21% + 3px); z-index: 2; display: inline-flex; align-items: center; gap: 3px; max-width: 90%; padding: 1px 5px 1px 4px; border-radius: 999px; background: rgba(6,9,14,.72); color: #f7f4ee; font-size: clamp(7px, 7.6cqw, 11.5px); font-weight: 700; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px #000; }
 .shopCard .scTrait i { width: 5px; height: 5px; border-radius: 50%; background: var(--c, #fff); flex: 0 0 auto; }
-.shopCard .scBar { position: absolute; left: 0; right: 0; bottom: 0; height: 23%; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 6%; background: var(--cc, #666); background: linear-gradient(90deg, var(--cc, #666) 0%, color-mix(in srgb, var(--cc, #666) 62%, #000) 100%); border-top: 1px solid color-mix(in srgb, var(--cc, #666) 55%, #fff); }
+.shopCard .scBar { position: absolute; left: 0; right: 0; bottom: 0; height: 21%; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 6%; background: var(--cc, #666); background: linear-gradient(90deg, var(--cc, #666) 0%, color-mix(in srgb, var(--cc, #666) 58%, #000) 100%); border-top: 1px solid color-mix(in srgb, var(--cc, #666) 55%, #fff); }
 .shopCard .scName { color: #fff; font-size: clamp(8px, 10cqw, 14px); font-weight: 800; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
 .shopCard .scCost { flex: 0 0 auto; color: rgba(255,255,255,.94); font-size: clamp(7px, 7.6cqw, 11px); font-weight: 800; line-height: 1; text-shadow: 0 1px 2px rgba(0,0,0,.85); }
 .shopCard .scRemove { position: absolute; left: 4%; top: 4%; z-index: 5; display: grid; place-items: center; width: 22%; aspect-ratio: 1 / 1; border-radius: 50%; background: rgba(6,9,14,.66); color: rgba(255,255,255,.82); font-size: clamp(9px, 9cqw, 14px); line-height: 1; padding-bottom: 2px; pointer-events: none; }
@@ -306,8 +311,8 @@ section.arena { position: relative; min-height: 0; display: flex; flex-direction
 .specLabel { position: absolute; left: 8px; top: 4px; color: var(--studio-label-2); font-size: 9px; letter-spacing: 0.08em; pointer-events: none; }
 .rollFoot { flex: 0 0 auto; padding-top: 8px; color: var(--studio-label-2); font-size: 10px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rollFoot b { color: #ffffff; font-weight: 600; }
-.mixer { flex: 0 0 auto; display: flex; align-items: stretch; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: thin; }
-.mixCh { flex: 1 1 0; min-width: 104px; display: flex; flex-direction: column; gap: 3px; padding: 5px 8px 6px; border-radius: 8px; background: var(--studio-fill); container-type: inline-size; }
+.mixer { flex: 0 0 auto; display: flex; align-items: stretch; gap: 5px; margin-top: 8px; overflow-x: auto; scrollbar-width: thin; }
+.mixCh { flex: 1 1 0; min-width: 104px; display: flex; flex-direction: column; gap: 3px; padding: 5px 8px 6px; border-radius: 8px; background: var(--studio-fill); container-type: inline-size; overflow: hidden; }
 .mixCh.master { flex: 0 0 140px; min-width: 132px; }
 .mixCh.off { opacity: 0.5; }
 .mixHead { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
@@ -384,6 +389,37 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
   .mixCh.master { flex-basis: 120px; min-width: 112px; }
   .mixReset { padding: 0 6px; }
 }
+@media (min-width: 1281px) {
+  main.stage { grid-template-columns: minmax(0, 1fr); max-width: none; }
+  aside.left { position: fixed; left: 0; top: 0; bottom: 0; width: 320px; max-width: 88vw; z-index: 96; margin: 0; padding: 18px 16px 22px; background: var(--bg-grouped); border-right: 0.5px solid var(--separator); box-shadow: 24px 0 60px rgba(0,0,0,.28); overflow-y: auto; transform: translateX(-105%); visibility: hidden; transition: transform .22s ease, visibility .22s ease; }
+  aside.left.open { transform: translateX(0); visibility: visible; }
+  .drawerBackdrop:not(.hidden) { display: block; position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,.38); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+  .drawerBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
+  .drawerBar b { color: var(--label); font-size: var(--text-headline); font-weight: 600; }
+  .drawerClose { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--fill-2); color: var(--label); font-size: 20px; line-height: 1; cursor: pointer; }
+  .drawerClose:hover { background: var(--fill); }
+  .panelBtn { display: inline-flex; align-items: baseline; gap: 4px; }
+  .arenaBody { grid-template-columns: clamp(300px, 24vw, 380px) minmax(0, 1fr) clamp(300px, 24vw, 380px); gap: 10px; padding: 6px 12px 14px; }
+  .lineup { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+}
+@media (min-width: 1850px) {
+  .arenaBody { grid-template-columns: clamp(560px, 27vw, 720px) minmax(0, 1fr) clamp(560px, 27vw, 720px); }
+  .lineup { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 1281px) and (max-width: 1849px) {
+  .lineup { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: flex-start; }
+  .lineup > .shopCard, .lineup > .cardSlot { flex: 0 0 calc((100% - 12px) / 3); width: auto; }
+}
+@media (min-width: 1401px) {
+  .mixCh { min-width: 100px; }
+  .mixCh.master { flex: 0 0 132px; min-width: 126px; }
+  .mixReset { padding: 0 7px; }
+}
+@media (min-width: 1301px) and (max-width: 1400px) {
+  .mixCh { min-width: 92px; }
+  .mixCh.master { flex: 0 0 124px; min-width: 118px; }
+  .mixReset { padding: 0 5px; }
+}
 @media (max-width: 1280px) {
   body { overflow: auto; }
   #app { height: auto; min-height: 100vh; }
@@ -447,12 +483,14 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
     <div class="pill cyan" id="sourcePill">Base + 29 分层</div>
     <div class="spacer"></div>
     <div class="stat">在阵<b id="boardTxt">0/10</b></div>
-    <div class="stat">已激活音乐羁绊<b id="activeTxt">0</b></div>
+    <button class="stat panelBtn" id="panelBtn" type="button" title="打开 / 关闭音乐羁绊与作曲家面板" aria-expanded="false"><span>音乐羁绊</span><b id="activeTxt">0</b><span class="panelChevron" aria-hidden="true">›</span></button>
     <button class="btn helpBtn" id="helpBtn" title="使用方法">使用说明</button>
   </header>
+  <div class="drawerBackdrop hidden" id="drawerBackdrop"></div>
 
   <main class="stage">
     <aside class="left">
+      <div class="drawerBar"><b>羁绊与作曲家</b><button class="drawerClose" id="panelClose" type="button" aria-label="关闭面板">×</button></div>
       <div class="panel traitsPanel">
         <div class="sideHead"><b>音乐羁绊</b><span>人数 / 占比</span></div>
         <div id="traitList"></div>
@@ -544,8 +582,9 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
       <li><b>时间线</b>：在中间波形区域点击或按住拖动，即可自由选择播放位置；聚焦时间线后可用 ← / → 跳 2 秒，Shift + ← / → 跳 10 秒。</li>
       <li><b>调音台</b>：Top / Chords / Drums / Base 四条通道各有 <b>M</b>（静音）、<b>S</b>（独奏）、推子（0–150%，默认 0 dB）和实时电平表；右侧 MASTER 为总音量，<b>复位</b>会清除静音/独奏并把所有推子归零。独奏任意通道后只有被独奏且未静音的通道发声；Base 让位时该通道变暗。推子只微调当前算法给出的音量，不会改变羁绊占层与占比。</li>
       <li>底部<b>弈子库</b>列出 S10 正式服 60 个可选弈子形态，全部为 <b>1:1 商店大卡</b>（方形原画、费用色边框/名称条、音乐羁绊、名称与费用）。点卡片即可加入舞台，可重复选择；<b>最多 10 个</b>（对应 S10 默认 10 人口上限）。</li>
-      <li>选中的弈子以同样的 1:1 商店大卡分列在音轨台两侧（每侧 5 张，2 列网格）；<b>点舞台上的大卡即可移除</b>；「清空舞台」全部移除。</li>
-      <li><b>封面与回退</b>：S10 封面来自 CommunityDragon 13.24 的 TFT 方形原画（<code>assets/covers/s10/</code>，每个弈子一张）；加载失败会自动回退为音乐 emoji。S19 同理，封面来自 MaomiTFT 的 S19 图像。卡片按 1 费灰、2 费绿、3 费蓝、4 费紫、5 费金、7 费棱彩着色。</li>
+      <li>选中的弈子以同样的 1:1 商店大卡分列在音轨台两侧（每侧 5 张）：宽屏（≥1850px）一行 5 张，中等宽度（1281–1849px）为 3+2 两行居中；<b>点舞台上的大卡即可移除</b>；「清空舞台」全部移除。</li>
+      <li><b>封面与回退</b>：S10 封面来自 CommunityDragon 13.24 的 TFT 原画（<code>assets/covers/s10/</code>，320×253，每个弈子一张）；加载失败会自动回退为音乐 emoji。S19 同理，封面来自 MaomiTFT 的 S19 原画。卡面为上方 79% 原画 + 下方 21% 名称条，按 1 费灰、2 费绿、3 费蓝、4 费紫、5 费金、7 费棱彩着色。</li>
+      <li><b>羁绊面板</b>：桌面宽屏下点击顶部 <b>「音乐羁绊 N ›」</b> 按钮打开左侧抽屉；S19 的抽屉内还包含作曲家 · 马尔扎哈面板。点 ×、遮罩或按 Esc 关闭；≤1280px 时面板直接排在音频台上方。</li>
       <li>可用搜索框与音乐羁绊筛选（全部 / 15 个音乐羁绊）。</li>
       <li>界面不再显示规则卡；详细规则统一收在本「使用说明」中，可随时点右上角打开。</li>
     </ul>
@@ -554,7 +593,7 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
       <li>三层：<b>Top</b> 主旋律、<b>Chords</b> 和声、<b>Drums</b> 鼓点；每层同一时间只由一个风格出任，最多 3 种风格同时响。</li>
       <li><b>阶段规则（官方 Early/Late 版本）</b>：<b>阶段 1–3</b> 使用 Early Game 原速版本（140 BPM）；<b>阶段 4+</b> 使用 Late Game 版本（90 BPM）。同一个羁绊（例如 K/DA）在 Early 与 Late 是不同编曲；切换阶段时所有轨会一起换成对应阶段的音轨并重新对齐拍点。S10 音源只有 Early/Late，<b>没有独立的备战/战斗分轨</b>，所以 S10 不显示备战/战斗按钮。</li>
       <li><b>没有任何已激活的音乐羁绊</b>时，整段播放 <b>Base 主题曲</b>：阶段 1–3 为 Follow the Music（Early），阶段 4+ 为 Plan for the Moments（Late）。</li>
-      <li><b>只有达到激活门槛的音乐羁绊</b>才有资格占层发声：高能流行/戏命师/DJ娑娜/大触打击乐 1 人，8比特/电子舞曲/EMO/朋克/真实伤害/爵士乐 2 人，乡村音乐/迪斯科/心之钢/K/DA/五杀摇滚 3 人（之后还有更高档位，见左栏每个羁绊旁的数字）。</li>
+      <li><b>只有达到激活门槛的音乐羁绊</b>才有资格占层发声：高能流行/戏命师/DJ娑娜/大触打击乐 1 人，8比特/电子舞曲/EMO/朋克/真实伤害/爵士乐 2 人，乡村音乐/迪斯科/心之钢/K/DA/五杀摇滚 3 人（之后还有更高档位，见「音乐羁绊」面板每个羁绊旁的数字）。</li>
       <li><b>Base 让位原则（按官方）</b>：LoL Wiki 对 S10 Base 主题曲的说明是“It is activated if no trait is active”，即 Base 只在<b>没有任何激活音乐羁绊</b>时播放。只要有一个音乐羁绊激活，Base 整体停止，不再给未覆盖的层垫底；某个层如果没有被任何已激活羁绊提供，就保持静音。Base 不会作为“缺层填充”继续响。</li>
       <li><b>大羁绊按官方激活档位提高占比</b>：官方公开说明 K/DA、心之钢、五杀摇滚、真实伤害这类大羁绊会随激活程度（青铜/白银/黄金/棱彩）提高在音乐中的占比。本原型按官方门槛读取档位（K/DA 3/5/7/10、真实伤害 2/4/6/9 等），给大羁绊的选层权重倍率 1.0 / 1.5 / 2.2 / 3.0，音量倍率 1.00 / 1.10 / 1.20 / 1.32。因此真实伤害 9 人（棱彩）会比 6 人（黄金）明显更突出；其他羁绊不按档位额外加权，只按人数参与。精确配比官方未公开，倍率为本项目近似。</li>
       <li>人数最多的音乐羁绊通常成为主旋律（Top）；<b>戏命师·烬</b>优先 Top；<b>大触打击乐·俄洛伊</b>、<b>DJ娑娜</b>优先 Drums。<b>官方口径</b>：较小或者单一羁绊（如戏命师烬）始终会占据 3 层音乐中的一层，所以本页对 1 人档 / 单人羁绊给 +1000 优先分，高于任何乐队的档位分（官方未公布具体数值，这是本页实现）。</li>
@@ -1410,7 +1449,7 @@ function shopCardHtml(c) {
       : (!Audio.playing ? '已停止' : (ctxState === 'suspended' ? '已暂停' : ((S.board.length && mix.activeMusic.length) ? '实时混音中' : 'Base 主题曲')));
     const baseOn = mix.activeMusic.length === 0;
     const stageFoot = HAS_PHASE ? (S.stage === 'late' ? 'Act2 · 阶段4+' : 'Act1 · 阶段1–3') : (S.stage === 'late' ? 'Late · 阶段4+' : 'Early · 阶段1–3');
-    $('rollFoot').innerHTML = 'Top ← ' + (mix.top ? mix.top.trait.name : '未覆盖') + ' ｜ Chords ← ' + (mix.chords ? mix.chords.trait.name : '未覆盖') + ' ｜ ' + LAYERS[2].name + ' ← ' + (mix.drums ? mix.drums.trait.name : '未覆盖') + (baseOn ? ' ｜ <b>Base 主题曲播放中</b>' : ' ｜ <b>Base 已让位</b>') + (HAS_PHASE ? ' ｜ <b>' + (S.phase === 'prep' ? '备战' : '战斗') + '</b>' : '') + ' ｜ <b>' + stageFoot + '</b> ｜ ' + D.bpm + ' BPM · ' + (D.loopBars || 41) + ' 小节循环 ｜ 拖动选位';
+    $('rollFoot').innerHTML = 'Top ← ' + (mix.top ? mix.top.trait.name : '未覆盖') + ' ｜ Chords ← ' + (mix.chords ? mix.chords.trait.name : '未覆盖') + ' ｜ ' + LAYERS[2].name + ' ← ' + (mix.drums ? mix.drums.trait.name : '未覆盖') + (baseOn ? ' ｜ <b>Base 主题曲播放中</b>' : ' ｜ <b>Base 已让位</b>') + ' ｜ ' + D.bpm + ' BPM · ' + (D.loopBars || 41) + ' 小节循环';
     renderShareBar(); renderTrackHeads(); renderMixer();
   }
   function renderPhaseUi() {
@@ -1863,9 +1902,21 @@ function shopCardHtml(c) {
   $('helpBtn').addEventListener('click', () => $('help').classList.remove('hidden'));
   $('helpClose').addEventListener('click', () => $('help').classList.add('hidden'));
   $('help').addEventListener('click', e => { if (e.target === $('help')) $('help').classList.add('hidden'); });
+  const asideLeft = document.querySelector('aside.left');
+  const drawerBackdrop = $('drawerBackdrop');
+  const panelBtn = $('panelBtn');
+  function setPanelOpen(open) {
+    asideLeft.classList.toggle('open', open);
+    drawerBackdrop.classList.toggle('hidden', !open);
+    panelBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { try { $('panelClose').focus(); } catch (e) {} }
+  }
+  panelBtn.addEventListener('click', () => setPanelOpen(!asideLeft.classList.contains('open')));
+  $('panelClose').addEventListener('click', () => setPanelOpen(false));
+  drawerBackdrop.addEventListener('click', () => setPanelOpen(false));
   document.addEventListener('keydown', e => {
     if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) togglePlayback(); }
-    else if (e.key === 'Escape') $('help').classList.add('hidden');
+    else if (e.key === 'Escape') { $('help').classList.add('hidden'); setPanelOpen(false); }
   });
   let startPromise = null;
   async function ensureStarted() {
@@ -1888,12 +1939,12 @@ function shopCardHtml(c) {
     finally { startPromise = null; }
   }
   document.addEventListener('pointerdown', e => {
-    if (e.target.closest('#transport, #helpBtn, #help, .modeSwitch')) return;
+    if (e.target.closest('#transport, #helpBtn, #help, .modeSwitch, #panelBtn, #drawerBackdrop, aside.left')) return;
     ensureStarted();
   }, true);
   document.addEventListener('keydown', e => {
     if (e.code === 'Space' || e.key === 'Escape') return;
-    if (!$('help').classList.contains('hidden')) return;
+    if (!$('help').classList.contains('hidden') || asideLeft.classList.contains('open')) return;
     ensureStarted();
   }, true);
 
@@ -1907,10 +1958,10 @@ function shopCardHtml(c) {
       '<li><b>调音台</b>：Top / Chords / Drums / Base 四条通道各有 <b>M</b>（静音）、<b>S</b>（独奏）、推子（0–150%，默认 0 dB）和实时电平表；右侧 MASTER 为总音量，<b>复位</b>会清除静音/独奏并把所有推子归零。独奏任意通道后只有被独奏且未静音的通道发声；Base 让位时该通道变暗。推子只微调当前算法给出的音量，不会改变羁绊占层与占比。</li>' +
       '<li>音轨台标题旁的 <b>阶段 1–3 / 阶段 4+</b> 开关对应游戏进程：<b>阶段 1–3</b> 使用 Act1 音轨，<b>阶段 4+</b> 使用 Act2 音轨；同一个羁绊（如 K/DA）在两阶段是不同音频版本。</li>' +
       '<li>S19 还有 <b>备战 / 战斗</b> 开关：备战时使用较平静的 prep 分层，战斗时使用能量更高的 battle 分层（Baron 解锁后的战斗态使用 monsterband combat）。阶段、备战/战斗、档位三者会共同决定最终播放的音频文件；按拍点相位切换。</li>' +
-      '<li>左栏 <b>作曲家 · 马尔扎哈</b> 面板：依次点击五件神秘乐器收集（五种稀有度各一件），并勾选“伤害 60,000 达标”。两项都满足后才解锁纳什男爵，届时在下方弈子库选择纳什男爵即可加入一怪乐团；未解锁时纳什男爵卡片锁定、不可加入。点“重置”会清空收集进度并让在阵的纳什男爵下场。</li>' +
+      '<li>顶部 <b>「音乐羁绊 N ›」</b> 按钮打开的左侧抽屉内含 <b>作曲家 · 马尔扎哈</b> 面板：依次点击五件神秘乐器收集（五种稀有度各一件），并勾选“伤害 60,000 达标”。两项都满足后才解锁纳什男爵，届时在下方弈子库选择纳什男爵即可加入一怪乐团；未解锁时纳什男爵卡片锁定、不可加入。点“重置”会清空收集进度并让在阵的纳什男爵下场。</li>' +
       '<li>底部弈子库：S19 精选 <b>16 个音乐羁绊共 48 个弈子</b>（7 个多人音乐羁绊 + 9 个单独弈子羁绊），全部为 <b>1:1 商店大卡</b>（方形原画、费用色边框/名称条、音乐羁绊、名称与费用）；点卡片加入舞台（可重复），最多 10 个；搜索 / 羁绊筛选 / 清空舞台。</li>' +
-      '<li>封面来源：参照 MaomiTFT S19 模拟器卡面，全部 48 个 S19 弈子都接入了对应的方形原画（<code>assets/covers/s19/</code>）；图片加载失败会自动回退 emoji。</li>' +
-      '<li>舞台两侧各 5 张 1:1 商店大卡（2 列网格），点击移除；底部「清空舞台」清空所有弈子；K/DA 卡片右上角 ★ 可切换 1★/2★/3★。界面不再显示规则卡，详细规则统一收在本说明中。</li>' +
+      '<li>封面来源：参照 MaomiTFT S19 模拟器卡面，全部 48 个 S19 弈子都接入了对应的原画（<code>assets/covers/s19/</code>，320×253，79% 画幅）；图片加载失败会自动回退 emoji。</li>' +
+      '<li>舞台两侧各 5 张 1:1 商店大卡：宽屏（≥1850px）一行 5 张，1281–1849px 为 3+2 两行居中；点击移除；底部「清空舞台」清空所有弈子；K/DA 卡片右上角 ★ 可切换 1★/2★/3★。桌面宽屏下左侧羁绊/作曲家面板收在顶部「音乐羁绊 N ›」抽屉，≤1280px 时直接排在音频台上方。</li>' +
       '</ul><h3>S19 音乐规则</h3><ul>' +
       '<li>三层：Top 主旋律 / Chord 和声 / Bottom 低音·节奏；每层由已激活且提供该层的羁绊中权重最高者出任。<b>Base 主题曲只在没有任何激活音乐羁绊时播放</b>；有羁绊激活后 Base 整体让位，未覆盖的层保持静音（不再由 Base 垫底）。</li>' +
       '<li>多人门槛：高能流行 2/3/4/5、K/DA 3/5/7/10/13/15、心之钢 1/3/5/7、五杀摇滚 3/5/7、真实伤害 3/5、国风 2/3/4、电子舞曲 2。单独弈子羁绊（1 人档）：8比特（厄运小姐）、哥特（婕莉）、探戈（崔斯特）、迪斯科（努努和威朗普）、制作人（娑娜）、乡村音乐（阿利斯塔）、情绪摇滚（阿木木）、一怪乐团（纳什男爵）、合成电音（盖伦）；它们会优先占住自己提供的层。</li>' +
