@@ -4,12 +4,20 @@
 
 > 非官方粉丝项目，与 Riot Games 无关。**本仓库不包含任何 Riot/TFT 音频文件**（版权归 Riot Games 所有）；音频通过 `tools/fetch_audio.py` 从公开的粉丝提取仓库下载，仅供个人、非商业学习使用。
 
-![S10 Early 阶段：K/DA Early 版本](screenshots/stage/v10-s10-early.png)
+![S10 Early 阶段：Apple 风格界面（浅色）](screenshots/stage/v12-s10-early-light.png)
 
-![S19：K/DA 7 星金色档 + Act2 阶段](screenshots/stage/v10-s19-kda7-act2-gold.png)
+![S19：Apple 风格界面（浅色）](screenshots/stage/v12-s19-light.png)
+
+![S19：Apple 风格界面（深色）](screenshots/stage/v12-s19-dark.png)
 
 ## 功能
 
+- **播放器与时间线（V6）**
+  - **左上角三键播放器**：`停止`（停止播放并回到开头，<b>不清空舞台</b>）、`播放`（开始 / 暂停 / 继续，空格键同效）、`录音`（录制当前循环段落，按钮变为「结束」）。底部「清空舞台」仍单独负责清空弈子。
+  - **时间线自由选位**：在中间波形区域**点击或按住拖动**即可跳转到任意位置播放；拖动期间显示预览播放头，松手后音频从该位置继续。聚焦时间线后可用 `←` / `→` 跳 2 秒、`Shift + ←/→` 跳 10 秒。
+  - **录音导出**：按 `录音` 从当前位置开始录制当前循环段落，录满一个循环（S10 约 104.7/109.3 秒，S19 约 58.7 秒）自动停止，也可再次点击「结束」提前停止；完成后在浏览器内转换为 **WAV（16-bit PCM）**，显示「下载 WAV」并自动下载（自动化环境仅显示下载链接）。录音包含当前实际播放的混音与频谱后级输出。
+  - **规则卡移出界面**：左侧不再显示规则文字；点击右上角 **「使用说明」** 可查看播放、选位、录音、阶段/档位、作曲家和规则的完整汇总，仓库也提供 [使用说明.md](使用说明.md)。
+  - **Apple 风格重构**：按 GitHub 上的 [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) 的 HIG Web Build 规范重构：系统字体、语义色（浅色/深色自动）、260px 侧栏 + 顶部工具栏、44px 点击区域、分段控件、工具栏材质；音频台保留为深色媒体表面（内容层不使用 Liquid Glass）。
 - **S10 强音争霸**（Early 94 BPM / Late 90 BPM，阶段切换）
   - 60 个真实弈子形态、29 个羁绊（15 个音乐羁绊 + 14 个其他），来自 CommunityDragon TFT 13.24。
   - **对局阶段改变音乐**：音轨台标题旁有 **`阶段 1–3` / `阶段 4+`** 开关。阶段 1–3 使用官方 **Early Game** 版本（xset @94，94 BPM）；阶段 4+ 使用 **Late Game** 原速版本（xset @90，90 BPM）。同一个羁绊在两阶段是不同编曲（例如 K/DA Early 与 Late）；切换阶段时所有轨一起换版本并重新对齐拍点。Base 也分 Early（Follow the Music）与 Late（Plan for the Moments）。
@@ -31,13 +39,14 @@
   - 四轨：Top、Chords、Drums（S19 显示为 Bottom）、Base。
   - 每条轨显示当前所选羁绊/Base 的**真实分轨波形**（离线峰值）、轨道头（来源羁绊、人数档位、dB 增益），顶部有占比条展示所有已激活音乐羁绊的权重份额。
   - 时间标尺按小节编号，播放头按 90/94 BPM 与真实音频时长同步循环；换层按当前拍点相位对齐。
+  - **起始位置与拖动**：时间线即播放进度控制；轨道头显示当前阶段/档位版本（如 `白银版·Act2`）。
   - **节拍脉冲**：`● 90/94 BPM` 脉冲指示随每拍闪烁；播放头顶部有拍点涟漪，整条音轨区随拍点轻微律动。
   - **主输出频谱**：`MASTER · SPECTRUM` 实时频谱（64 段对数频段 + 峰值保持），读取主输出 AnalyserNode 的真实频谱数据（FFT 2048）。
 - **自由编排 / 操作**
   - 底部弈子库：搜索、按音乐羁绊筛选、点击加入（可重复，最多 10 个），点舞台两侧令牌移除，清空舞台。S19 的 K/DA 令牌右上角有 `★` 星级按钮。
-  - 顶栏 `↻ 重新开始`（清空舞台、拍钟/播放头归零并重播 Base）、暂停/继续（空格）。
+  - 左上角播放器的停止 / 播放 / 暂停 / 录音；空格键播放或暂停；时间线点击/拖动选位。
   - 顶栏 `S10 强音争霸 / S19 棱彩音乐` 一键切换棋组（同一页面带 `?set=19` 重新载入对应数据与音源）。
-  - **无开场页**：打开即进入舞台；第一次点击任意位置或按任意键自动开启声音并播放 Base（顶栏也有 `🔊 开启声音` 按钮）。
+  - **无开场页**：打开即进入舞台；点击播放或第一次与舞台区域交互时自动开启声音并播放 Base。
 - 旧的 75 首 OST 混音台（`index.html`、`启动混音台.bat`）代码也保留在本仓库，但原始音频同样未包含。
 
 ## 运行（Windows）
@@ -65,6 +74,9 @@
 
 ```
 stage.html                 主页面：S10/S19 混音舞台
+stage.v5.4-backup.html     V5.4 历史版本备份页（Apple 重构前的页面）
+archive/v5.4/              V5.4 页面 + 数据 + 文档快照（历史归档）
+使用说明.md                播放、选位、录音、阶段/档位、作曲家与规则汇总
 index.html 等              旧的 75 首 OST 混音台与历史备份（音频未包含）
 data/                      set10-data.js / set19-data.js、CDragon 数据、xset 索引与音频下载清单
 tools/                     fetch_audio.py（下载音频）、serve.ps1（PowerShell 服务器）、launch.ps1 / launch.vbs
@@ -93,12 +105,33 @@ screenshots/               开发过程截图
 - Base 播放条件：[LoL Wiki – Remix Rumble (Soundtrack)](https://wiki.leagueoflegends.com/en-us/Remix_Rumble_(Soundtrack))（“It is activated if no trait is active”）；“No Traits”标签参照 [OfficiallySp/tftmixer](https://github.com/OfficiallySp/tftmixer) 的 `sets.js`。
 - S19 备战/战斗与独奏机制：[Inven Global – Music Changes with Your Board: TFT Set 19 'Prismatic Tour'](https://www.invenglobal.com/articles/28609/music-changes-with-your-board-tft-set-19-prismatic-tour)。
 
+## 界面设计：Apple Design Skill
+
+- 本次 V6 的界面重构使用 GitHub 上的 [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill)（Apple HIG Web Build track；其 `SKILL.md`、`references/tokens.md`、`assets/apple-style.css`）。
+- 采用的规范：
+  - **系统字体与字阶**：使用 `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", ...` 系统字体栈与 `typography.md › Using system fonts`；标题/正文/脚注按 skill 的 rem 字阶。
+  - **语义色与浅/深色自动**：按 `color.md` / `dark-mode.md` 使用 `--label`、`--label-2`、`--bg-cell`、`--bg-grouped`、`--accent-fill` 等 token，跟随 `prefers-color-scheme`，不提供应用内主题开关。
+  - **布局**：宽屏（≥900px）使用左侧 260px 侧栏 + 顶部工具栏 + 内容区（`layout.md › Visual hierarchy`、web-build.md 的 macOS-like 宽屏布局）；窄屏自适应为单列。
+  - **按钮**：左上角停止/播放/录音三键均为至少 44×44px 的点击区域，带按下缩放/透明度反馈（`buttons.md › Best practices`、`Style`）；每屏最多两个 prominent 按钮（播放蓝色、录音红色，停止为中性）。
+  - **分段控件**：S10/S19 切换、阶段、备战/战斗采用 segmented control（web-build.md Components）；选中态用中性/白色或深灰底，不再用霓虹渐变。
+  - **材质**：只有顶部工具栏使用带回退的半透明材质（`materials.md › Liquid Glass`：工具/导航层，且 `prefers-reduced-transparency` 退回实色）；内容卡片用普通 `--bg-cell`，音频台是刻意保留的深色媒体表面，不在正文内容上使用玻璃材质。
+  - **动效**：0.15s 按压反馈、0.35s 过渡，并支持 `prefers-reduced-motion`。
+  - **可访问性**：关键文字对比度按 4.5:1 检查（`accessibility.md › Vision`）；实测最小 4.55:1（白字 `#de332a` 录音按钮），其余关键配对 4.59–13.24:1（`tokens.md` / 自算）。
+  - 不使用 Apple 商标、SF 字体文件或外部图标/字体资源；所有图像/字体均为本地资源或系统字体。
+
+## 版本归档
+
+- 重构前的 V5.4 页面备份为根目录 [`stage.v5.4-backup.html`](stage.v5.4-backup.html)；完整的数据/文档快照在 [`archive/v5.4/`](archive/v5.4/)。
+- 对应 Git 标签：`v5.4`（指向 V5.4 的提交）。V6 的修改单独提交在 `main`。
+
 ## 已知限制
 
 - 非完整 TFT：没有商店/金币/等级/天选/战斗伤害/装备/强化符文/海克斯等（按讨论暂时隐藏）。
 - S19 为预览：16 个音乐羁绊 / 48 个精选弈子；Act1/Act2、备战/战斗、多档乐队 Bronze/Silver/Gold 已实装；单档/独奏羁绊保持 Gold，Act2 无 Bronze 用 Silver 模拟。官方音源没有按单个英雄拆分的音轨；K/DA 的 10 首歌曲只以 Bronze/Silver/Gold 档位音轨近似，未逐首还原。作曲家→纳什男爵解锁已实装，但音源只有原版 bottom 与 monsterband 两个版本，**无法还原逐件乐器叠加的五层变化**。
 - S10 未实装 140 BPM 版；S19 未实装其他 Act/完整档位组合与原声逐一映射；阶段切换阈值（4 阶段）与档位映射为本页模拟，非官方公开数值。
-- Headless 环境静音测试，实际听感与混音平衡仍需戴耳机确认。
+- **录音**：依赖浏览器 MediaRecorder（Edge/Chrome 实测 webm/opus → 浏览器内转 WAV）；Firefox/Safari 的格式支持不同，转换失败时会退回原始录音格式并显示对应扩展名。一次录音最多录一个当前循环（可提前点「结束」），导出为 16-bit PCM WAV；自动下载可能被浏览器权限拦截，此时点击「下载 WAV」即可。录音是当前实际混音输出的采集，不是离线逐轨重渲染。
+- **播放器**：停止只停止播放并把播放头归零，不清空舞台；「清空舞台」是单独按钮。时间线拖动与阶段切换在 Headless 测试中验证，实际听感仍建议戴耳机确认。
+- 备份页 `stage.v5.4-backup.html` 与当前数据共用同级 `data/` 文件；如需完整旧版运行环境，请使用 Git 标签 `v5.4` 或 `archive/v5.4` 快照。
 
 ## 许可与声明
 

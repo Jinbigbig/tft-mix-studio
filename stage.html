@@ -5,289 +5,416 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TFT 混音舞台 · S10 自由编排 | Remix Rumble</title>
 <style>
-  :root{
-    --bg:#080413; --panel:rgba(22,10,44,.76); --line:rgba(255,255,255,.10);
-    --pink:#ff5edb; --pink2:#ffa0ea; --violet:#9b6bff; --cyan:#5ee6ff; --gold:#ffd166;
-    --ink:#f6efff; --dim:#b6a7d4;
+/* TFT Mix Studio — Apple-style web interface
+   Built with dickwu/apple-design-skill (HIG web build track), light/dark via system setting. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-2: #f2f2f7;
+  --bg-grouped: #f2f2f7;
+  --bg-cell: #ffffff;
+  --bg-elevated: #f2f2f7;
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, 0.73);
+  --label-3: rgba(60, 60, 67, 0.3);
+  --label-4: rgba(60, 60, 67, 0.18);
+  --placeholder: rgba(60, 60, 67, 0.76);
+  --separator: rgba(60, 60, 67, 0.29);
+  --fill: rgba(120, 120, 128, 0.2);
+  --fill-2: rgba(120, 120, 128, 0.12);
+  --segment-track: rgba(118, 118, 128, 0.12);
+  --segment-selected: #ffffff;
+  --accent: #007aff;
+  --accent-fill: #0071ec;
+  --accent-text: #0062ce;
+  --red: #ff3b30;
+  --red-fill: #de332a;
+  --green: #34c759;
+  --orange: #ff9500;
+  --gray: #8e8e93;
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-title-2: 1.375rem;
+  --text-title-3: 1.25rem;
+  --text-headline: 1.0625rem;
+  --text-body: 1.0625rem;
+  --text-subhead: 0.9375rem;
+  --text-footnote: 0.8125rem;
+  --text-caption-1: 0.75rem;
+  --text-caption-2: 0.6875rem;
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-base: 0.35s;
+  --dur-fast: 0.15s;
+  --studio-bg: #1c1c1e;
+  --studio-bg-2: #2c2c2e;
+  --studio-label: #ffffff;
+  --studio-label-2: rgba(235, 235, 245, 0.62);
+  --studio-sep: rgba(255, 255, 255, 0.12);
+  --studio-fill: rgba(255, 255, 255, 0.07);
+  --studio-fill-2: rgba(255, 255, 255, 0.11);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --bg-2: #1c1c1e;
+    --bg-grouped: #000000;
+    --bg-cell: #1c1c1e;
+    --bg-elevated: #1c1c1e;
+    --label: #ffffff;
+    --label-2: rgba(235, 235, 245, 0.6);
+    --label-3: rgba(235, 235, 245, 0.3);
+    --label-4: rgba(235, 235, 245, 0.16);
+    --placeholder: rgba(235, 235, 245, 0.6);
+    --separator: rgba(84, 84, 88, 0.6);
+    --fill: rgba(120, 120, 128, 0.36);
+    --fill-2: rgba(120, 120, 128, 0.24);
+    --segment-track: rgba(118, 118, 128, 0.24);
+    --segment-selected: #636366;
+    --accent: #0a84ff;
+    --accent-fill: #0974df;
+    --accent-text: #3f9eff;
+    --red: #ff453a;
+    --red-fill: #d83b31;
+    --green: #30d158;
+    --orange: #ff9f0a;
+    --glass-bg: rgba(30, 30, 32, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-highlight: rgba(255, 255, 255, 0.12);
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
-    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;overflow:hidden;user-select:none}
-  button{font-family:inherit;cursor:pointer}
-  input{font-family:inherit}
-  #app{height:100vh;min-height:640px;min-width:1180px;display:grid;grid-template-rows:52px 1fr auto;
-    background:
-      radial-gradient(1000px 600px at 12% 6%, rgba(155,107,255,.22), transparent 60%),
-      radial-gradient(900px 600px at 90% 12%, rgba(255,94,219,.16), transparent 60%),
-      linear-gradient(160deg,#100822 0%,#080413 55%,#140a26 100%);
-    position:relative;overflow:hidden}
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; font-size: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--text-body);
+  line-height: 1.375rem;
+  color: var(--label);
+  background: var(--bg-grouped);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+button, input { font: inherit; }
+button { color: inherit; }
+[hidden], .hidden { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+:where(:focus-visible) { border-radius: 6px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--label-4); border-radius: 999px; }
 
-  /* top bar */
-  .topbar{display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line);
-    background:rgba(8,3,18,.78);backdrop-filter:blur(10px);position:relative;z-index:6}
-  .brand{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
-  .brand b{font-size:18px;letter-spacing:.4px}
-  .brand b em{font-style:italic;color:var(--pink2)}
-  .brand span{font-size:10px;letter-spacing:2.2px;color:var(--dim)}
-  .modeSwitch{display:flex;border:1px solid rgba(255,255,255,.16);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.04)}
-  .modeSwitch .mode{border:none;background:transparent;color:#cbbce6;font-size:11px;font-weight:800;padding:5px 12px;letter-spacing:.4px}
-  .modeSwitch .mode.on{background:linear-gradient(135deg,#ff5edb,#9b6bff);color:#fff;box-shadow:0 0 16px -4px #ff5edb}
-  .phaseSeg{display:none;align-items:center;border:1px solid rgba(255,255,255,.16);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.04);margin-left:2px}
-  .phaseSeg.show{display:inline-flex}
-  .phaseSeg button{border:none;background:transparent;color:#cbbce6;font-size:10px;font-weight:800;padding:4px 10px;letter-spacing:.5px;cursor:pointer;font-family:inherit}
-  .phaseSeg button:hover{color:#fff}
-  .phaseSeg button.on{color:#fff}
-  .phaseSeg button#phasePrep.on{background:linear-gradient(135deg,#39c9ff,#6f7dff);box-shadow:0 0 14px -5px #39c9ff}
-  .phaseSeg button#phaseBattle.on{background:linear-gradient(135deg,#ff5edb,#ff8a4c);box-shadow:0 0 14px -5px #ff5edb}
-  #stageSeg button#stageEarly.on{background:linear-gradient(135deg,#39c9ff,#6f7dff);box-shadow:0 0 14px -5px #39c9ff}
-  #stageSeg button#stageLate.on{background:linear-gradient(135deg,#ffd166,#ff8a4c);box-shadow:0 0 14px -5px #ffd166}
-  .btn.small{padding:4px 10px;font-size:11px;border-radius:9px}
-  .pill{font-size:11px;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,94,219,.45);
-    background:rgba(255,94,219,.10);color:#ffd6f6;white-space:nowrap}
-  .pill.cyan{border-color:rgba(94,230,255,.35);background:rgba(94,230,255,.08);color:#c9f6ff}
-  .spacer{flex:1}
-  .stat{font-size:12px;color:var(--dim);white-space:nowrap}
-  .stat b{color:#fff;font-size:14px;margin-left:4px}
-  .iconbtn{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font-size:13px}
-  .iconbtn:hover{background:rgba(255,255,255,.13)}
+#app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; min-height: 0; background: var(--bg-grouped); }
 
-  /* main */
-  main.stage{position:relative;display:grid;grid-template-columns:218px 1fr;gap:12px;padding:10px 16px 8px;min-height:0;z-index:2}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 11px;min-height:0;position:relative;overflow:hidden}
-  aside.left{display:flex;flex-direction:column;gap:8px;min-height:0}
-  .traitsPanel{flex:1;display:flex;flex-direction:column;min-height:0}
-  .sideHead{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.6px;color:var(--dim);margin-bottom:6px}
-  .sideHead b{color:#fff;font-size:13px;letter-spacing:0}
-  #traitList{overflow-y:auto;flex:1;min-height:0;padding-right:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
-  .traitRow{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;margin-bottom:2px;font-size:11px;border:1px solid transparent}
-  .traitRow.active{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
-  .traitRow.inactive{opacity:.58}
-  .traitRow .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
-  .traitRow .tname{font-weight:700;white-space:nowrap}
-  .traitRow .tcount{margin-left:auto;font-weight:800;font-size:11px;color:#fff;min-width:16px;text-align:right}
-  .traitRow .breaks{display:flex;gap:2px;flex:0 0 auto}
-  .traitRow .breaks span{font-size:8px;padding:1px 3px;border-radius:4px;background:rgba(255,255,255,.06);color:#9d8fbc}
-  .traitRow .breaks span.on{background:linear-gradient(145deg,#ff5edb,#9b6bff);color:#fff}
-  .traitRow .tshare{flex:0 0 auto;font-size:9px;font-weight:800;color:#ffb0ec;min-width:42px;text-align:right;white-space:nowrap}
-  .layerDots{display:flex;gap:2px;flex:0 0 auto}
-  .layerDots i{width:13px;height:13px;border-radius:3px;font-style:normal;font-size:8px;font-weight:800;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#6f6390}
-  .layerDots i.on{color:#0a0616;background:var(--c,#fff)}
-  .emptyHint{font-size:11px;color:#9a8bb8;line-height:1.65;padding:4px 2px}
-  .ruleCard{font-size:10.5px;line-height:1.62;color:var(--dim);flex:0 0 auto}
-  .ruleCard b{color:var(--pink2)}
-  .composerPanel{display:none;flex:0 0 auto;border-color:rgba(255,209,102,.28);background:linear-gradient(160deg,rgba(255,209,102,.10),rgba(255,94,219,.06) 55%,rgba(8,4,20,.34))}
-  .composerPanel.show{display:block}
-  .cpHead{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px;color:#fff}
-  .cpHead b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cpHead span{font-size:11px;color:#ffd166;font-weight:800;white-space:nowrap}
-  .instRow{display:flex;gap:4px;margin-top:6px}
-  .instBtn{flex:1;min-width:0;height:25px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#b9a9d8;font-size:13px;font-weight:800;padding:0;cursor:pointer;font-family:inherit}
-  .instBtn:hover:not(:disabled){border-color:#ffd166;color:#fff}
-  .instBtn.on{color:#1b0d24;border-color:#ffd166;background:linear-gradient(135deg,#ffe08a,#ffb84c);box-shadow:0 0 12px -5px #ffd166}
-  .instBtn:disabled{cursor:default;opacity:1}
-  .cpLine{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:6px;font-size:9.5px;line-height:1.4;color:#cbbce6}
-  .cpLine label{display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;min-width:0}
-  .cpLine input{accent-color:#ffd166;width:12px;height:12px;margin:0;flex:0 0 auto}
-  .cpReset{border:none;background:none;color:#a391c2;font-size:9.5px;text-decoration:underline;cursor:pointer;padding:0;font-family:inherit;white-space:nowrap}
-  .cpReset:hover{color:#fff}
-  .cpState{margin-top:4px;font-size:9.5px;line-height:1.45;color:#ffb0ec}
-  .cpState.locked{color:#a99bc4}
-  .cpState.ready{color:#ffd166}
-  .cpState b{color:#fff}
-  .pick.locked{opacity:.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}
-  .pick.locked .pCost{color:#ffd166}
+/* ---------- Toolbar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px;
+  min-height: 60px; padding: 8px 16px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 0.5px solid var(--separator);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.brand { display: flex; flex-direction: column; line-height: 1.05; min-width: 150px; margin-right: 4px; }
+.brand b { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--label); white-space: nowrap; }
+.brand em { font-style: normal; color: var(--accent-text); }
+.brand span { margin-top: 4px; font-size: var(--text-caption-2); color: var(--label-2); letter-spacing: 0.02em; white-space: nowrap; }
+.transport { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; min-width: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-md);
+  background: var(--fill-2); color: var(--label);
+  font-size: var(--text-subhead); font-weight: 600; line-height: 1; cursor: pointer;
+  transition: transform var(--dur-fast) ease-out, opacity var(--dur-fast) ease-out, background var(--dur-fast) ease-out;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--fill); }
+.btn:active { transform: scale(0.97); opacity: 0.85; }
+.btn.primary { background: var(--accent-fill); color: #ffffff; }
+.btn.primary:hover { background: var(--accent); }
+.btn.record { background: var(--red-fill); color: #ffffff; }
+.btn.record:hover { filter: brightness(1.06); }
+.btn.travel { padding: 0 14px; }
+.ic-stop { width: 10px; height: 10px; border-radius: 2px; background: currentColor; display: inline-block; flex: 0 0 auto; }
+.ic-play { width: 0; height: 0; border-left: 10px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; display: inline-block; flex: 0 0 auto; }
+#playBtn.is-playing .ic-play { width: 10px; height: 12px; border: 0; background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65% 100%); }
+.ic-rec { width: 10px; height: 10px; border-radius: 50%; background: currentColor; display: inline-block; flex: 0 0 auto; }
+#recordBtn.recording .ic-rec { border-radius: 2px; }
+.recStatus { font-size: var(--text-caption-1); color: var(--label-2); white-space: nowrap; max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+.recStatus:not(:empty) { padding-left: 2px; }
+.recLink { font-size: var(--text-caption-1); font-weight: 600; color: var(--accent-text); text-decoration: none; white-space: nowrap; }
+.recLink:hover { text-decoration: underline; }
 
-  /* arena */
-  section.arena{position:relative;border-radius:20px;overflow:hidden;min-height:0;border:1px solid rgba(255,94,219,.28);
-    background:
-      radial-gradient(55% 70% at 50% 32%, rgba(255,94,219,.26), transparent 70%),
-      radial-gradient(45% 60% at 15% 85%, rgba(94,230,255,.16), transparent 70%),
-      radial-gradient(45% 60% at 85% 80%, rgba(155,107,255,.28), transparent 70%),
-      linear-gradient(165deg,#33145e 0%,#1c0b3b 42%,#2b1049 100%);
-    box-shadow:0 24px 70px -30px rgba(255,94,219,.55), inset 0 0 80px rgba(0,0,0,.35)}
-  section.arena::before{content:"";position:absolute;inset:-20% -10%;pointer-events:none;opacity:.6;
-    background:
-      conic-gradient(from 200deg at 50% 110%, transparent 0deg, rgba(255,150,240,.14) 18deg, transparent 34deg, transparent 50deg, rgba(150,220,255,.12) 68deg, transparent 84deg, transparent 120deg, rgba(255,160,230,.10) 140deg, transparent 158deg, transparent 360deg);}
-  section.arena::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:34px 34px;opacity:.35;
-    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.25) 55%, rgba(0,0,0,.7));mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.25) 55%, rgba(0,0,0,.7))}
-  .stageFloor{position:absolute;left:8%;right:8%;bottom:2%;height:22%;border-radius:50%;pointer-events:none;
-    background:radial-gradient(ellipse at center, rgba(255,150,240,.18), transparent 70%);filter:blur(10px)}
-  #captions{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(880px, calc(100% - 40px));text-align:center;pointer-events:none;z-index:6}
-  #capMain{font-family:"Arial Black","Microsoft YaHei",sans-serif;font-style:italic;font-weight:900;
-    font-size:clamp(18px,1.9vw,27px);line-height:1.16;letter-spacing:.4px;color:#fff;
-    -webkit-text-stroke:1.1px #160620;text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 18px rgba(255,94,219,.6),0 0 3px #000}
-  #capSub{font-size:clamp(11px,.94vw,13px);font-weight:700;margin-top:3px;color:#fff;line-height:1.35;
-    text-shadow:0 2px 0 #160620,0 0 10px rgba(0,0,0,.9),0 0 2px #000}
-  #capMain span,#capSub span{display:inline-block;animation:capPop .5s both;animation-delay:calc(var(--i)*.022s)}
-  @keyframes capPop{0%{color:#fff;transform:translateY(2px)}45%{color:#ff9be8;text-shadow:0 0 14px #ff5edb,0 0 2px #000;transform:translateY(-1px)}100%{color:#fff;transform:none}}
-  #capSub span{animation-delay:calc(var(--i)*.012s)}
+.modeSwitch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 9px; background: var(--segment-track); }
+.modeSwitch .mode { position: relative; border: 0; background: transparent; color: var(--label); font-size: var(--text-footnote); font-weight: 500; min-height: 32px; min-width: 44px; padding: 0 12px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
+.modeSwitch .mode::before { content: ""; position: absolute; inset: -7px -4px; }
+.modeSwitch .mode.on { background: var(--segment-selected); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 8px rgba(0, 0, 0, 0.06); color: var(--label); }
+.pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: var(--radius-pill); background: var(--fill-2); color: var(--label-2); font-size: var(--text-caption-1); font-weight: 500; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.pill.cyan { color: var(--label-2); }
+.stat { display: inline-flex; align-items: baseline; gap: 4px; color: var(--label-2); font-size: var(--text-caption-1); white-space: nowrap; }
+.stat b { color: var(--label); font-size: var(--text-footnote); font-weight: 600; }
+.spacer { flex: 1; min-width: 4px; }
+.helpBtn { min-height: 40px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--fill-2); color: var(--accent-text); font-size: var(--text-footnote); font-weight: 600; }
+.iconbtn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fill-2); color: var(--label); font-size: var(--text-headline); }
 
-  .arenaBody{position:absolute;inset:0;padding:78px 10px 10px;display:grid;grid-template-columns:138px minmax(0,1fr) 138px;gap:8px;z-index:3;min-height:0}
-  .lineup{display:flex;flex-direction:column;gap:6px;min-height:0;padding:2px 0;justify-content:center;z-index:3}
-  .token{position:relative;flex:1;max-height:70px;min-height:42px;border-radius:12px;border:1px solid var(--c, rgba(255,255,255,.2));
-    background:linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,.03)), rgba(18,8,38,.66);
-    display:flex;align-items:center;gap:7px;padding:4px 8px;cursor:pointer;overflow:hidden;text-align:left;color:#fff;
-    box-shadow:0 0 18px -8px var(--c,#fff), inset 0 0 22px -16px var(--c,#fff);backdrop-filter:blur(6px);transition:all .15s}
-  .token:hover{transform:translateY(-1px);border-color:#fff;box-shadow:0 0 20px -5px var(--c,#fff)}
-  .token.dim{opacity:.62;border-style:dashed;box-shadow:none}
-  .token .tEmoji{font-size:24px;line-height:1;flex:0 0 auto;filter:drop-shadow(0 0 7px var(--c,#fff))}
-  .token .tTxt{min-width:0;flex:1}
-  .token .tName{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-  .token .tMeta{font-size:9px;font-weight:700;color:var(--c,#cbbce6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-  .token.dim .tMeta{color:#a79ac0}
-  .token .tX{position:absolute;right:4px;top:3px;font-size:11px;color:#ffb8c8;opacity:.5}
-  .token:hover .tX{opacity:1;color:#fff}
-  .token .tStar{position:absolute;right:18px;top:3px;font-size:9px;font-weight:800;color:#ffd166;line-height:1.3;padding:0 3px;border-radius:4px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.35);cursor:pointer;letter-spacing:.2px;white-space:nowrap}
-  .token .tStar:hover{background:rgba(255,209,102,.28);color:#fff}
-  .tokenEmpty{flex:1;max-height:70px;min-height:42px;border-radius:12px;border:1px dashed rgba(255,255,255,.14);background:rgba(12,5,28,.28);display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(255,255,255,.15);backdrop-filter:blur(3px)}
+/* ---------- Layout ---------- */
+main.stage { flex: 1; min-height: 0; width: 100%; max-width: 1680px; margin: 0 auto; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 16px; padding: 16px 20px 8px; }
+aside.left { min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.panel { min-height: 0; background: var(--bg-cell); border: 0.5px solid var(--separator); border-radius: var(--radius-lg); padding: 16px; overflow: hidden; }
+.traitsPanel { flex: 1; display: flex; flex-direction: column; }
+.sideHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; color: var(--label-2); font-size: var(--text-footnote); }
+.sideHead b { color: var(--label); font-size: var(--text-headline); font-weight: 600; letter-spacing: -0.01em; }
+#traitList { flex: 1; min-height: 0; overflow-y: auto; padding-right: 2px; scrollbar-width: thin; }
+.traitRow { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 5px 8px; margin-bottom: 2px; border-radius: var(--radius-sm); font-size: var(--text-footnote); color: var(--label); }
+.traitRow.active { background: var(--fill-2); }
+.traitRow.inactive { opacity: 0.6; }
+.traitRow .dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.traitRow .tname { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.traitRow .tcount { margin-left: auto; color: var(--label-2); font-size: var(--text-caption-1); font-weight: 600; min-width: 16px; text-align: right; }
+  .traitRow .breaks { display: none; gap: 2px; flex: 0 0 auto; }
+.traitRow .breaks span { font-size: 0.625rem; padding: 1px 4px; border-radius: 4px; background: var(--fill-2); color: var(--label-2); }
+.traitRow .breaks span.on { background: var(--accent-fill); color: #ffffff; }
+.traitRow .tshare { flex: 0 0 auto; min-width: 46px; text-align: right; color: var(--label-2); font-size: var(--text-caption-2); font-weight: 600; white-space: nowrap; }
+.layerDots { display: flex; gap: 2px; flex: 0 0 auto; }
+.layerDots i { width: 13px; height: 13px; border-radius: 4px; font-style: normal; font-size: 8px; font-weight: 700; display: grid; place-items: center; background: var(--fill-2); color: var(--label-2); }
+.layerDots i.on { color: #ffffff; background: var(--c, var(--accent-fill)); }
+.emptyHint { padding: 6px 2px; color: var(--label-2); font-size: var(--text-footnote); line-height: 1.45; }
 
-  .rollPanel{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:16px;border:1px solid rgba(255,130,235,.25);
-    background:linear-gradient(170deg, rgba(18,7,38,.72), rgba(12,5,28,.62));backdrop-filter:blur(8px);padding:7px 9px 6px;box-shadow:0 18px 50px -28px rgba(255,94,219,.65), inset 0 0 40px rgba(0,0,0,.28);z-index:3}
-  .rollHead{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim);margin-bottom:3px}
-  .rollHead b{color:#fff;font-size:13px;letter-spacing:.3px}
-  .rollHead .sub{font-size:10px;color:#a391c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bpmOrb{display:flex;align-items:center;gap:5px;margin-left:6px;font-size:9px;color:#cbbce6;letter-spacing:.5px;white-space:nowrap}
-  .bpmOrb i{width:9px;height:9px;border-radius:50%;background:#ff5edb;box-shadow:0 0 10px #ff5edb;display:inline-block}
-  .bpmOrb.hit i{animation:beatHit .28s ease-out}
-  @keyframes beatHit{0%{transform:scale(1.7);background:#fff;box-shadow:0 0 18px #fff,0 0 26px #ff5edb}100%{transform:scale(1);background:#ff5edb;box-shadow:0 0 10px #ff5edb}}
-  .shareBar{display:flex;gap:4px;height:22px;margin:2px 0 4px;flex:0 0 auto}
-  .shareSeg{position:relative;display:flex;align-items:center;gap:4px;min-width:26px;padding:0 6px;border-radius:6px;overflow:hidden;
-    background:linear-gradient(90deg, color-mix(in srgb, var(--c) 46%, #150a2b), color-mix(in srgb, var(--c) 18%, #150a2b));
-    border:1px solid color-mix(in srgb, var(--c) 55%, transparent);color:#fff;white-space:nowrap;font-size:9px;font-weight:800}
-  .shareSeg i{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 7px var(--c);flex:0 0 auto}
-  .shareSeg b{font-size:10px;overflow:hidden;text-overflow:ellipsis}
-  .shareSeg span{font-size:9px;color:rgba(255,255,255,.78);overflow:hidden;text-overflow:ellipsis}
-  .shareSeg.small b{display:none}
-  .shareSeg.tight span{display:none}
-  .shareBase{display:flex;align-items:center;padding:0 8px;border-radius:6px;background:rgba(182,167,212,.12);border:1px dashed rgba(182,167,212,.4);color:#d8cdef;font-size:9px;font-weight:800;white-space:nowrap;flex:0 0 auto}
-  .beatDots{display:flex;gap:5px;margin-left:auto}
-  .beatDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.14);transition:all .08s}
-  .beatDots i.on{background:var(--pink);box-shadow:0 0 9px var(--pink);transform:scale(1.2)}
-  .trackArea{display:flex;flex:1;min-height:0;min-width:0}
-  .trackHeads{flex:0 0 170px;width:170px;display:flex;flex-direction:column;min-height:0;padding-right:4px}
-  .trackHeads .rulerSpacer{flex:0 0 22px;height:22px}
-  .trackHead{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:2px 8px 2px 10px;
-    border-top:4px solid transparent;border-bottom:4px solid transparent;background:rgba(8,4,20,.36);background-clip:padding-box;position:relative;overflow:hidden}
-  .trackHead::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;background:var(--c,#fff);box-shadow:0 0 8px var(--c,#fff)}
-  .trackHead.off{opacity:.62}
-  .trackHead .thTop{display:flex;align-items:center;gap:5px;font-size:9px;letter-spacing:.4px;color:#b6a7d4;white-space:nowrap}
-  .trackHead .thTop b{color:var(--c,#fff);font-size:10px;letter-spacing:.2px}
-  .trackHead .thGain{margin-left:auto;font-size:9px;color:#8e7fb0}
-  .trackHead .thProvider{font-size:13px;font-weight:800;color:var(--c,#fff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-  .trackHead .thMeta{font-size:9px;color:rgba(255,255,255,.58);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .canvasWrap{position:relative;flex:1;min-width:0;min-height:0}
-  .specWrap{position:relative;flex:0 0 42px;height:42px;margin-top:4px;border-radius:8px;overflow:hidden;background:rgba(6,3,14,.42);border:1px solid rgba(255,255,255,.06)}
-  #spectrum{width:100%;height:100%;display:block}
-  .specLabel{position:absolute;left:7px;top:3px;font-size:8px;letter-spacing:1.4px;color:rgba(255,255,255,.42);pointer-events:none}
-  #roll{width:100%;height:100%;display:block;border-radius:12px}
-  .rollFoot{font-size:10px;color:#b3a2cf;line-height:1.45;padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rollFoot b{color:#ffb0ec}
-  #toast{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:7;font-size:12px;color:#ffe0f7;background:rgba(10,4,22,.85);border:1px solid rgba(255,94,219,.35);padding:4px 12px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
-  #toast.show{opacity:1}
+/* ---------- Composer ---------- */
+.composerPanel { display: none; flex: 0 0 auto; }
+.composerPanel.show { display: block; }
+.cpHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cpHead b { color: var(--label); font-size: var(--text-subhead); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cpHead span { color: var(--label-2); font-size: var(--text-footnote); font-weight: 600; white-space: nowrap; }
+.instRow { display: flex; gap: 6px; margin-top: 10px; }
+.instBtn { flex: 1; min-width: 0; min-height: 36px; border: 0; border-radius: var(--radius-sm); background: var(--fill-2); color: var(--label); font-size: var(--text-footnote); font-weight: 600; padding: 0; cursor: pointer; }
+.instBtn:hover:not(:disabled) { background: var(--fill); }
+.instBtn.on { background: var(--accent-fill); color: #ffffff; }
+.instBtn:disabled { cursor: default; opacity: 1; }
+.cpLine { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; color: var(--label-2); font-size: var(--text-caption-1); line-height: 1.35; }
+.cpLine label { display: flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; min-width: 0; }
+.cpLine input { width: 14px; height: 14px; margin: 0; accent-color: var(--accent); flex: 0 0 auto; }
+.cpReset { border: 0; background: none; color: var(--accent-text); font-size: var(--text-caption-1); font-weight: 600; padding: 0; cursor: pointer; white-space: nowrap; }
+.cpState { margin-top: 6px; color: var(--label-2); font-size: var(--text-caption-1); line-height: 1.4; }
+.cpState.ready { color: var(--accent-text); }
+.cpState b { color: var(--label); }
 
-  /* footer picker */
-  footer.picker{position:relative;z-index:6;margin:0 16px 8px;background:rgba(11,5,24,.9);border:1px solid var(--line);border-radius:16px;padding:7px 12px 8px;backdrop-filter:blur(12px)}
-  .pickHead{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dim);margin-bottom:5px}
-  .pickHead b{color:#fff;font-size:13px}
-  .pickHead .hint{font-size:11px;white-space:nowrap}
-  .pickHead .grow{flex:1}
-  #champSearch{width:180px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:9px;color:#fff;padding:5px 10px;font-size:12px;outline:none}
-  #champSearch:focus{border-color:rgba(255,94,219,.6)}
-  .btn{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;transition:all .16s;white-space:nowrap}
-  .btn:hover{background:rgba(255,255,255,.14)}
-  .btn:disabled{opacity:.35;cursor:not-allowed}
-  .chips{display:flex;gap:6px;overflow-x:auto;padding:1px 0 6px;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
-  .chip{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);color:#cbbce6;white-space:nowrap;display:flex;align-items:center;gap:5px;flex:0 0 auto}
-  .chip i{width:7px;height:7px;border-radius:50%;background:var(--c,#fff);display:inline-block}
-  .chip.on{background:linear-gradient(135deg,rgba(255,94,219,.28),rgba(155,107,255,.22));border-color:rgba(255,94,219,.65);color:#fff}
-  .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(114px,1fr));gap:6px;max-height:100px;overflow-y:auto;padding-right:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
-  .pick{position:relative;display:flex;align-items:center;gap:6px;padding:5px 8px 5px 9px;border-radius:10px;border:1px solid rgba(255,255,255,.10);
-    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));color:#fff;text-align:left;min-height:44px;overflow:hidden;transition:all .14s}
-  .pick::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 8px var(--c)}
-  .pick:hover{transform:translateY(-1px);border-color:var(--c);box-shadow:0 6px 16px -10px var(--c)}
-  .pick .pEmoji{font-size:19px;flex:0 0 auto;filter:drop-shadow(0 0 6px var(--c))}
-  .pick .pTxt{min-width:0;flex:1}
-  .pick .pName{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-  .pick .pMusic{font-size:9px;color:var(--c);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-  .pick .pCost{position:absolute;right:5px;top:3px;font-size:10px;font-weight:800;color:var(--gold)}
-  .pick.disabled{opacity:.35;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+/* ---------- Dark studio surface ---------- */
+section.arena { position: relative; min-height: 0; display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden; background: var(--studio-bg); color: var(--studio-label); border: 0.5px solid rgba(255, 255, 255, 0.1); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.stageFloor { display: none; }
+  #captions { position: relative; flex: 0 0 auto; min-height: 64px; padding: 12px 24px 4px; text-align: center; color: var(--studio-label); overflow: hidden; }
+  #capMain { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: clamp(1.0625rem, 1.6vw, 1.3rem); line-height: 1.32; font-weight: 600; letter-spacing: -0.015em; color: #ffffff; white-space: normal; }
+  #capSub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; color: var(--studio-label-2); font-size: var(--text-footnote); line-height: 1.15rem; white-space: normal; }
+#capMain span, #capSub span { display: inline-block; animation: capPop var(--dur-base) var(--ease-sheet) both; animation-delay: calc(var(--i) * 0.012s); }
+@keyframes capPop { 0% { opacity: 0; transform: translateY(2px); } 100% { opacity: 1; transform: none; } }
+.arenaBody { flex: 1; min-height: 0; display: grid; grid-template-columns: 132px minmax(0, 1fr) 132px; gap: 12px; padding: 6px 16px 14px; align-items: stretch; }
+.lineup { min-height: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.token { position: relative; flex: 1; min-height: 48px; max-height: 70px; display: flex; align-items: center; gap: 8px; overflow: hidden; padding: 8px 10px 8px 12px; border-radius: var(--radius-md); border: 0.5px solid var(--studio-sep); background: var(--studio-fill); color: var(--studio-label); text-align: left; cursor: pointer; transition: background var(--dur-fast) ease-out, opacity var(--dur-fast) ease-out; }
+.token::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--c, #ffffff); }
+.token:hover { background: var(--studio-fill-2); border-color: rgba(255, 255, 255, 0.24); }
+.token.dim { opacity: 0.55; border-style: dashed; }
+.token .tEmoji { flex: 0 0 auto; font-size: 21px; line-height: 1; }
+.token .tTxt { flex: 1; min-width: 0; }
+.token .tName { display: block; color: #ffffff; font-size: var(--text-footnote); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.token .tMeta { display: block; color: var(--studio-label-2); font-size: var(--text-caption-2); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.token .tX { position: absolute; right: 5px; top: 4px; color: rgba(255, 255, 255, 0.42); font-size: 11px; }
+.token:hover .tX { color: #ffffff; }
+.token .tStar { position: absolute; right: 18px; top: 4px; border: 0; border-radius: 4px; padding: 0 3px; background: rgba(255, 214, 10, 0.14); color: #ffd60a; font-size: 9px; font-weight: 700; line-height: 1.35; cursor: pointer; white-space: nowrap; }
+.token .tStar:hover { background: rgba(255, 214, 10, 0.28); color: #ffffff; }
+.tokenEmpty { flex: 1; min-height: 48px; max-height: 70px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); border: 0.5px dashed var(--studio-sep); color: rgba(255, 255, 255, 0.18); font-size: var(--text-subhead); }
 
-  /* overlays */
-  .overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(900px 600px at 50% 35%, rgba(155,107,255,.25), transparent 65%), rgba(5,3,12,.93);backdrop-filter:blur(8px)}
-  .overlay.hidden{display:none}
-  .introBox{width:min(840px,93vw);text-align:center;padding:28px 32px 24px;border-radius:24px;
-    background:linear-gradient(170deg,rgba(44,22,80,.94),rgba(18,9,38,.96));border:1px solid rgba(255,94,219,.35);
-    box-shadow:0 30px 80px -30px #ff5edb}
-  .introBox .kicker{font-size:11px;letter-spacing:4px;color:var(--pink2)}
-  .introBox h1{font-family:"Arial Black","Microsoft YaHei",sans-serif;font-style:italic;font-size:clamp(30px,4.4vw,48px);margin:10px 0 4px;line-height:1.1;text-shadow:0 0 30px rgba(255,94,219,.6)}
-  .introBox h1 em{color:var(--pink2)}
-  .introBox p{font-size:13px;line-height:1.8;color:#d4c6ef;margin:8px auto 0;max-width:720px}
-  .introBox p b{color:#ffd6f6}
-  .introBox .steps{display:flex;gap:8px;justify-content:center;margin:14px 0 16px;flex-wrap:wrap}
-  .introBox .steps div{font-size:11px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cbbce6}
-  .introBox .bigBtn{font-size:15px;padding:12px 32px;border-radius:13px;background:linear-gradient(135deg,#ff5edb,#9b6bff);border-color:transparent;box-shadow:0 6px 20px -9px #ff5edb}
-  .introBox .mini{margin-top:12px;font-size:10px;color:#8e7fb0;line-height:1.7}
-  .helpBox{width:min(760px,93vw);max-height:88vh;overflow:auto;padding:24px 26px;border-radius:22px;background:#150b2c;border:1px solid var(--line)}
-  .helpBox h2{margin:0 0 8px;font-size:18px}
-  .helpBox h3{font-size:13px;margin:16px 0 5px;color:var(--pink2)}
-  .helpBox p,.helpBox li{font-size:12px;line-height:1.8;color:#d4c6ef}
-  .helpBox ul{padding-left:18px;margin:4px 0}
-  .helpBox code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px;font-size:11px;color:#ffe0f6}
-  .helpBox .closeRow{text-align:right;margin-top:12px}
+.rollPanel { min-height: 0; min-width: 0; display: flex; flex-direction: column; padding: 12px 14px 10px; border-radius: 18px; background: #141416; border: 0.5px solid var(--studio-sep); color: var(--studio-label); }
+.rollHead { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; min-height: 36px; margin-bottom: 8px; }
+.rollHead b { color: #ffffff; font-size: var(--text-headline); font-weight: 600; letter-spacing: -0.01em; }
+.rollHead .sub { color: var(--studio-label-2); font-size: var(--text-footnote); }
+.bpmOrb { display: inline-flex; align-items: center; gap: 6px; margin-left: 2px; color: var(--studio-label-2); font-size: var(--text-caption-1); white-space: nowrap; }
+.bpmOrb i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.bpmOrb.hit i { animation: beatHit 0.28s ease-out; }
+@keyframes beatHit { 0% { transform: scale(1.6); background: #ffffff; } 100% { transform: scale(1); background: var(--accent); } }
+.phaseSeg { display: none; align-items: center; gap: 2px; padding: 2px; border-radius: 9px; background: rgba(118, 118, 128, 0.28); }
+.phaseSeg.show { display: inline-flex; }
+.phaseSeg button { position: relative; min-height: 32px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: #ffffff; font-size: var(--text-footnote); font-weight: 500; cursor: pointer; white-space: nowrap; }
+.phaseSeg button::before { content: ""; position: absolute; inset: -6px -3px; }
+.phaseSeg button.on { background: var(--segment-selected); color: var(--label); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+.phaseSeg button#phasePrep.on, .phaseSeg button#phaseBattle.on, #stageSeg button#stageEarly.on, #stageSeg button#stageLate.on { background: var(--segment-selected); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+.beatDots { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+.beatDots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(235, 235, 245, 0.22); transition: background var(--dur-fast) ease-out, transform var(--dur-fast) ease-out; }
+  .beatDots i.on { background: #ffffff; transform: scale(1.15); }
+  .rollHead .recStatus { color: var(--studio-label-2); max-width: 220px; }
+  .rollHead .recStatus:not(:empty) { padding: 3px 8px; border-radius: var(--radius-pill); background: var(--studio-fill); }
+  .rollHead .recLink { color: #64d2ff; }
 
-  @media (max-height:820px){
-    main.stage{padding:8px 14px 6px;gap:10px}
-    .arenaBody{padding:70px 8px 8px;grid-template-columns:124px minmax(0,1fr) 124px;gap:6px}
-    #captions{top:7px}
-    #capMain{font-size:clamp(17px,1.8vw,23px)}
-    #capSub{font-size:10.5px;margin-top:2px}
-    .ruleCard{display:none}
-    .rollPanel{padding:5px 7px 5px}
-    footer.picker{padding:5px 10px 6px;margin-bottom:7px}
-    .palette{max-height:90px}
-    .pick{min-height:41px}
-    .token{min-height:38px;max-height:62px}
-    .token .tEmoji{font-size:21px}
-    .tokenEmpty{min-height:38px;max-height:62px}
-  }
+.shareBar { display: flex; gap: 3px; min-height: 34px; flex: 0 0 auto; margin-bottom: 8px; border-radius: var(--radius-sm); overflow: hidden; }
+.shareSeg { min-width: 0; flex: 1; display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 7px; background: var(--studio-fill); color: #ffffff; overflow: hidden; white-space: nowrap; }
+.shareSeg i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, #ffffff); flex: 0 0 auto; }
+.shareSeg b { color: #ffffff; font-size: var(--text-caption-1); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.shareSeg span { color: var(--studio-label-2); font-size: var(--text-caption-2); flex: 0 0 auto; }
+.shareSeg.small b { display: none; }
+.shareSeg.tight span { display: none; }
+.shareBase { flex: 1; display: flex; align-items: center; padding: 5px 10px; border-radius: 7px; background: var(--studio-fill); color: var(--studio-label-2); font-size: var(--text-caption-1); }
+
+.trackArea { display: flex; flex: 1; min-height: 0; min-width: 0; gap: 8px; }
+.trackHeads { flex: 0 0 180px; width: 180px; display: flex; flex-direction: column; min-height: 0; gap: 4px; }
+.trackHeads .rulerSpacer { flex: 0 0 22px; height: 22px; }
+  .trackHead { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 2px 8px 2px 10px; border-radius: var(--radius-sm); background: var(--studio-fill); position: relative; overflow: hidden; }
+.trackHead::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--c, #ffffff); }
+.trackHead.off { opacity: 0.5; }
+  .trackHead .thTop { display: flex; align-items: center; gap: 5px; color: var(--studio-label-2); font-size: 9.5px; line-height: 1.15; letter-spacing: 0.2px; white-space: nowrap; }
+  .trackHead .thTop b { color: #ffffff; font-size: 10.5px; line-height: 1.15; font-weight: 600; letter-spacing: 0; }
+  .trackHead .thGain { margin-left: auto; color: var(--studio-label-2); font-size: 9.5px; line-height: 1.15; }
+  .trackHead .thProvider { color: #ffffff; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+  .trackHead .thMeta { color: var(--studio-label-2); font-size: 9.5px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.canvasWrap { flex: 1; min-width: 0; min-height: 0; border-radius: var(--radius-sm); overflow: hidden; background: rgba(0, 0, 0, 0.18); }
+#roll { display: block; width: 100%; height: 100%; touch-action: none; cursor: pointer; outline: none; }
+#roll.scrubbing { cursor: grabbing; }
+#roll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.specWrap { position: relative; flex: 0 0 40px; height: 40px; margin-top: 8px; border-radius: var(--radius-sm); overflow: hidden; background: var(--studio-fill); }
+#spectrum { display: block; width: 100%; height: 100%; }
+.specLabel { position: absolute; left: 8px; top: 4px; color: var(--studio-label-2); font-size: 9px; letter-spacing: 0.08em; pointer-events: none; }
+.rollFoot { flex: 0 0 auto; padding-top: 8px; color: var(--studio-label-2); font-size: 10px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rollFoot b { color: #ffffff; font-weight: 600; }
+
+#toast { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 8; max-width: 88%; padding: 8px 14px; border-radius: var(--radius-pill); background: rgba(28, 28, 30, 0.92); color: #ffffff; font-size: var(--text-footnote); opacity: 0; pointer-events: none; transition: opacity 0.2s ease-out; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#toast.show { opacity: 1; }
+
+/* ---------- Picker ---------- */
+footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; margin: 0 auto 14px; padding: 12px 16px; background: var(--bg-cell); border: 0.5px solid var(--separator); border-radius: var(--radius-lg); }
+.pickHead { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.pickHead > b { color: var(--label); font-size: var(--text-headline); font-weight: 600; letter-spacing: -0.01em; }
+.pickHead .hint { color: var(--label-2); font-size: var(--text-caption-1); white-space: nowrap; }
+.pickHead .hint b { color: var(--label); }
+.pickHead .grow { flex: 1; }
+#champSearch { min-height: 36px; width: 220px; max-width: 40vw; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: var(--fill-2); color: var(--label); font-size: var(--text-footnote); }
+#champSearch::placeholder { color: var(--placeholder); }
+#champSearch:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+#clearBtn { min-height: 36px; padding: 0 12px; font-size: var(--text-footnote); border-radius: var(--radius-sm); }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 11px; border: 0; border-radius: var(--radius-pill); background: var(--fill-2); color: var(--label); font-size: var(--text-caption-1); font-weight: 500; white-space: nowrap; cursor: pointer; }
+.chip:hover { background: var(--fill); }
+.chip.on { background: var(--accent-fill); color: #ffffff; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, #8e8e93); flex: 0 0 auto; }
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; max-height: 108px; overflow-y: auto; padding: 1px 2px 2px; scrollbar-width: thin; }
+.pick { position: relative; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 10px; border: 0.5px solid var(--separator); border-radius: var(--radius-md); background: var(--bg); color: var(--label); text-align: left; cursor: pointer; transition: border-color var(--dur-fast) ease-out, background var(--dur-fast) ease-out; overflow: hidden; }
+.pick:hover { border-color: var(--accent); background: var(--fill-2); }
+.pick.disabled, .pick.locked { opacity: 0.45; cursor: not-allowed; }
+.pick.locked { opacity: 0.5; }
+.pick .pEmoji { flex: 0 0 auto; font-size: 19px; line-height: 1; }
+.pick .pTxt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pick .pName { color: var(--label); font-size: var(--text-footnote); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick .pMusic { color: var(--label-2); font-size: var(--text-caption-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick .pCost { position: absolute; right: 7px; top: 4px; color: var(--label-2); font-size: var(--text-caption-2); font-weight: 600; }
+
+/* ---------- Help / overlay ---------- */
+.overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, 0.36); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.overlay.hidden { display: none; }
+.helpBox { width: min(760px, 94vw); max-height: 86vh; overflow: auto; padding: 24px; border-radius: var(--radius-lg); background: var(--bg-cell); color: var(--label); border: 0.5px solid var(--separator); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24); }
+.helpBox h2 { margin: 0 0 12px; color: var(--label); font-size: var(--text-title-2); line-height: 1.75rem; font-weight: 600; letter-spacing: -0.015em; }
+.helpBox h3 { margin: 20px 0 6px; color: var(--label); font-size: var(--text-headline); line-height: 1.375rem; font-weight: 600; }
+.helpBox p, .helpBox li { color: var(--label); font-size: var(--text-subhead); line-height: 1.55; }
+.helpBox ul { margin: 6px 0; padding-left: 20px; }
+.helpBox code { padding: 1px 5px; border-radius: 5px; background: var(--fill-2); color: var(--label); font-family: var(--font-mono); font-size: var(--text-footnote); }
+.helpBox .closeRow { margin-top: 16px; text-align: right; }
+
+/* ---------- Smaller widths ---------- */
+@media (max-width: 1280px) {
+  #sourcePill { display: none; }
+}
+@media (max-width: 1080px) {
+  .brand span { display: none; }
+  #bpmPill { display: none; }
+}
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  #app { height: auto; min-height: 100vh; }
+  .topbar { position: relative; padding: 10px 14px; }
+  .spacer { display: none; }
+  main.stage { display: block; padding: 12px 14px 8px; }
+  aside.left { display: grid; grid-template-columns: 1fr; margin-bottom: 12px; }
+  .traitsPanel { max-height: 220px; }
+  section.arena { min-height: 520px; }
+  .arenaBody { grid-template-columns: 110px minmax(0, 1fr) 110px; gap: 8px; padding: 6px 10px 12px; }
+  .trackHeads { flex-basis: 126px; width: 126px; }
+  .trackHead .thMeta { display: none; }
+  footer.picker { width: calc(100% - 28px); margin: 0 auto 12px; }
+  .palette { max-height: 150px; }
+  .recStatus { max-width: 160px; }
+  #captions { min-height: 62px; padding: 12px 12px 2px; }
+  #capMain { font-size: var(--text-title-3); line-height: 1.5rem; }
+}
+@media (max-width: 640px) {
+  .modeSwitch .mode { padding: 0 9px; font-size: var(--text-caption-1); }
+  .arenaBody { grid-template-columns: minmax(0, 1fr); }
+  .lineup { flex-direction: row; overflow-x: auto; }
+  .token, .tokenEmpty { flex: 0 0 118px; max-height: 60px; }
+  .rollPanel { min-height: 430px; }
+  #champSearch { width: 100%; max-width: none; }
+}
+@media (max-height: 760px) and (min-width: 901px) {
+  .palette { max-height: 76px; }
+  .pick { min-height: 44px; }
+  .brand span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .topbar { background: var(--bg-elevated); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --label-2: rgba(60, 60, 67, 0.8); --label-3: rgba(60, 60, 67, 0.7); --separator: rgba(60, 60, 67, 0.7); }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --label-2: rgba(235, 235, 245, 0.8); --label-3: rgba(235, 235, 245, 0.7); --separator: rgba(235, 235, 245, 0.5); }
+}
+
 </style>
 </head>
 <body>
 <div id="app">
   <header class="topbar">
     <div class="brand"><b>TFT <em>混音舞台</em></b><span>REMIX RUMBLE · FREE STAGE</span></div>
+    <div class="transport" id="transport" role="group" aria-label="播放器控制">
+      <button class="btn travel stop" id="stopBtn" title="停止播放并回到开头"><span class="ic-stop"></span><span>停止</span></button>
+      <button class="btn travel primary" id="playBtn" title="播放 / 暂停（空格）"><span class="ic-play"></span><span id="playLbl">播放</span></button>
+      <button class="btn travel record" id="recordBtn" title="录制当前循环段落并导出 WAV" aria-pressed="false"><span class="ic-rec"></span><span id="recLbl">录音</span></button>
+    </div>
     <div class="modeSwitch" id="modeSwitch"><button class="mode" id="modeS10">S10 强音争霸</button><button class="mode" id="modeS19">S19 棱彩音乐</button></div>
     <div class="pill" id="bpmPill">S10 · 90 BPM · Late 原速</div>
     <div class="pill cyan" id="sourcePill">Base + 29 分层</div>
     <div class="spacer"></div>
     <div class="stat">在阵<b id="boardTxt">0/10</b></div>
     <div class="stat">已激活音乐羁绊<b id="activeTxt">0</b></div>
-    <button class="btn small" id="soundBtn" title="开启声音">🔊 开启声音</button>
-    <button class="btn small" id="restartBtn" title="重新开始：清空舞台、从头播放 Base">↻ 重新开始</button>
-    <button class="iconbtn" id="pauseBtn" title="暂停 / 继续 (空格)">⏸</button>
-    <button class="iconbtn" id="helpBtn" title="玩法说明">?</button>
+    <button class="btn helpBtn" id="helpBtn" title="使用方法">使用说明</button>
   </header>
 
   <main class="stage">
     <aside class="left">
       <div class="panel traitsPanel">
-        <div class="sideHead"><b>🎵 羁绊</b><span>T主 C和 D鼓</span></div>
+        <div class="sideHead"><b>音乐羁绊</b><span>人数 / 占比</span></div>
         <div id="traitList"></div>
       </div>
       <div class="panel composerPanel" id="composerPanel">
-        <div class="cpHead"><b>🎼 作曲家 · 马尔扎哈</b><span id="instCount">0/5</span></div>
+<div class="cpHead"><b>作曲家 · 马尔扎哈</b><span id="instCount">0/5</span></div>
         <div class="instRow" id="instRow"></div>
         <div class="cpLine"><label title="官方：最强马尔扎哈累计造成 60,000 伤害，且集齐五件乐器后解锁纳什男爵"><input type="checkbox" id="damageChk">伤害 60,000 达标</label><button class="cpReset" id="composerReset" title="重置作曲家进度；若纳什男爵在阵上会一并下场">重置</button></div>
         <div class="cpState locked" id="composerState">集齐五件神秘乐器并满足伤害要求后解锁纳什男爵。</div>
-      </div>
-      <div class="panel ruleCard">
-        <b>规则</b><br>
-        没有任何激活音乐羁绊时播放 <b>Base 主题曲</b>；一旦有羁绊激活，Base 整体让位，只有被羁绊提供的层发声，未覆盖的层保持静音。<br>
-        每层由已激活且提供该层的羁绊中权重最高者出任（权重 = 人数 × 档位加成，档位越高占比越大）；<b>独奏 / 1 人档单个羁绊优先占一层</b>，高于其他乐队档位。<br>
-        S10：烬优先 Top；俄洛伊、娑娜优先 Drums。S19：一怪乐团解锁后战斗态使用专属 One Monster Band 层。
       </div>
     </aside>
 
@@ -301,17 +428,19 @@
         <div class="lineup left" id="lineupL"></div>
         <div class="rollPanel">
           <div class="rollHead">
-            <b>🎛 多轨音频台</b>
+<b>多轨音频台</b>
             <span class="sub" id="rollState">待机</span>
             <span class="bpmOrb" id="bpmOrb"><i></i><b id="bpmTxt">90 BPM</b></span>
             <div class="phaseSeg show" id="stageSeg" title="对局阶段：阶段 1–3（前期/Act1）与阶段 4+（后期/Act2）"><button id="stageEarly">阶段 1–3</button><button id="stageLate">阶段 4+</button></div>
             <div class="phaseSeg" id="phaseSeg" title="S19：备战（平稳版） / 战斗（能量版）"><button id="phasePrep">备战</button><button id="phaseBattle">战斗</button></div>
             <div class="beatDots" id="beatDots"><i></i><i></i><i></i><i></i></div>
+            <span class="recStatus" id="recStatus" aria-live="polite"></span>
+            <a class="recLink" id="recDownload" hidden download>下载 WAV</a>
           </div>
           <div id="shareBar" class="shareBar"></div>
           <div class="trackArea">
             <div class="trackHeads" id="trackHeads"></div>
-            <div class="canvasWrap"><canvas id="roll"></canvas></div>
+            <div class="canvasWrap"><canvas id="roll" tabindex="0" aria-label="时间线：拖动或点击选择播放位置，方向键前后跳转"></canvas></div>
           </div>
           <div class="specWrap"><canvas id="spectrum"></canvas><span class="specLabel">MASTER · SPECTRUM</span></div>
           <div class="rollFoot" id="rollFoot">—</div>
@@ -324,7 +453,7 @@
 
   <footer class="picker">
     <div class="pickHead">
-      <b>🎼 弈子库</b>
+      <b>弈子库</b>
       <span class="hint">点击加入舞台（可重复选择）· 当前 <b id="pickCount">0</b>/10</span>
       <span class="grow"></span>
       <input id="champSearch" type="search" placeholder="搜索弈子 / 羁绊…" autocomplete="off">
@@ -338,13 +467,15 @@
 <!-- help -->
 <div class="overlay hidden" id="help">
   <div class="helpBox" id="helpBox">
-    <h2>玩法说明（V3 舞台版）</h2>
-    <h3>界面怎么用</h3>
+    <h2>使用方法</h2>
+    <h3>播放与选位</h3>
     <ul>
+      <li><b>左上角播放器</b>：<b>停止</b>只停止播放并回到开头，不清空舞台；<b>播放</b>可开始 / 暂停 / 继续（空格键同效）；<b>录音</b>录制从当前位置开始的当前循环段落，再次点击或录满一个循环后自动生成 WAV 文件并显示「下载 WAV」。</li>
+      <li><b>时间线</b>：在中间波形区域点击或按住拖动，即可自由选择播放位置；聚焦时间线后可用 ← / → 跳 2 秒，Shift + ← / → 跳 10 秒。</li>
       <li>底部<b>弈子库</b>列出 S10 正式服 60 个可选弈子形态。点卡片即可加入舞台，可重复选择；<b>最多 10 个</b>（对应 S10 默认 10 人口上限）。</li>
       <li>选中的弈子以小令牌分列在音轨台两侧（左 5 右 5）；<b>点舞台上的弈子即可移除</b>；「清空舞台」全部移除。</li>
       <li>可用搜索框与音乐羁绊筛选（全部 / 15 个音乐羁绊）。</li>
-      <li>空格键暂停 / 继续；「?」可随时打开本说明。</li>
+      <li>界面不再显示规则卡；详细规则统一收在本「使用说明」中，可随时点右上角打开。</li>
     </ul>
     <h3>音乐规则（V6）</h3>
     <ul>
@@ -464,7 +595,7 @@
 
   let uidSeq = 0;
   const S = {
-    started:false, board:[], phase:'battle', stage:(D.defaultStage || 'late'), capMain:'', capSub:'', capUntilBeat:-1, capKey:'', lastBeatInt:-1,
+    started:false, board:[], phase:'battle', stage:(D.defaultStage || 'late'), scrubTime:null, scrubbing:false, capMain:'', capSub:'', capUntilBeat:-1, capKey:'', lastBeatInt:-1,
     inst:[false,false,false,false,false], damageDone:false,
     toastTimer:null, filter:'all', query:'',
     canvasW:0, canvasH:0, dpr:1
@@ -490,6 +621,8 @@
       this.specBytes = new Uint8Array(this.masterAnalyser.frequencyBinCount);
       this.specPeaks = new Float32Array(64);
       this.master.connect(this.masterAnalyser); this.masterAnalyser.connect(this.comp); this.comp.connect(this.ctx.destination);
+      this.recordDest = this.ctx.createMediaStreamDestination();
+      this.comp.connect(this.recordDest);
       for (const id of AUDIO_IDS) {
         const gain = this.ctx.createGain(); gain.gain.value = 0;
         const analyser = this.ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.75;
@@ -564,6 +697,38 @@
       if (this.ctx.state === 'suspended') this.ctx.resume();
       this.playing = true;
       this.startT = now + 0.12;
+      this.applyMix();
+    },
+
+    stop() {
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      for (const id of AUDIO_IDS) {
+        const node = this.nodes[id];
+        if (node.src) {
+          try {
+            node.gain.gain.cancelScheduledValues(now);
+            node.gain.gain.setTargetAtTime(0, now, 0.02);
+            const old = node.src; setTimeout(() => { try { old.stop(); } catch (e) {} }, 120);
+          } catch (e) {}
+        }
+        node.src = null; node.key = null; node.file = null; node.loading = false;
+      }
+      this.playing = false; this.startT = 0;
+    },
+
+    seek(t) {
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const max = Math.max(0, LOOP_END - LOOP_OFFSET);
+      t = Math.max(0, Math.min(max, Number(t) || 0));
+      this.startT = now - t;
+      for (const id of AUDIO_IDS) {
+        const node = this.nodes[id];
+        if (node.src) { const old = node.src; node.src = null; try { old.stop(); } catch (e) {} }
+        node.key = null; node.file = null; node.loading = false;
+      }
+      this.playing = true;
       this.applyMix();
     },
 
@@ -668,6 +833,126 @@
       this.ctx.resume(); return 'running';
     }
   };
+
+  /* ===================== 录音与 WAV 导出 ===================== */
+  let mediaRecorder = null, recChunks = [], recSession = 0, recTickTimer = null, recStopTimer = null;
+  let recStartMs = 0, recLimitSec = 0, recStatusText = '', lastRecURL = null, lastRecName = '';
+  const isRecording = () => !!(mediaRecorder && mediaRecorder.state === 'recording');
+  function fmtRecTime(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+  }
+  function encodeWav(audioBuffer) {
+    const numCh = audioBuffer.numberOfChannels, len = audioBuffer.length, sr = audioBuffer.sampleRate;
+    const bits = 16, blockAlign = numCh * bits / 8, byteRate = sr * blockAlign, dataSize = len * blockAlign;
+    const ab = new ArrayBuffer(44 + dataSize), dv = new DataView(ab);
+    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); };
+    writeStr(0, 'RIFF'); dv.setUint32(4, 36 + dataSize, true); writeStr(8, 'WAVE'); writeStr(12, 'fmt ');
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, numCh, true);
+    dv.setUint32(24, sr, true); dv.setUint32(28, byteRate, true); dv.setUint16(32, blockAlign, true); dv.setUint16(34, bits, true);
+    writeStr(36, 'data'); dv.setUint32(40, dataSize, true);
+    const chans = []; for (let c = 0; c < numCh; c++) chans.push(audioBuffer.getChannelData(c));
+    let off = 44;
+    for (let i = 0; i < len; i++) {
+      for (let c = 0; c < numCh; c++) {
+        const s = Math.max(-1, Math.min(1, chans[c][i]));
+        dv.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true); off += 2;
+      }
+    }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+  function setRecordStatus(msg) { recStatusText = msg || ''; updateTransportUi(); }
+  function updateTransportUi() {
+    const playBtn = $('playBtn'); if (!playBtn) return;
+    const running = !!(S.started && Audio.playing && Audio.ctx && Audio.ctx.state === 'running');
+    const paused = !!(S.started && Audio.playing && Audio.ctx && Audio.ctx.state === 'suspended');
+    $('playLbl').textContent = (!S.started || !Audio.playing) ? '播放' : (paused ? '继续' : '暂停');
+    playBtn.classList.toggle('is-playing', running);
+    playBtn.setAttribute('aria-label', $('playLbl').textContent);
+    const rec = isRecording();
+    $('recLbl').textContent = rec ? '结束' : '录音';
+    const rb = $('recordBtn'); rb.classList.toggle('recording', rec); rb.setAttribute('aria-pressed', String(rec));
+    const status = $('recStatus'); if (status) status.textContent = rec ? ('● 录音中 ' + fmtRecTime((performance.now() - recStartMs) / 1000) + ' / ' + fmtRecTime(recLimitSec)) : recStatusText;
+    const link = $('recDownload');
+    if (link) {
+      if (lastRecURL) { link.href = lastRecURL; link.download = lastRecName; link.hidden = false; }
+      else { link.hidden = true; link.removeAttribute('href'); }
+    }
+  }
+  function startRecording() {
+    if (isRecording()) return;
+    if (!Audio.ctx || !Audio.recordDest || !window.MediaRecorder) { setRecordStatus('当前浏览器不支持录音'); toast('当前浏览器不支持录音'); return; }
+    const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+    const mime = candidates.find(m => { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } }) || '';
+    let mr;
+    try { mr = new MediaRecorder(Audio.recordDest.stream, mime ? { mimeType: mime } : undefined); }
+    catch (e) { console.warn('MediaRecorder init failed', e); setRecordStatus('录音初始化失败'); toast('录音初始化失败：' + e.message); return; }
+    const session = ++recSession; recChunks = []; recStartMs = performance.now(); recLimitSec = D.loopSeconds; recStatusText = '';
+    const usedMime = mr.mimeType || mime || 'audio/webm';
+    mr.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
+    mr.onstop = async () => {
+      if (session !== recSession) return;
+      const blob = new Blob(recChunks, { type: usedMime });
+      recChunks = []; mediaRecorder = null;
+      await finalizeRecording(blob, usedMime);
+    };
+    mediaRecorder = mr;
+    try { mr.start(200); } catch (e) { console.warn('MediaRecorder start failed', e); mediaRecorder = null; setRecordStatus('录音启动失败'); toast('录音启动失败：' + e.message); return; }
+    recTickTimer = setInterval(updateTransportUi, 200);
+    recStopTimer = setTimeout(() => { if (isRecording()) stopRecording(); }, recLimitSec * 1000);
+    updateTransportUi();
+  }
+  function stopRecording() {
+    if (recStopTimer) { clearTimeout(recStopTimer); recStopTimer = null; }
+    if (recTickTimer) { clearInterval(recTickTimer); recTickTimer = null; }
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      try { mediaRecorder.stop(); } catch (e) { mediaRecorder = null; }
+    }
+    updateTransportUi();
+  }
+  async function finalizeRecording(blob, usedMime) {
+    if (!blob || !blob.size) { setRecordStatus('录音为空'); toast('录音为空，请重试'); return; }
+    let outBlob = blob, ext = usedMime.includes('mp4') ? 'm4a' : 'webm';
+    try {
+      const ab = await blob.arrayBuffer();
+      const buf = await Audio.ctx.decodeAudioData(ab.slice(0));
+      outBlob = encodeWav(buf); ext = 'wav';
+    } catch (e) { console.warn('录音转 WAV 失败，保留原始格式', e); }
+    const ts = new Date().toISOString().replace(/[-:]/g, '').replace(/\..*$/, '').replace('T', '-');
+    lastRecName = 'TFT-Mix-Studio_' + SET_KEY + '_' + ts + '.' + ext;
+    if (lastRecURL) { try { URL.revokeObjectURL(lastRecURL); } catch (e) {} }
+    lastRecURL = URL.createObjectURL(outBlob);
+    recStatusText = '已导出 ' + ext.toUpperCase() + ' · ' + (outBlob.size / 1048576).toFixed(1) + ' MB';
+    updateTransportUi();
+    // 自动下载；在自动化环境仅提供下载按钮，避免测试时写文件
+    if (!navigator.webdriver) {
+      const a = document.createElement('a'); a.href = lastRecURL; a.download = lastRecName; document.body.appendChild(a); a.click(); a.remove();
+    }
+    toast('录音已生成：' + lastRecName);
+  }
+  async function togglePlayback() {
+    if (!S.started) { await ensureStarted(); updateTransportUi(); return; }
+    if (!Audio.ctx) return;
+    if (!Audio.playing) { await Audio.start(); }
+    else if (Audio.ctx.state === 'suspended') { await Audio.ctx.resume(); }
+    else { await Audio.ctx.suspend(); }
+    updateTransportUi();
+    try { renderRollHead(); } catch (e) {}
+  }
+  function stopPlayback() {
+    if (isRecording()) stopRecording();
+    if (S.started) { Audio.stop(); }
+    updateTransportUi();
+    try { renderRollHead(); setStateCaption(); } catch (e) {}
+  }
+  async function toggleRecording() {
+    if (isRecording()) { stopRecording(); return; }
+    if (!S.started) await ensureStarted();
+    if (!Audio.playing) await Audio.start();
+    if (Audio.ctx && Audio.ctx.state === 'suspended') await Audio.ctx.resume();
+    updateTransportUi();
+    startRecording();
+  }
 
   function nowBeat() {
     if (Audio.playing && Audio.ctx && Audio.startT) {
@@ -1016,10 +1301,12 @@
   }
   function renderRollHead() {
     const mix = computeMix();
-    $('rollState').textContent = !S.started ? '点击任意位置开启声音' : ((S.board.length && mix.activeMusic.length) ? '实时混音中' : (Audio.playing ? 'Base 主题曲' : '待机'));
+    const ctxState = Audio.ctx ? Audio.ctx.state : '';
+    $('rollState').textContent = !S.started ? '点击任意位置开启声音'
+      : (!Audio.playing ? '已停止' : (ctxState === 'suspended' ? '已暂停' : ((S.board.length && mix.activeMusic.length) ? '实时混音中' : 'Base 主题曲')));
     const baseOn = mix.activeMusic.length === 0;
     const stageFoot = HAS_PHASE ? (S.stage === 'late' ? 'Act2 · 阶段4+' : 'Act1 · 阶段1–3') : (S.stage === 'late' ? 'Late · 阶段4+' : 'Early · 阶段1–3');
-    $('rollFoot').innerHTML = 'Top ← ' + (mix.top ? mix.top.trait.name : '未覆盖') + ' ｜ Chords ← ' + (mix.chords ? mix.chords.trait.name : '未覆盖') + ' ｜ ' + LAYERS[2].name + ' ← ' + (mix.drums ? mix.drums.trait.name : '未覆盖') + (baseOn ? ' ｜ <b>Base 主题曲播放中</b>' : ' ｜ <b>Base 已让位</b>') + (HAS_PHASE ? ' ｜ <b>' + (S.phase === 'prep' ? '备战版 · Prep' : '战斗版 · Battle') + '</b>' : '') + ' ｜ <b>' + stageFoot + '</b> ｜ ' + D.bpm + ' BPM · ' + (D.loopBars || 41) + ' 小节循环';
+    $('rollFoot').innerHTML = 'Top ← ' + (mix.top ? mix.top.trait.name : '未覆盖') + ' ｜ Chords ← ' + (mix.chords ? mix.chords.trait.name : '未覆盖') + ' ｜ ' + LAYERS[2].name + ' ← ' + (mix.drums ? mix.drums.trait.name : '未覆盖') + (baseOn ? ' ｜ <b>Base 主题曲播放中</b>' : ' ｜ <b>Base 已让位</b>') + (HAS_PHASE ? ' ｜ <b>' + (S.phase === 'prep' ? '备战版 · Prep' : '战斗版 · Battle') + '</b>' : '') + ' ｜ <b>' + stageFoot + '</b> ｜ ' + D.bpm + ' BPM · ' + (D.loopBars || 41) + ' 小节循环 ｜ 拖动时间线跳转';
     renderShareBar(); renderTrackHeads();
   }
   function renderPhaseUi() {
@@ -1140,7 +1427,8 @@
     const left = PAD_X, right = W - PAD_X, areaW = right - left;
     const rowH = (H - RULER_H) / 4;
     const loopSec = D.loopSeconds;
-    const pos = S.started ? ((((beat * BEAT) % loopSec) + loopSec) % loopSec) : 0;
+    const pos = (S.scrubTime !== null && S.scrubTime !== undefined) ? S.scrubTime
+      : (S.started ? ((((beat * BEAT) % loopSec) + loopSec) % loopSec) : 0);
     const progress = S.started ? pos / loopSec : 0;
     const xPlay = left + progress * areaW;
     const baseBar = Math.round(LOOP_OFFSET / D.barSeconds);
@@ -1203,13 +1491,13 @@
     const beatFrac = ((beat % 1) + 1) % 1;
     const pulse = 1 - beatFrac;
     ctx.save();
-    ctx.fillStyle = 'rgba(255,120,230,' + (0.26 * pulse).toFixed(3) + ')';
+    ctx.fillStyle = 'rgba(10,132,255,' + (0.20 * pulse).toFixed(3) + ')';
     roundRect(ctx, left, RULER_H + 2, areaW, H - RULER_H - 4, 8); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 2 + pulse * 0.8; ctx.shadowColor = '#ff5edb'; ctx.shadowBlur = 12 + pulse * 16;
+    ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 2 + pulse * 0.8; ctx.shadowColor = '#0a84ff'; ctx.shadowBlur = 6 + pulse * 8;
     ctx.beginPath(); ctx.moveTo(xPlay, 2); ctx.lineTo(xPlay, H - 2); ctx.stroke(); ctx.restore();
     ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(xPlay - 5, 2); ctx.lineTo(xPlay + 5, 2); ctx.lineTo(xPlay, 10); ctx.closePath(); ctx.fill();
     if (S.started) {
-      ctx.save(); ctx.strokeStyle = 'rgba(255,160,235,' + (0.55 * pulse).toFixed(3) + ')'; ctx.lineWidth = 1.5;
+      ctx.save(); ctx.strokeStyle = 'rgba(120,200,255,' + (0.55 * pulse).toFixed(3) + ')'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(xPlay, 8, 4 + beatFrac * 16, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     }
     if (S.started) {
@@ -1217,6 +1505,61 @@
       ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(xPlay - 4, 2, 8, H - 4);
     }
   }
+
+  /* ===================== 时间线拖动 / 自由选位 ===================== */
+  function canvasTimeFromEvent(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const left = PAD_X, right = Math.max(left + 1, S.canvasW - PAD_X);
+    const frac = Math.max(0, Math.min(1, (x - left) / (right - left)));
+    return frac * Math.max(0, LOOP_END - LOOP_OFFSET);
+  }
+  function currentLoopTime() {
+    const loopSec = Math.max(0.001, LOOP_END - LOOP_OFFSET);
+    const beat = nowBeat();
+    return S.started ? ((((beat * BEAT) % loopSec) + loopSec) % loopSec) : 0;
+  }
+  async function seekToTime(t) {
+    if (!S.started) await ensureStarted();
+    if (!Audio.ctx) return;
+    if (!Audio.playing) await Audio.start();
+    Audio.seek(t);
+    updateTransportUi();
+    try { setStateCaption(); } catch (e) {}
+  }
+  canvas.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    S.scrubbing = true;
+    S.scrubTime = canvasTimeFromEvent(e);
+    canvas.classList.add('scrubbing');
+    drawRoll();
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!S.scrubbing) return;
+    S.scrubTime = canvasTimeFromEvent(e);
+    drawRoll();
+  });
+  function endScrub(e) {
+    if (!S.scrubbing) return;
+    const t = S.scrubTime == null ? 0 : S.scrubTime;
+    S.scrubbing = false; S.scrubTime = null;
+    canvas.classList.remove('scrubbing');
+    try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    seekToTime(t);
+  }
+  canvas.addEventListener('pointerup', endScrub);
+  canvas.addEventListener('pointercancel', endScrub);
+  canvas.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const loopSec = Math.max(0.001, LOOP_END - LOOP_OFFSET);
+    const delta = e.shiftKey ? 10 : 2;
+    let t = currentLoopTime() + (e.key === 'ArrowRight' ? delta : -delta);
+    t = ((t % loopSec) + loopSec) % loopSec;
+    seekToTime(t);
+  });
 
   /* ===================== 主输出频谱 ===================== */
   const specCanvas = $('spectrum');
@@ -1255,11 +1598,11 @@
       const decay = v < Audio.specPeaks[i] ? 0.94 : 1;
       Audio.specPeaks[i] = Math.max(v, Audio.specPeaks[i] * decay);
       const x = i * (bw + gap), bh = Math.max(1, v * maxH);
-      const hue = 285 - (i / BARS) * 200;
-      ctx.fillStyle = 'hsla(' + hue.toFixed(0) + ',95%,65%,0.85)';
+      const hue = 205 - (i / BARS) * 35;
+      ctx.fillStyle = 'hsla(' + hue.toFixed(0) + ',88%,62%,0.9)';
       ctx.fillRect(x, H - 2 - bh, bw, bh);
       const ph = Audio.specPeaks[i] * maxH;
-      ctx.fillStyle = 'hsla(' + hue.toFixed(0) + ',100%,82%,0.85)';
+      ctx.fillStyle = 'hsla(' + hue.toFixed(0) + ',95%,80%,0.9)';
       ctx.fillRect(x, H - 2 - ph - 1, bw, 1.5);
     }
   }
@@ -1283,7 +1626,9 @@
 
   /* ===================== 绑定与初始化 ===================== */
   $('clearBtn').addEventListener('click', clearBoard);
-  $('restartBtn').addEventListener('click', restartAll);
+  $('stopBtn').addEventListener('click', stopPlayback);
+  $('playBtn').addEventListener('click', togglePlayback);
+  $('recordBtn').addEventListener('click', toggleRecording);
   $('damageChk').addEventListener('change', e => {
     if (!HAS_COMPOSER) return;
     const was = baronUnlocked();
@@ -1335,47 +1680,55 @@
   if (D.pageTitle) document.title = D.pageTitle;
   $('bpmTxt').textContent = D.bpm + ' BPM';
   $('champSearch').addEventListener('input', e => { S.query = e.target.value; renderPalette(); });
-  $('pauseBtn').addEventListener('click', () => { if (!S.started) return; const st = Audio.togglePause(); $('pauseBtn').textContent = st === 'paused' ? '▶' : '⏸'; });
   $('helpBtn').addEventListener('click', () => $('help').classList.remove('hidden'));
   $('helpClose').addEventListener('click', () => $('help').classList.add('hidden'));
   $('help').addEventListener('click', e => { if (e.target === $('help')) $('help').classList.add('hidden'); });
   document.addEventListener('keydown', e => {
-    if (e.code === 'Space') { e.preventDefault(); if (S.started) $('pauseBtn').click(); }
+    if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) togglePlayback(); }
     else if (e.key === 'Escape') $('help').classList.add('hidden');
   });
-  let audioStarting = false;
+  let startPromise = null;
   async function ensureStarted() {
-    if (S.started || audioStarting) return;
-    audioStarting = true;
-    try {
+    if (S.started) return;
+    if (startPromise) return startPromise;
+    startPromise = (async () => {
       await Audio.ensure();
       await Audio.start();
-      S.started = true; audioStarting = false;
-      $('soundBtn').style.display = 'none';
-      $('pauseBtn').textContent = '⏸';
+      S.started = true;
       recompute(); renderAll(); setStateCaption();
+      updateTransportUi();
       eventCaption('声音已开启：Base 主题曲响起', '从下方弈子库点选弈子；凑够门槛后对应层被替换，大羁绊升档提高占比', 8);
       resizeCanvas();
-    } catch (err) {
-      audioStarting = false;
+    })();
+    try { await startPromise; }
+    catch (err) {
       console.error(err);
       toast('音频初始化失败：' + err.message + '（请用桌面快捷方式或启动编曲台.bat 通过本地服务打开）');
     }
+    finally { startPromise = null; }
   }
-  $('soundBtn').addEventListener('click', ensureStarted);
-  document.addEventListener('pointerdown', ensureStarted, true);
-  document.addEventListener('keydown', ensureStarted, true);
+  document.addEventListener('pointerdown', e => {
+    if (e.target.closest('#transport, #helpBtn, #help, .modeSwitch')) return;
+    ensureStarted();
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' || e.key === 'Escape') return;
+    if (!$('help').classList.contains('hidden')) return;
+    ensureStarted();
+  }, true);
 
   if (SET_KEY === '19') {
     const brandSub = document.querySelector('.brand span'); if (brandSub) brandSub.textContent = 'PRISMATIC TOUR · S19 PREVIEW';
-    $('helpBox').innerHTML = '<h2>玩法说明（S19 预览版）</h2>' +
-      '<h3>界面与操作</h3><ul>' +
+    $('helpBox').innerHTML = '<h2>使用方法（S19 预览版）</h2>' +
+      '<h3>播放与选位</h3><ul>' +
       '<li>顶部 <b>S10 / S19</b> 按钮可随时切换棋组（切换会重新载入该棋组的音频与数据）。</li>' +
+      '<li><b>左上角播放器</b>：<b>停止</b>只停止播放并回到开头，不清空舞台；<b>播放</b>可开始 / 暂停 / 继续（空格键同效）；<b>录音</b>录制从当前位置开始的当前循环段落（一个循环后自动停止），再次点击可提前结束，随后生成 WAV 并显示「下载 WAV」。</li>' +
+      '<li><b>时间线</b>：在中间波形区域点击或按住拖动即可自由选择播放位置；聚焦时间线后可用 ← / → 跳 2 秒，Shift + ← / → 跳 10 秒。</li>' +
       '<li>音轨台标题旁的 <b>阶段 1–3 / 阶段 4+</b> 开关对应游戏进程：<b>阶段 1–3</b> 使用 Act1 音轨，<b>阶段 4+</b> 使用 Act2 音轨；同一个羁绊（如 K/DA）在两阶段是不同音频版本。</li>' +
       '<li>S19 还有 <b>备战 / 战斗</b> 开关：备战时使用较平静的 prep 分层，战斗时使用能量更高的 battle 分层（Baron 解锁后的战斗态使用 monsterband combat）。阶段、备战/战斗、档位三者会共同决定最终播放的音频文件；按拍点相位切换。</li>' +
       '<li>左栏 <b>作曲家 · 马尔扎哈</b> 面板：依次点击五件神秘乐器收集（五种稀有度各一件），并勾选“伤害 60,000 达标”。两项都满足后才解锁纳什男爵，届时在下方弈子库选择纳什男爵即可加入一怪乐团；未解锁时纳什男爵卡片锁定、不可加入。点“重置”会清空收集进度并让在阵的纳什男爵下场。</li>' +
       '<li>底部弈子库：S19 精选 <b>16 个音乐羁绊共 48 个弈子</b>（7 个多人音乐羁绊 + 9 个单独弈子羁绊）；点卡片加入舞台（可重复），最多 10 个；搜索 / 羁绊筛选 / 清空舞台。</li>' +
-      '<li>舞台两侧各 5 枚令牌，点击移除；空格暂停/继续；<b>↻ 重新开始</b>：清空舞台、节拍与播放头归零，从头播放 Base。</li>' +
+      '<li>舞台两侧各 5 枚令牌，点击移除；底部「清空舞台」清空所有弈子；K/DA 令牌右上角 ★ 可切换 1★/2★/3★。界面不再显示规则卡，详细规则统一收在本说明中。</li>' +
       '</ul><h3>S19 音乐规则</h3><ul>' +
       '<li>三层：Top 主旋律 / Chord 和声 / Bottom 低音·节奏；每层由已激活且提供该层的羁绊中权重最高者出任。<b>Base 主题曲只在没有任何激活音乐羁绊时播放</b>；有羁绊激活后 Base 整体让位，未覆盖的层保持静音（不再由 Base 垫底）。</li>' +
       '<li>多人门槛：高能流行 2/3/4/5、K/DA 3/5/7/10/13/15、心之钢 1/3/5/7、五杀摇滚 3/5/7、真实伤害 3/5、国风 2/3/4、电子舞曲 2。单独弈子羁绊（1 人档）：8比特（厄运小姐）、哥特（婕莉）、探戈（崔斯特）、迪斯科（努努和威朗普）、制作人（娑娜）、乡村音乐（阿利斯塔）、情绪摇滚（阿木木）、一怪乐团（纳什男爵）、合成电音（盖伦）；它们会优先占住自己提供的层。</li>' +
@@ -1400,11 +1753,12 @@
   recompute();
   renderAll();
   setStateCaption();
+  updateTransportUi();
   resizeCanvas();
   resizeSpectrum();
   requestAnimationFrame(() => { resizeCanvas(); resizeSpectrum(); requestAnimationFrame(frame); });
 
-  window.__stage = { S, Audio, computeMix, renderAll, addChampion, removeUnit, clearBoard, restartAll, setStage, setPhase, HAS_STAGE, HAS_PHASE, HAS_COMPOSER, collectInstrument, resetComposer, baronUnlocked, instCount, traitCounts, tierIndexOf, tierLabel, D, MAX_BOARD, drawRoll, nowBeat, SET_KEY };
+  window.__stage = { S, Audio, computeMix, renderAll, addChampion, removeUnit, clearBoard, restartAll, setStage, setPhase, togglePlayback, stopPlayback, toggleRecording, isRecording, seekToTime, updateTransportUi, HAS_STAGE, HAS_PHASE, HAS_COMPOSER, collectInstrument, resetComposer, baronUnlocked, instCount, traitCounts, tierIndexOf, tierLabel, D, MAX_BOARD, drawRoll, nowBeat, SET_KEY };
 })();
 </script>
 </body>
