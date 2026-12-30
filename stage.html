@@ -1487,23 +1487,11 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
       }
     }
 
-    // 播放头（带拍点脉冲）
-    const beatFrac = ((beat % 1) + 1) % 1;
-    const pulse = 1 - beatFrac;
+    // 播放头：只随播放位置移动，不随节拍闪烁（节拍闪烁仅保留 BPM 指示点与顶部拍点）
     ctx.save();
-    ctx.fillStyle = 'rgba(10,132,255,' + (0.20 * pulse).toFixed(3) + ')';
-    roundRect(ctx, left, RULER_H + 2, areaW, H - RULER_H - 4, 8); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 2 + pulse * 0.8; ctx.shadowColor = '#0a84ff'; ctx.shadowBlur = 6 + pulse * 8;
+    ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 2; ctx.shadowColor = '#0a84ff'; ctx.shadowBlur = 6;
     ctx.beginPath(); ctx.moveTo(xPlay, 2); ctx.lineTo(xPlay, H - 2); ctx.stroke(); ctx.restore();
     ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(xPlay - 5, 2); ctx.lineTo(xPlay + 5, 2); ctx.lineTo(xPlay, 10); ctx.closePath(); ctx.fill();
-    if (S.started) {
-      ctx.save(); ctx.strokeStyle = 'rgba(120,200,255,' + (0.55 * pulse).toFixed(3) + ')'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(xPlay, 8, 4 + beatFrac * 16, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-    }
-    if (S.started) {
-      const ph = (((beat % 4) + 4) % 4) / 4;
-      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(xPlay - 4, 2, 8, H - 4);
-    }
   }
 
   /* ===================== 时间线拖动 / 自由选位 ===================== */
