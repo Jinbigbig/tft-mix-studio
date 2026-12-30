@@ -123,6 +123,7 @@ screenshots/               开发过程截图
 
 - 重构前的 V5.4 页面备份为根目录 [`stage.v5.4-backup.html`](stage.v5.4-backup.html)；完整的数据/文档快照在 [`archive/v5.4/`](archive/v5.4/)。
 - 对应 Git 标签：`v5.4`（指向 V5.4 的提交）。V6 的修改单独提交在 `main`。
+- V6 提交：`a997506`，对应标签 `v6.0`；V5.4 与 V6.0 两个标签均已推送。
 
 ## 已知限制
 
