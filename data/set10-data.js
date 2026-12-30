@@ -1483,7 +1483,7 @@ window.SET10 = {
    "note": "阶段 4+；官方 Late Game 原速（@90）"
   }
  },
- "defaultStage": "late",
+ "defaultStage": "early",
  "hasStage": true,
  "uiTitle": "S10 · 90/94 BPM · Early / Late",
  "sourceLabel": "Base + Early/Late 两层"

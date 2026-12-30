@@ -595,7 +595,7 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
 
   let uidSeq = 0;
   const S = {
-    started:false, board:[], phase:'battle', stage:(D.defaultStage || 'late'), scrubTime:null, scrubbing:false, capMain:'', capSub:'', capUntilBeat:-1, capKey:'', lastBeatInt:-1,
+    started:false, board:[], phase:(D.defaultPhase || 'battle'), stage:(D.defaultStage || 'late'), scrubTime:null, scrubbing:false, capMain:'', capSub:'', capUntilBeat:-1, capKey:'', lastBeatInt:-1,
     inst:[false,false,false,false,false], damageDone:false,
     toastTimer:null, filter:'all', query:'',
     canvasW:0, canvasH:0, dpr:1
