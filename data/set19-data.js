@@ -26,7 +26,7 @@ window.SET19 = {
  "bigTraits": [
   "K/DA",
   "心之钢",
-  "五杀摇滚",
+  "五杀乐队",
   "真实伤害"
  ],
  "emoji": {
@@ -178,7 +178,7 @@ window.SET19 = {
    }
   },
   {
-   "name": "五杀摇滚",
+   "name": "五杀乐队",
    "id": "pentakill",
    "color": "#ff914d",
    "music": true,
@@ -304,7 +304,7 @@ window.SET19 = {
    }
   },
   {
-   "name": "8比特",
+   "name": "8比特音乐",
    "id": "8bit",
    "color": "#7fe3b0",
    "music": true,
@@ -420,7 +420,7 @@ window.SET19 = {
    }
   },
   {
-   "name": "制作人",
+   "name": "音乐总监",
    "id": "djsona",
    "color": "#6ff3ff",
    "music": true,
@@ -468,7 +468,7 @@ window.SET19 = {
    }
   },
   {
-   "name": "情绪摇滚",
+   "name": "EMO",
    "id": "emo",
    "color": "#b58cff",
    "music": true,
@@ -487,7 +487,7 @@ window.SET19 = {
    }
   },
   {
-   "name": "一怪乐团",
+   "name": "一只怪乐团",
    "id": "baron",
    "color": "#c084fc",
    "music": true,
@@ -509,7 +509,7 @@ window.SET19 = {
    "unlock": "composer"
   },
   {
-   "name": "合成电音",
+   "name": "合成器浪潮",
    "id": "garen",
    "color": "#ffd166",
    "music": true,
@@ -846,9 +846,9 @@ window.SET19 = {
    "name": "纳尔",
    "cost": 1,
    "traits": [
-    "五杀摇滚"
+    "五杀乐队"
    ],
-   "music": "五杀摇滚",
+   "music": "五杀乐队",
    "color": "#ff914d",
    "tag": "pentakill",
    "cover": "assets/covers/s19/TFT19_27.webp"
@@ -858,9 +858,9 @@ window.SET19 = {
    "name": "奥拉夫",
    "cost": 1,
    "traits": [
-    "五杀摇滚"
+    "五杀乐队"
    ],
-   "music": "五杀摇滚",
+   "music": "五杀乐队",
    "color": "#ff914d",
    "tag": "pentakill",
    "cover": "assets/covers/s19/TFT19_28.webp"
@@ -870,9 +870,9 @@ window.SET19 = {
    "name": "卡尔萨斯",
    "cost": 2,
    "traits": [
-    "五杀摇滚"
+    "五杀乐队"
    ],
-   "music": "五杀摇滚",
+   "music": "五杀乐队",
    "color": "#ff914d",
    "tag": "pentakill",
    "cover": "assets/covers/s19/TFT19_29.webp"
@@ -882,9 +882,9 @@ window.SET19 = {
    "name": "佛耶戈",
    "cost": 3,
    "traits": [
-    "五杀摇滚"
+    "五杀乐队"
    ],
-   "music": "五杀摇滚",
+   "music": "五杀乐队",
    "color": "#ff914d",
    "tag": "pentakill",
    "cover": "assets/covers/s19/TFT19_30.webp"
@@ -894,9 +894,9 @@ window.SET19 = {
    "name": "凯尔",
    "cost": 4,
    "traits": [
-    "五杀摇滚"
+    "五杀乐队"
    ],
-   "music": "五杀摇滚",
+   "music": "五杀乐队",
    "color": "#ff914d",
    "tag": "pentakill",
    "cover": "assets/covers/s19/TFT19_31.webp"
@@ -906,9 +906,9 @@ window.SET19 = {
    "name": "约里克",
    "cost": 4,
    "traits": [
-    "五杀摇滚"
+    "五杀乐队"
    ],
-   "music": "五杀摇滚",
+   "music": "五杀乐队",
    "color": "#ff914d",
    "tag": "pentakill",
    "cover": "assets/covers/s19/TFT19_32.webp"
@@ -918,9 +918,9 @@ window.SET19 = {
    "name": "莫德凯撒",
    "cost": 5,
    "traits": [
-    "五杀摇滚"
+    "五杀乐队"
    ],
-   "music": "五杀摇滚",
+   "music": "五杀乐队",
    "color": "#ff914d",
    "tag": "pentakill",
    "cover": "assets/covers/s19/TFT19_33.webp"
@@ -1002,9 +1002,9 @@ window.SET19 = {
    "name": "厄运小姐",
    "cost": 5,
    "traits": [
-    "8比特"
+    "8比特音乐"
    ],
-   "music": "8比特",
+   "music": "8比特音乐",
    "color": "#7fe3b0",
    "tag": "8bit",
    "cover": "assets/covers/s19/TFT19_40.webp"
@@ -1050,9 +1050,9 @@ window.SET19 = {
    "name": "娑娜",
    "cost": 7,
    "traits": [
-    "制作人"
+    "音乐总监"
    ],
-   "music": "制作人",
+   "music": "音乐总监",
    "color": "#6ff3ff",
    "tag": "djsona",
    "cover": "assets/covers/s19/TFT19_44.webp"
@@ -1074,9 +1074,9 @@ window.SET19 = {
    "name": "阿木木",
    "cost": 3,
    "traits": [
-    "情绪摇滚"
+    "EMO"
    ],
-   "music": "情绪摇滚",
+   "music": "EMO",
    "color": "#b58cff",
    "tag": "emo",
    "cover": "assets/covers/s19/TFT19_46.webp"
@@ -1086,9 +1086,9 @@ window.SET19 = {
    "name": "纳什男爵",
    "cost": 7,
    "traits": [
-    "一怪乐团"
+    "一只怪乐团"
    ],
-   "music": "一怪乐团",
+   "music": "一只怪乐团",
    "color": "#c084fc",
    "tag": "baron",
    "cover": "assets/covers/s19/TFT19_47.webp"
@@ -1098,9 +1098,9 @@ window.SET19 = {
    "name": "盖伦",
    "cost": 4,
    "traits": [
-    "合成电音"
+    "合成器浪潮"
    ],
-   "music": "合成电音",
+   "music": "合成器浪潮",
    "color": "#ffd166",
    "tag": "garen",
    "cover": "assets/covers/s19/TFT19_48.webp"
@@ -1113,7 +1113,7 @@ window.SET19 = {
   "instruments": 5,
   "damage": 60000,
   "unlockChampion": "TFT19_47",
-  "unlockTrait": "一怪乐团",
+  "unlockTrait": "一只怪乐团",
   "unlockNote": "收集全部五种神秘乐器，并让最强的马尔扎哈累计造成 60,000 伤害后解锁纳什男爵。"
  },
  "stages": {
