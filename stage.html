@@ -356,7 +356,7 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
 #champSearch::placeholder { color: var(--placeholder); }
 #champSearch:focus { outline: 2px solid var(--accent); outline-offset: 0; }
 #clearBtn { min-height: 36px; padding: 0 12px; font-size: var(--text-footnote); border-radius: var(--radius-sm); }
-.chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 8px; }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 11px; border: 0; border-radius: var(--radius-pill); background: var(--fill-2); color: var(--label); font-size: var(--text-caption-1); font-weight: 500; white-space: nowrap; cursor: pointer; }
 .chip:hover { background: var(--fill); }
@@ -432,6 +432,7 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
   #capMain { font-size: var(--text-title-3); line-height: 1.5rem; }
 }
 @media (max-width: 640px) {
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .modeSwitch .mode { padding: 0 9px; font-size: var(--text-caption-1); }
   .arenaBody { grid-template-columns: minmax(0, 1fr); }
   .lineup { display: flex; flex-direction: row; overflow-x: auto; justify-content: flex-start; align-items: stretch; padding-bottom: 2px; }
@@ -626,11 +627,13 @@ function styleCard(el, c) {
   if (c.cost === 7) el.classList.add('prismatic');
 }
 function shopCardHtml(c) {
-  const mc = TRAITS[c.music] ? TRAITS[c.music].color : '#b6a7d4';
+  const mts = (c.traits || []).filter(t => TRAITS[t] && TRAITS[t].music);
+  const mlabel = mts.length ? mts.join(' / ') : (c.music || '');
+  const mc = TRAITS[mts[0] || c.music] ? TRAITS[mts[0] || c.music].color : '#b6a7d4';
   return '<span class="scFallback" aria-hidden="true">' + musicIcon(c.music) + '</span>' +
     '<img class="scArt" src="' + (c.cover || '') + '" alt="" onerror="this.parentNode.classList.add(\'noArt\'); this.remove();">' +
     '<span class="scShade"></span>' +
-    '<span class="scTrait"><i style="--c:' + mc + '"></i>' + c.music + '</span>' +
+    '<span class="scTrait"><i style="--c:' + mc + '"></i>' + mlabel + '</span>' +
     '<span class="scBar"><span class="scName">' + c.name + '</span>' + (c.cost ? '<span class="scCost">' + c.cost + '</span>' : '') + '</span>';
 }
   const LAYERS = D.layersMeta || [
@@ -1294,7 +1297,8 @@ function shopCardHtml(c) {
       for (let k = 0; k < 5; k++) {
         const u = S.board[start + k];
         if (!u) { const e = document.createElement('div'); e.className = 'cardSlot'; e.textContent = '＋'; wrap.appendChild(e); continue; }
-        const active = isActive(u.music, traitCounts()[u.music] || 0);
+        const counts = traitCounts();
+        const active = (u.traits || [u.music]).some(tr => TRAITS[tr] && TRAITS[tr].music && isActive(tr, counts[tr] || 0));
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'shopCard sideCard' + (active ? '' : ' dim'); styleCard(b, u);
@@ -1332,7 +1336,7 @@ function shopCardHtml(c) {
   function renderPalette() {
     const q = S.query.trim().toLowerCase();
     const list = PALETTE_CHAMPS.filter(c => {
-      if (S.filter !== 'all' && c.music !== S.filter) return false;
+      if (S.filter !== 'all' && !(c.music === S.filter || (c.traits || []).includes(S.filter))) return false;
       if (!q) return true;
       return c.name.toLowerCase().includes(q) || c.traits.some(t => t.toLowerCase().includes(q)) || c.music.toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
     });
@@ -1950,20 +1954,20 @@ function shopCardHtml(c) {
       '<li>音轨台标题旁的 <b>阶段 1–3 / 阶段 4+</b> 开关对应游戏进程：<b>阶段 1–3</b> 使用 Act1 音轨，<b>阶段 4+</b> 使用 Act2 音轨；同一个羁绊（如 K/DA）在两阶段是不同音频版本。</li>' +
       '<li>S19 还有 <b>备战 / 战斗</b> 开关：备战时使用较平静的 prep 分层，战斗时使用能量更高的 battle 分层（纳什男爵战斗态使用 monsterband combat）。阶段、备战/战斗、档位三者会共同决定最终播放的音频文件；按拍点相位切换。</li>' +
       '<li>顶部 <b>「音乐羁绊 已激活/全部 ›」</b> 按钮和左侧抽屉标题都会显示已激活数量与全部音乐羁绊总数；抽屉只列出当前在阵弈子提供的羁绊。S19 作曲家界面已移除，结算条件默认全部满足：<b>纳什男爵开局即可在下方弈子库选择</b>，无需收集乐器或勾选伤害；战斗态仍使用 One Monster Band 专属层。</li>' +
-      '<li>底部弈子库：S19 精选 <b>16 个音乐羁绊共 48 个弈子</b>（7 个多人音乐羁绊 + 9 个单独弈子羁绊），全部为模拟器同款 <b>162:130 商店大卡</b>（上方 79% 原画、下方 21% 费用色名称条，另有音乐羁绊、名称与费用）；点卡片加入舞台（可重复），最多 10 个；搜索 / 羁绊筛选 / 清空舞台。</li>' +
-      '<li>封面来源：参照 MaomiTFT S19 模拟器卡面，全部 48 个 S19 弈子都接入了对应的原画（<code>assets/covers/s19/</code>，320×201，79% 画幅）；图片加载失败会自动回退 emoji。</li>' +
+      '<li>底部弈子库：S19 <b>24 个音乐羁绊共 90 个带音乐羁绊的弈子</b>（14 个多人/乐队羁绊 + 10 个单人/独奏羁绊），全部为模拟器同款 <b>162:130 商店大卡</b>（上方 79% 原画、下方 21% 费用色名称条，另有音乐羁绊、名称与费用）；点卡片加入舞台（可重复），最多 10 个；搜索 / 羁绊筛选 / 清空舞台。另有萨勒芬妮、玛尔扎哈、蒙多医生、洛 4 个没有音乐羁绊的弈子未纳入。</li>' +
+      '<li>封面来源：参照 MaomiTFT S19 模拟器卡面，全部 90 个带音乐羁绊的弈子都接入了对应的原画（<code>assets/covers/s19/</code>，320×201，79% 画幅）；图片加载失败会自动回退 emoji。</li>' +
       '<li>舞台两侧各 5 张单列竖排大卡，尺寸与下方弈子库一致：点击移除；底部「清空舞台」清空所有弈子；K/DA 卡片右上角 ★ 可切换 1★/2★/3★。7 费（纳什男爵、娑娜）使用棱彩彩虹边框与名称条。桌面宽屏下左侧羁绊面板收在顶部「音乐羁绊 已激活/全部 ›」抽屉，≤1280px 时直接排在音频台上方。</li>' +
       '</ul><h3>S19 音乐规则</h3><ul>' +
       '<li>三层：Top 主旋律 / Chord 和声 / Bottom 低音·节奏；每层由已激活且提供该层的羁绊中权重最高者出任。<b>Base 主题曲只在没有任何激活音乐羁绊时播放</b>；有羁绊激活后 Base 整体让位，未覆盖的层保持静音（不再由 Base 垫底）。</li>' +
-      '<li>多人门槛：高能流行 2/3/4/5、K/DA 3/5/7/10/13/15、心之钢 1/3/5/7、五杀乐队 3/5/7、真实伤害 3/5、国风 2/3/4、电子舞曲 2。单独弈子羁绊（1 人档）：8比特音乐（厄运小姐）、哥特（婕莉）、探戈（崔斯特）、迪斯科（努努和威朗普）、音乐总监（娑娜）、乡村音乐（阿利斯塔）、EMO（阿木木）、一只怪乐团（纳什男爵）、合成器浪潮（盖伦）；它们会优先占住自己提供的层。</li>' +
-      '<li><b>档位改变音轨（官方：羁绊升阶时音乐也升级）</b>：高能流行、K/DA、心之钢、五杀乐队、真实伤害、国风这些多档羁绊，会按当前档位选用官方 <b>Bronze / Silver / Gold</b> 音频版本（高能流行/真实伤害在 Act1 只有 Bronze/Gold，K/DA、心之钢、五杀乐队、国风有 Silver）。Act2 没有 Bronze 文件，所以阶段 4+ 的青铜档会使用 Silver 版本。单档/独奏羁绊（8比特音乐、哥特、探戈、迪斯科、音乐总监、乡村音乐、EMO、一只怪乐团、合成器浪潮、电子舞曲）保持 Gold 完整版，保证独奏音乐的完整度。</li>' +
+      '<li>多人门槛：高能流行 2/3/4/5、K/DA 3/5/7/10/13/15、心之钢 1/3/5/7、五杀乐队 3/5/7、真实伤害 3/5、国风 2/3/4、电子舞曲 2、摇滚恶魔 3/4/5/7、大触打击乐 2/3/4、离子火花 3/5/7/10、爵士乐 2/3/4、海之歌 3/5/7、R&B 1/2、古典乐 2/4/6。单独弈子羁绊（1 人档）：8比特音乐（厄运小姐）、哥特（泽丽）、探戈（崔斯特）、迪斯科（努努和威朗普）、音乐总监（娑娜）、乡村音乐（阿利斯塔）、EMO（阿木木）、一只怪乐团（纳什男爵）、合成器浪潮（盖伦）、马里亚奇（奈德丽）；它们会优先占住自己提供的层。</li>' +
+      '<li><b>档位改变音轨（官方：羁绊升阶时音乐也升级）</b>：高能流行、K/DA、心之钢、五杀乐队、真实伤害、国风、摇滚恶魔、大触打击乐、离子火花、爵士乐、海之歌、R&B、古典乐这些多档羁绊，会按当前档位选用官方 <b>Bronze / Silver / Gold</b> 音频版本（高能流行/真实伤害在 Act1 只有 Bronze/Gold，K/DA、心之钢、五杀乐队、国风等有 Silver）。Act2 没有 Bronze 文件，所以阶段 4+ 的青铜档会使用 Silver 版本。单档/独奏羁绊（8比特音乐、哥特、探戈、迪斯科、音乐总监、乡村音乐、EMO、一只怪乐团、合成器浪潮、马里亚奇、电子舞曲）保持 Gold 完整版，保证独奏音乐的完整度。</li>' +
       '<li><b>K/DA 按总星级计算</b>：点 K/DA 卡片右上角的 ★，可在 1★→2★→3★ 之间循环；K/DA 的羁绊档位按所有 K/DA 弈子的总星级求和（3/5/7/10/13/15…），不是按人数。总星级跨过门槛会同时改变档位与 Bronze/Silver/Gold 音轨版本。其他羁绊仍按弈子数量计算。</li>' +
       '<li><b>上阵不同人</b>：官方资源只有按羁绊、档位、阶段拆分的分轨，<b>没有按单个英雄命名的专属音频</b>；不同弈子通过激活不同音乐羁绊、增加人数/提升 K/DA 总星级来改变音乐。S19 的多人羁绊换人但人数/星级相同、档位相同，听到的音频版本相同；人数或星级跨档才会换音轨。</li>' +
       '<li><b>独奏 / 单个羁绊优先（官方口径）</b>：S10 官方专访明确说“较小或者单一羁绊，比如戏命师‘烬’上场时，始终会占据 3 层音乐中的一层”；S19 官方媒体采访（InvenGlobal，2026-11-15）说独奏艺人可以在既有伴奏之上加入 solo，或直接领奏，多个独奏单位同场时会轮换 solo。<b>所以一只怪乐团这类 1 人档单羁绊的优先级高于青铜/白银/黄金/棱彩乐队</b>。本页对所有 1 人档独奏羁绊加 <b>+1000 优先分</b>（远高于乐队的最高分），保证它们优先占层；官方没有公布具体数值倍率，这个分数是本页的确定性实现。</li>' +
       '<li>大羁绊（K/DA、心之钢、五杀乐队、真实伤害）按官方激活档位提高在音乐中的占比；本预览的权重/音量倍率与 S10 相同（权重 1.0/1.5/2.2/3.0，音量 1.00/1.10/1.20/1.32），精确配比官方未公开。</li>' +
       '<li>中间的四轨音频时间线显示真实分轨波形（离线峰值）+ 时间标尺 + 播放头 + 轨道头增益；顶部占比条展示所有已激活音乐羁绊的权重份额。</li>' +
       '</ul><h3>S19 预览限制</h3><ul>' +
-      '<li>只实装 16 个音乐羁绊 / 48 个精选弈子（其他 S19 音乐羁绊与 94 个完整弈子名单未实装）；纳什男爵默认解锁（作曲家条件视为全部满足），未实装其他弈子的解锁任务与费用/职业。单独弈子羁绊中：乡村音乐/EMO只提供和声层，一只怪乐团提供低音层（<b>战斗态</b>改用专属 <code>baron_monsterband_act1_combat_gold_a</code> / Act2 版；备战态用原版 bottom），合成器浪潮只提供主旋律层，其余层保持静音。</li>' +
+      '<li>已实装 24 个音乐羁绊 / 90 个带音乐羁绊的弈子（覆盖 S19 全部有音乐羁绊的弈子；萨勒芬妮、玛尔扎哈、蒙多医生、洛 4 个无音乐羁绊弈子，以及其他 11 个非音乐特质未纳入本音乐混音器）；纳什男爵默认解锁（作曲家条件视为全部满足），未实装其他弈子的解锁任务与费用/职业。单独弈子羁绊中：乡村音乐/EMO只提供和声层，一只怪乐团提供低音层（<b>战斗态</b>改用专属 <code>baron_monsterband_act1_combat_gold_a</code> / Act2 版；备战态用原版 bottom），合成器浪潮只提供主旋律层，其余层保持静音。</li>' +
       '<li>阶段与档位：<b>Act1 = 阶段 1–3，Act2 = 阶段 4+</b>。InvenGlobal 采访确认 S19 会随羁绊档位升级改变编曲，并区分备战/战斗；音频资源按 Act1/Act2 命名。公开资料未给出“Act1→Act2 正好在 4 阶段切换”的明确阈值，本页按用户指出的分界与资源结构模拟。全部变体统一使用 <b>94 BPM、前 23 小节（58.72s）循环</b>，这样不同档位/Act 的波形长度不同也能同步；不再使用早期版本的 33–80 小节窗口。</li>' +
       '<li>Base 在音源里只有 bottom 文件（没有 base chord/top）；按官方口径 Base 只在没有任何激活音乐羁绊时整首播放，不作为缺层填充。</li>' +
       '<li>已实装 S19：Act1/Act2 两阶段、备战/战斗两态、多档乐队的 Bronze/Silver/Gold 档位音轨、K/DA 总星级、纳什男爵默认解锁、一只怪乐团战斗态专属 One Monster Band 层。官方音源只有“原版 bottom”与“monsterband”两个版本，<b>没有按每件乐器拆分的 5 条音轨</b>，所以一只怪乐团是“默认可选 / 战斗态切换专属层”，不是逐件乐器叠加五层；未实装其他 D 牌/解锁等玩法。</li>' +

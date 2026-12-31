@@ -1,11 +1,12 @@
 /* Auto-generated S19 preview data: traits/champions from official Set 19 overview (TW, 2026-11-17); audio = Filarh/tft-remix-stems set19 act1/act2 bronze/silver/gold + baron monsterband */
+
 window.SET19 = {
  "set": "19",
  "title": "TFT 混音舞台 · S19 棱彩音乐盛典",
  "pageTitle": "TFT 混音舞台 · S19 棱彩音乐 | 自由编排",
  "uiTitle": "S19 · 94 BPM · Act1/Act2 · 多档音轨",
- "sourceLabel": "16 音乐羁绊 · Act1/Act2 · 3 档变体",
- "version": "S19 preview (official overview + xset act1/act2, bronze/silver/gold tiers, composer unlock / monsterband)",
+ "sourceLabel": "24 音乐羁绊 · Act1/Act2 · 3 档变体",
+ "version": "S19 full music roster (24 music traits / 90 music-bearing champions; Act1/Act2; bronze/silver/gold tiers; composer unlock / monsterband)",
  "bpm": 94,
  "barSeconds": 2.5531914893617023,
  "fullLoopBars": 80,
@@ -45,7 +46,15 @@ window.SET19 = {
   "alistar": "🐮",
   "emo": "🖤",
   "baron": "👹",
-  "garen": "⚙️"
+  "garen": "⚙️",
+  "demonvision": "🤘",
+  "illbeats": "🥁",
+  "ionicspark": "⚡",
+  "jazz": "🎷",
+  "mariachi": "🎺",
+  "oceansong": "🌊",
+  "rnb": "🎤",
+  "virtuoso": "🎻"
  },
  "layersMeta": [
   {
@@ -526,6 +535,268 @@ window.SET19 = {
      "prepId": "a_music_me_set19_garen_melody_act1_prep_gold_a"
     }
    }
+  },
+  {
+   "name": "摇滚恶魔",
+   "id": "demonvision",
+   "color": "#ff5c4d",
+   "music": true,
+   "breakpoints": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "styles": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_rock_top_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_rock_top_act1_prep_gold_a"
+    },
+    "chords": {
+     "id": "a_music_me_set19_rock_chord_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_rock_chord_act1_prep_gold_a"
+    },
+    "drums": {
+     "id": "a_music_me_set19_rock_bottom_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_rock_bottom_act1_prep_gold_a"
+    }
+   }
+  },
+  {
+   "name": "大触打击乐",
+   "id": "illbeats",
+   "color": "#ff9f43",
+   "music": true,
+   "breakpoints": [
+    2,
+    3,
+    4
+   ],
+   "styles": [
+    1,
+    3,
+    4
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_illbeats_top_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_illbeats_top_act1_prep_gold_a"
+    },
+    "chords": {
+     "id": "a_music_me_set19_illbeats_chord_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_illbeats_chord_act1_prep_gold_a"
+    },
+    "drums": {
+     "id": "a_music_me_set19_illbeats_bottom_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_illbeats_bottom_act1_prep_gold_a"
+    }
+   }
+  },
+  {
+   "name": "离子火花",
+   "id": "ionicspark",
+   "color": "#ffe066",
+   "music": true,
+   "breakpoints": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "styles": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_ionicspark_top_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_ionicspark_top_act1_prep_gold_a"
+    },
+    "chords": {
+     "id": "a_music_me_set19_ionicspark_chord_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_ionicspark_chord_act1_prep_gold_a"
+    },
+    "drums": {
+     "id": "a_music_me_set19_ionicspark_bottom_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_ionicspark_bottom_act1_prep_gold_a"
+    }
+   }
+  },
+  {
+   "name": "爵士乐",
+   "id": "jazz",
+   "color": "#b388ff",
+   "music": true,
+   "breakpoints": [
+    2,
+    3,
+    4
+   ],
+   "styles": [
+    1,
+    3,
+    4
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_jazz_top_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_jazz_top_act1_prep_gold_a"
+    },
+    "chords": {
+     "id": "a_music_me_set19_jazz_chord_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_jazz_chord_act1_prep_gold_a"
+    },
+    "drums": {
+     "id": "a_music_me_set19_jazz_bottom_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_jazz_bottom_act1_prep_gold_a"
+    }
+   }
+  },
+  {
+   "name": "马里亚奇",
+   "id": "mariachi",
+   "color": "#ffb347",
+   "music": true,
+   "breakpoints": [
+    1
+   ],
+   "styles": [
+    1
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_mariachi_top_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_mariachi_top_act1_prep_gold_a"
+    },
+    "chords": {
+     "id": "a_music_me_set19_mariachi_chord_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_mariachi_chord_act1_prep_gold_a"
+    },
+    "drums": {
+     "id": "a_music_me_set19_mariachi_bottom_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_mariachi_bottom_act1_prep_gold_a"
+    }
+   }
+  },
+  {
+   "name": "海之歌",
+   "id": "oceansong",
+   "color": "#3fd6e8",
+   "music": true,
+   "breakpoints": [
+    3,
+    5,
+    7
+   ],
+   "styles": [
+    1,
+    3,
+    4
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_oceansong_top_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_oceansong_top_act1_prep_gold_a"
+    },
+    "chords": {
+     "id": "a_music_me_set19_oceansong_chord_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_oceansong_chord_act1_prep_gold_a"
+    },
+    "drums": {
+     "id": "a_music_me_set19_oceansong_bottom_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_oceansong_bottom_act1_prep_gold_a"
+    }
+   }
+  },
+  {
+   "name": "R&B",
+   "id": "rnb",
+   "color": "#ff7aa8",
+   "music": true,
+   "breakpoints": [
+    1,
+    2
+   ],
+   "styles": [
+    1,
+    3
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_rnb_top_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_rnb_top_act1_prep_gold_a"
+    },
+    "chords": {
+     "id": "a_music_me_set19_rnb_chord_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_rnb_chord_act1_prep_gold_a"
+    },
+    "drums": {
+     "id": "a_music_me_set19_rnb_bottom_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_rnb_bottom_act1_prep_gold_a"
+    }
+   }
+  },
+  {
+   "name": "古典乐",
+   "id": "virtuoso",
+   "color": "#d9b96e",
+   "music": true,
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "styles": [
+    1,
+    3,
+    4
+   ],
+   "layers": {
+    "top": {
+     "id": "a_music_me_set19_classical_top_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_classical_top_act1_prep_gold_a"
+    },
+    "chords": {
+     "id": "a_music_me_set19_classical_chord_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_classical_chord_act1_prep_gold_a"
+    },
+    "drums": {
+     "id": "a_music_me_set19_classical_bottom_act1_battle_gold_a",
+     "gainDb": 0,
+     "prepId": "a_music_me_set19_classical_bottom_act1_prep_gold_a"
+    }
+   }
   }
  ],
  "champions": [
@@ -555,7 +826,7 @@ window.SET19 = {
   },
   {
    "id": "TFT19_03",
-   "name": "悟空",
+   "name": "孙悟空",
    "cost": 4,
    "traits": [
     "国风"
@@ -651,7 +922,7 @@ window.SET19 = {
   },
   {
    "id": "TFT19_11",
-   "name": "亚卢妮",
+   "name": "拉露恩",
    "cost": 4,
    "traits": [
     "心之钢"
@@ -831,7 +1102,7 @@ window.SET19 = {
   },
   {
    "id": "TFT19_26_kda",
-   "name": "阿卡丽",
+   "name": "阿卡丽 (K/DA)",
    "cost": 5,
    "traits": [
     "K/DA"
@@ -858,7 +1129,8 @@ window.SET19 = {
    "name": "奥拉夫",
    "cost": 1,
    "traits": [
-    "五杀乐队"
+    "五杀乐队",
+    "摇滚恶魔"
    ],
    "music": "五杀乐队",
    "color": "#ff914d",
@@ -987,7 +1259,7 @@ window.SET19 = {
   },
   {
    "id": "TFT19_39_td",
-   "name": "阿卡丽",
+   "name": "阿卡丽 (真实伤害)",
    "cost": 5,
    "traits": [
     "真实伤害"
@@ -1011,7 +1283,7 @@ window.SET19 = {
   },
   {
    "id": "TFT19_41",
-   "name": "婕莉",
+   "name": "泽丽",
    "cost": 5,
    "traits": [
     "哥特"
@@ -1104,6 +1376,510 @@ window.SET19 = {
    "color": "#ffd166",
    "tag": "garen",
    "cover": "assets/covers/s19/TFT19_48.webp"
+  },
+  {
+   "id": "TFT19_Elise",
+   "name": "伊莉丝",
+   "cost": 1,
+   "traits": [
+    "离子火花"
+   ],
+   "music": "离子火花",
+   "color": "#ffe066",
+   "tag": "ionicspark",
+   "cover": "assets/covers/s19/TFT19_Elise.webp"
+  },
+  {
+   "id": "TFT19_Zoe",
+   "name": "佐伊",
+   "cost": 1,
+   "traits": [
+    "海之歌"
+   ],
+   "music": "海之歌",
+   "color": "#3fd6e8",
+   "tag": "oceansong",
+   "cover": "assets/covers/s19/TFT19_Zoe.webp"
+  },
+  {
+   "id": "TFT19_Katarina",
+   "name": "卡特琳娜",
+   "cost": 1,
+   "traits": [
+    "古典乐"
+   ],
+   "music": "古典乐",
+   "color": "#d9b96e",
+   "tag": "virtuoso",
+   "cover": "assets/covers/s19/TFT19_Katarina.webp"
+  },
+  {
+   "id": "TFT19_Taric",
+   "name": "塔里克",
+   "cost": 1,
+   "traits": [
+    "海之歌"
+   ],
+   "music": "海之歌",
+   "color": "#3fd6e8",
+   "tag": "oceansong",
+   "cover": "assets/covers/s19/TFT19_Taric.webp"
+  },
+  {
+   "id": "TFT19_Yunara",
+   "name": "芸阿娜",
+   "cost": 1,
+   "traits": [
+    "离子火花"
+   ],
+   "music": "离子火花",
+   "color": "#ffe066",
+   "tag": "ionicspark",
+   "cover": "assets/covers/s19/TFT19_Yunara.webp"
+  },
+  {
+   "id": "TFT19_Varus",
+   "name": "韦鲁斯",
+   "cost": 1,
+   "traits": [
+    "摇滚恶魔"
+   ],
+   "music": "摇滚恶魔",
+   "color": "#ff5c4d",
+   "tag": "demonvision",
+   "cover": "assets/covers/s19/TFT19_Varus.webp"
+  },
+  {
+   "id": "TFT19_Illaoi",
+   "name": "俄洛伊",
+   "cost": 2,
+   "traits": [
+    "大触打击乐"
+   ],
+   "music": "大触打击乐",
+   "color": "#ff9f43",
+   "tag": "illbeats",
+   "cover": "assets/covers/s19/TFT19_Illaoi.webp"
+  },
+  {
+   "id": "TFT19_Nasus",
+   "name": "内瑟斯",
+   "cost": 2,
+   "traits": [
+    "古典乐"
+   ],
+   "music": "古典乐",
+   "color": "#d9b96e",
+   "tag": "virtuoso",
+   "cover": "assets/covers/s19/TFT19_Nasus.webp"
+  },
+  {
+   "id": "TFT19_Camille",
+   "name": "卡蜜尔",
+   "cost": 2,
+   "traits": [
+    "摇滚恶魔"
+   ],
+   "music": "摇滚恶魔",
+   "color": "#ff5c4d",
+   "tag": "demonvision",
+   "cover": "assets/covers/s19/TFT19_Camille.webp"
+  },
+  {
+   "id": "TFT19_Lucian",
+   "name": "卢锡安",
+   "cost": 2,
+   "traits": [
+    "爵士乐"
+   ],
+   "music": "爵士乐",
+   "color": "#b388ff",
+   "tag": "jazz",
+   "cover": "assets/covers/s19/TFT19_Lucian.webp"
+  },
+  {
+   "id": "TFT19_Annie",
+   "name": "安妮",
+   "cost": 2,
+   "traits": [
+    "离子火花"
+   ],
+   "music": "离子火花",
+   "color": "#ffe066",
+   "tag": "ionicspark",
+   "cover": "assets/covers/s19/TFT19_Annie.webp"
+  },
+  {
+   "id": "TFT19_Lux",
+   "name": "拉克丝",
+   "cost": 2,
+   "traits": [
+    "离子火花"
+   ],
+   "music": "离子火花",
+   "color": "#ffe066",
+   "tag": "ionicspark",
+   "cover": "assets/covers/s19/TFT19_Lux.webp"
+  },
+  {
+   "id": "TFT19_RenataGlasc",
+   "name": "烈娜塔·戈拉斯克",
+   "cost": 2,
+   "traits": [
+    "古典乐"
+   ],
+   "music": "古典乐",
+   "color": "#d9b96e",
+   "tag": "virtuoso",
+   "cover": "assets/covers/s19/TFT19_RenataGlasc.webp"
+  },
+  {
+   "id": "TFT19_Ashe",
+   "name": "艾希",
+   "cost": 2,
+   "traits": [
+    "海之歌"
+   ],
+   "music": "海之歌",
+   "color": "#3fd6e8",
+   "tag": "oceansong",
+   "cover": "assets/covers/s19/TFT19_Ashe.webp"
+  },
+  {
+   "id": "TFT19_Samira",
+   "name": "莎弥拉",
+   "cost": 2,
+   "traits": [
+    "古典乐"
+   ],
+   "music": "古典乐",
+   "color": "#d9b96e",
+   "tag": "virtuoso",
+   "cover": "assets/covers/s19/TFT19_Samira.webp"
+  },
+  {
+   "id": "TFT19_Renekton",
+   "name": "雷克顿",
+   "cost": 2,
+   "traits": [
+    "海之歌"
+   ],
+   "music": "海之歌",
+   "color": "#3fd6e8",
+   "tag": "oceansong",
+   "cover": "assets/covers/s19/TFT19_Renekton.webp"
+  },
+  {
+   "id": "TFT19_Galio",
+   "name": "加里奥",
+   "cost": 3,
+   "traits": [
+    "爵士乐"
+   ],
+   "music": "爵士乐",
+   "color": "#b388ff",
+   "tag": "jazz",
+   "cover": "assets/covers/s19/TFT19_Galio.webp"
+  },
+  {
+   "id": "TFT19_Bard",
+   "name": "巴德",
+   "cost": 3,
+   "traits": [
+    "爵士乐"
+   ],
+   "music": "爵士乐",
+   "color": "#b388ff",
+   "tag": "jazz",
+   "cover": "assets/covers/s19/TFT19_Bard.webp"
+  },
+  {
+   "id": "TFT19_Braum",
+   "name": "布隆",
+   "cost": 3,
+   "traits": [
+    "大触打击乐"
+   ],
+   "music": "大触打击乐",
+   "color": "#ff9f43",
+   "tag": "illbeats",
+   "cover": "assets/covers/s19/TFT19_Braum.webp"
+  },
+  {
+   "id": "TFT19_Draven",
+   "name": "德莱文",
+   "cost": 3,
+   "traits": [
+    "大触打击乐"
+   ],
+   "music": "大触打击乐",
+   "color": "#ff9f43",
+   "tag": "illbeats",
+   "cover": "assets/covers/s19/TFT19_Draven.webp"
+  },
+  {
+   "id": "TFT19_Tibbers",
+   "name": "提伯斯",
+   "cost": 3,
+   "traits": [
+    "离子火花"
+   ],
+   "music": "离子火花",
+   "color": "#ffe066",
+   "tag": "ionicspark",
+   "cover": "assets/covers/s19/TFT19_Tibbers.webp"
+  },
+  {
+   "id": "TFT19_Swain",
+   "name": "斯维因",
+   "cost": 3,
+   "traits": [
+    "摇滚恶魔"
+   ],
+   "music": "摇滚恶魔",
+   "color": "#ff5c4d",
+   "tag": "demonvision",
+   "cover": "assets/covers/s19/TFT19_Swain.webp"
+  },
+  {
+   "id": "TFT19_Briar",
+   "name": "贝蕾亚",
+   "cost": 3,
+   "traits": [
+    "离子火花"
+   ],
+   "music": "离子火花",
+   "color": "#ffe066",
+   "tag": "ionicspark",
+   "cover": "assets/covers/s19/TFT19_Briar.webp"
+  },
+  {
+   "id": "TFT19_Syndra",
+   "name": "辛德拉",
+   "cost": 3,
+   "traits": [
+    "海之歌"
+   ],
+   "music": "海之歌",
+   "color": "#3fd6e8",
+   "tag": "oceansong",
+   "cover": "assets/covers/s19/TFT19_Syndra.webp"
+  },
+  {
+   "id": "TFT19_Shyvana",
+   "name": "希瓦娜",
+   "cost": 4,
+   "traits": [
+    "离子火花"
+   ],
+   "music": "离子火花",
+   "color": "#ffe066",
+   "tag": "ionicspark",
+   "cover": "assets/covers/s19/TFT19_Shyvana.webp"
+  },
+  {
+   "id": "TFT19_Yuumi",
+   "name": "悠米",
+   "cost": 4,
+   "traits": [
+    "大触打击乐"
+   ],
+   "music": "大触打击乐",
+   "color": "#ff9f43",
+   "tag": "illbeats",
+   "cover": "assets/covers/s19/TFT19_Yuumi.webp"
+  },
+  {
+   "id": "TFT19_Zac",
+   "name": "扎克",
+   "cost": 4,
+   "traits": [
+    "海之歌"
+   ],
+   "music": "海之歌",
+   "color": "#3fd6e8",
+   "tag": "oceansong",
+   "cover": "assets/covers/s19/TFT19_Zac.webp"
+  },
+  {
+   "id": "TFT19_Graves",
+   "name": "格雷福斯",
+   "cost": 4,
+   "traits": [
+    "海之歌"
+   ],
+   "music": "海之歌",
+   "color": "#3fd6e8",
+   "tag": "oceansong",
+   "cover": "assets/covers/s19/TFT19_Graves.webp"
+  },
+  {
+   "id": "TFT19_Mel",
+   "name": "梅尔",
+   "cost": 4,
+   "traits": [
+    "R&B"
+   ],
+   "music": "R&B",
+   "color": "#ff7aa8",
+   "tag": "rnb",
+   "cover": "assets/covers/s19/TFT19_Mel.webp"
+  },
+  {
+   "id": "TFT19_Locke",
+   "name": "洛克",
+   "cost": 4,
+   "traits": [
+    "摇滚恶魔"
+   ],
+   "music": "摇滚恶魔",
+   "color": "#ff5c4d",
+   "tag": "demonvision",
+   "cover": "assets/covers/s19/TFT19_Locke.webp"
+  },
+  {
+   "id": "TFT19_Jhin",
+   "name": "烬",
+   "cost": 4,
+   "traits": [
+    "古典乐"
+   ],
+   "music": "古典乐",
+   "color": "#d9b96e",
+   "tag": "virtuoso",
+   "cover": "assets/covers/s19/TFT19_Jhin.webp"
+  },
+  {
+   "id": "TFT19_Vayne",
+   "name": "薇恩",
+   "cost": 4,
+   "traits": [
+    "摇滚恶魔"
+   ],
+   "music": "摇滚恶魔",
+   "color": "#ff5c4d",
+   "tag": "demonvision",
+   "cover": "assets/covers/s19/TFT19_Vayne.webp"
+  },
+  {
+   "id": "TFT19_Jinx",
+   "name": "金克丝",
+   "cost": 4,
+   "traits": [
+    "离子火花"
+   ],
+   "music": "离子火花",
+   "color": "#ffe066",
+   "tag": "ionicspark",
+   "cover": "assets/covers/s19/TFT19_Jinx.webp"
+  },
+  {
+   "id": "TFT19_Thresh",
+   "name": "锤石",
+   "cost": 4,
+   "traits": [
+    "古典乐"
+   ],
+   "music": "古典乐",
+   "color": "#d9b96e",
+   "tag": "virtuoso",
+   "cover": "assets/covers/s19/TFT19_Thresh.webp"
+  },
+  {
+   "id": "TFT19_Aurora",
+   "name": "阿萝拉",
+   "cost": 4,
+   "traits": [
+    "离子火花"
+   ],
+   "music": "离子火花",
+   "color": "#ffe066",
+   "tag": "ionicspark",
+   "cover": "assets/covers/s19/TFT19_Aurora.webp"
+  },
+  {
+   "id": "TFT19_Taliyah",
+   "name": "塔莉垭",
+   "cost": 5,
+   "traits": [
+    "海之歌"
+   ],
+   "music": "海之歌",
+   "color": "#3fd6e8",
+   "tag": "oceansong",
+   "cover": "assets/covers/s19/TFT19_Taliyah.webp"
+  },
+  {
+   "id": "TFT19_Nidalee",
+   "name": "奈德丽",
+   "cost": 5,
+   "traits": [
+    "马里亚奇"
+   ],
+   "music": "马里亚奇",
+   "color": "#ffb347",
+   "tag": "mariachi",
+   "cover": "assets/covers/s19/TFT19_Nidalee.webp"
+  },
+  {
+   "id": "TFT19_Vladimir",
+   "name": "弗拉基米尔",
+   "cost": 5,
+   "traits": [
+    "古典乐"
+   ],
+   "music": "古典乐",
+   "color": "#d9b96e",
+   "tag": "virtuoso",
+   "cover": "assets/covers/s19/TFT19_Vladimir.webp"
+  },
+  {
+   "id": "TFT19_Gwen",
+   "name": "格温",
+   "cost": 5,
+   "traits": [
+    "离子火花"
+   ],
+   "music": "离子火花",
+   "color": "#ffe066",
+   "tag": "ionicspark",
+   "cover": "assets/covers/s19/TFT19_Gwen.webp"
+  },
+  {
+   "id": "TFT19_Pyke",
+   "name": "派克",
+   "cost": 5,
+   "traits": [
+    "摇滚恶魔"
+   ],
+   "music": "摇滚恶魔",
+   "color": "#ff5c4d",
+   "tag": "demonvision",
+   "cover": "assets/covers/s19/TFT19_Pyke.webp"
+  },
+  {
+   "id": "TFT19_Rell",
+   "name": "芮尔",
+   "cost": 5,
+   "traits": [
+    "R&B"
+   ],
+   "music": "R&B",
+   "color": "#ff7aa8",
+   "tag": "rnb",
+   "cover": "assets/covers/s19/TFT19_Rell.webp"
+  },
+  {
+   "id": "TFT19_Smeech",
+   "name": "史密奇",
+   "cost": 7,
+   "traits": [
+    "爵士乐"
+   ],
+   "music": "爵士乐",
+   "color": "#b388ff",
+   "tag": "jazz",
+   "cover": "assets/covers/s19/TFT19_Smeech.webp"
   }
  ],
  "hasPrep": true,
