@@ -177,6 +177,7 @@ button { color: inherit; }
 .drawerBackdrop { display: none; }
 .sideMeta { display: inline-flex; align-items: center; gap: 8px; }
 .drawerClose { display: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--fill-2); color: var(--label); font-size: 20px; line-height: 1; cursor: pointer; align-items: center; justify-content: center; }
+.drawerClose svg { display: block; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .drawerClose:hover { background: var(--fill); }
 .spacer { flex: 1; min-width: 4px; }
 .helpBtn { min-height: 40px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--fill-2); color: var(--accent-text); font-size: var(--text-footnote); font-weight: 600; }
@@ -485,7 +486,7 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
   <main class="stage">
     <aside class="left">
       <div class="panel traitsPanel">
-        <div class="sideHead"><b>音乐羁绊</b><span class="sideMeta"><span id="traitSummary">已激活 0 / 共 0</span><button class="drawerClose" id="panelClose" type="button" aria-label="关闭面板">×</button></span></div>
+        <div class="sideHead"><b>音乐羁绊</b><span class="sideMeta"><span id="traitSummary">已激活 0 / 共 0</span><button class="drawerClose" id="panelClose" type="button" aria-label="关闭面板"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></span></div>
         <div id="traitList"></div>
       </div>
     </aside>
