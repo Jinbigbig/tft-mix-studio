@@ -125,7 +125,7 @@ button { color: inherit; }
 /* ---------- Toolbar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 30;
-  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 8px;
   min-height: 60px; padding: 8px 16px;
   background: var(--glass-bg);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -478,23 +478,17 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
     <div class="pill cyan" id="sourcePill">Base + 29 分层</div>
     <div class="spacer"></div>
     <div class="stat">在阵<b id="boardTxt">0/10</b></div>
-    <button class="stat panelBtn" id="panelBtn" type="button" title="打开 / 关闭音乐羁绊与作曲家面板" aria-expanded="false"><span>音乐羁绊</span><b id="activeTxt">0</b><span class="panelChevron" aria-hidden="true">›</span></button>
+    <button class="stat panelBtn" id="panelBtn" type="button" title="打开 / 关闭音乐羁绊面板（已激活 / 全部）" aria-expanded="false"><span>音乐羁绊</span><b id="activeTxt">0</b><span class="panelChevron" aria-hidden="true">›</span></button>
     <button class="btn helpBtn" id="helpBtn" title="使用方法">使用说明</button>
   </header>
   <div class="drawerBackdrop hidden" id="drawerBackdrop"></div>
 
   <main class="stage">
     <aside class="left">
-      <div class="drawerBar"><b>羁绊与作曲家</b><button class="drawerClose" id="panelClose" type="button" aria-label="关闭面板">×</button></div>
+      <div class="drawerBar"><b>音乐羁绊</b><button class="drawerClose" id="panelClose" type="button" aria-label="关闭面板">×</button></div>
       <div class="panel traitsPanel">
-        <div class="sideHead"><b>音乐羁绊</b><span>人数 / 占比</span></div>
+        <div class="sideHead"><b>音乐羁绊</b><span id="traitSummary">已激活 0 / 共 0</span></div>
         <div id="traitList"></div>
-      </div>
-      <div class="panel composerPanel" id="composerPanel">
-<div class="cpHead"><b>作曲家 · 马尔扎哈</b><span id="instCount">0/5</span></div>
-        <div class="instRow" id="instRow"></div>
-        <div class="cpLine"><label title="官方：最强马尔扎哈累计造成 60,000 伤害，且集齐五件乐器后解锁纳什男爵"><input type="checkbox" id="damageChk">伤害 60,000 达标</label><button class="cpReset" id="composerReset" title="重置作曲家进度；若纳什男爵在阵上会一并下场">重置</button></div>
-        <div class="cpState locked" id="composerState">集齐五件神秘乐器并满足伤害要求后解锁纳什男爵。</div>
       </div>
     </aside>
 
@@ -579,7 +573,7 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
       <li>底部<b>弈子库</b>列出 S10 正式服 60 个可选弈子形态，全部为模拟器同款 <b>162:130 商店大卡</b>（上方 79% 原画、下方 21% 费用色名称条，另有音乐羁绊、名称与费用）。点卡片即可加入舞台，可重复选择；<b>最多 10 个</b>（对应 S10 默认 10 人口上限）。</li>
       <li>选中的弈子以同样的 162:130 大卡分列在音轨台两侧：<b>每侧 5 张单列竖排</b>，尺寸与下方弈子库一致；页面高度不足时纵向滚动。<b>点舞台上的大卡即可移除</b>；「清空舞台」全部移除。</li>
       <li><b>封面与回退</b>：S10 封面来自 CommunityDragon 13.24 的 TFT 原画（<code>assets/covers/s10/</code>，320×201，每个弈子一张）；加载失败会自动回退为音乐 emoji。S19 同理，封面来自 MaomiTFT 的 S19 原画。卡面为上方 79% 原画 + 下方 21% 名称条；1–5 费边框/名称条取自 MaomiTFT 模拟器实测颜色，7 费使用棱彩彩虹边框与名称条。</li>
-      <li><b>羁绊面板</b>：桌面宽屏下点击顶部 <b>「音乐羁绊 N ›」</b> 按钮打开左侧抽屉；S19 的抽屉内还包含作曲家 · 马尔扎哈面板。点 ×、遮罩或按 Esc 关闭；≤1280px 时面板直接排在音频台上方。</li>
+      <li><b>羁绊面板</b>：桌面宽屏下点击顶部 <b>「音乐羁绊 已激活/全部 ›」</b> 按钮打开左侧抽屉；按钮和抽屉标题都会显示已激活数量与全部音乐羁绊总数。点 ×、遮罩或按 Esc 关闭；≤1280px 时面板直接排在音频台上方。S19 作曲家面板已移除，结算条件默认全部满足。</li>
       <li>可用搜索框与音乐羁绊筛选（全部 / 15 个音乐羁绊）。</li>
       <li>界面不再显示规则卡；详细规则统一收在本「使用说明」中，可随时点右上角打开。</li>
     </ul>
@@ -666,12 +660,12 @@ function shopCardHtml(c) {
   const countUnit = (name, cnt) => cnt + ((SET_KEY === '19' && name === 'K/DA') ? '★' : '人');
   // S19 同时有备战（prep，较平静）与战斗（battle，能量版）两套分层；S10 没有独立 prep/battle 分轨，不启用切换。
   const HAS_PHASE = SET_KEY === '19' && !!D.hasPrep;
-  // 作曲家：马尔扎哈集齐五件神秘乐器并满足 60,000 伤害后解锁纳什男爵；一怪乐团战斗态改用专属 One Monster Band 层。
+  // S19：作曲家面板不再显示，结算条件默认全部满足；纳什男爵开局即可选，一怪乐团战斗态仍使用专属 One Monster Band 层。
   const HAS_COMPOSER = SET_KEY === '19' && !!D.composer;
   const HAS_STAGE = !!D.stages;
   const SOLO_PRIORITY = 1000;
   function instCount() { return S.inst.filter(Boolean).length; }
-  function baronUnlocked() { return HAS_COMPOSER && instCount() >= (D.composer.instruments || 5) && !!S.damageDone; }
+  function baronUnlocked() { return HAS_COMPOSER; }
   function stageCfg(id) { return (D.stages && D.stages[id]) ? D.stages[id] : null; }
   function applyStageConfig(stage) {
     const cfg = stageCfg(stage); if (!cfg) return;
@@ -718,7 +712,7 @@ function shopCardHtml(c) {
   let uidSeq = 0;
   const S = {
     started:false, board:[], phase:(D.defaultPhase || 'battle'), stage:(D.defaultStage || 'late'), scrubTime:null, scrubbing:false, capMain:'', capSub:'', capUntilBeat:-1, capKey:'', lastBeatInt:-1,
-    inst:[false,false,false,false,false], damageDone:false,
+    inst:[true,true,true,true,true], damageDone:true,
     mixer:{ vol:{top:1, chords:1, drums:1, base:1}, mute:{}, solo:{}, master:1 },
     toastTimer:null, filter:'all', query:'', paletteKey:'',
     canvasW:0, canvasH:0, dpr:1
@@ -1267,7 +1261,10 @@ function shopCardHtml(c) {
   /* ===================== 渲染 ===================== */
   function renderTop() {
     $('boardTxt').textContent = S.board.length + '/' + MAX_BOARD;
-    $('activeTxt').textContent = computeMix().activeMusic.length;
+    const activeCount = computeMix().activeMusic.length;
+    $('activeTxt').textContent = activeCount + '/' + MUSIC.length;
+    const summary = $('traitSummary');
+    if (summary) summary.textContent = '已激活 ' + activeCount + ' / 共 ' + MUSIC.length;
     $('pickCount').textContent = S.board.length;
     $('clearBtn').disabled = !S.board.length;
   }
@@ -1850,13 +1847,6 @@ function shopCardHtml(c) {
   $('stopBtn').addEventListener('click', stopPlayback);
   $('playBtn').addEventListener('click', togglePlayback);
   $('recordBtn').addEventListener('click', toggleRecording);
-  $('damageChk').addEventListener('change', e => {
-    if (!HAS_COMPOSER) return;
-    const was = baronUnlocked();
-    S.damageDone = !!e.target.checked;
-    syncComposerUnlock(was);
-  });
-  $('composerReset').addEventListener('click', resetComposer);
   function setStage(stage) {
     if (!HAS_STAGE || !stageCfg(stage) || S.stage === stage) return;
     const timingChanged = (SET_KEY === '10');   // S10 Early/Late 的 BPM 与循环窗口不同；S19 Act1/Act2 共用 94 BPM / 23 小节窗口
@@ -1959,11 +1949,11 @@ function shopCardHtml(c) {
       '<li><b>时间线</b>：在中间波形区域点击或按住拖动即可自由选择播放位置；聚焦时间线后可用 ← / → 跳 2 秒，Shift + ← / → 跳 10 秒。</li>' +
       '<li><b>调音台</b>：Top / Chords / Drums / Base 四条通道各有 <b>M</b>（静音）、<b>S</b>（独奏）、推子（0–150%，默认 0 dB）和实时电平表；右侧 MASTER 为总音量，<b>复位</b>会清除静音/独奏并把所有推子归零。独奏任意通道后只有被独奏且未静音的通道发声；Base 让位时该通道变暗。推子只微调当前算法给出的音量，不会改变羁绊占层与占比。</li>' +
       '<li>音轨台标题旁的 <b>阶段 1–3 / 阶段 4+</b> 开关对应游戏进程：<b>阶段 1–3</b> 使用 Act1 音轨，<b>阶段 4+</b> 使用 Act2 音轨；同一个羁绊（如 K/DA）在两阶段是不同音频版本。</li>' +
-      '<li>S19 还有 <b>备战 / 战斗</b> 开关：备战时使用较平静的 prep 分层，战斗时使用能量更高的 battle 分层（Baron 解锁后的战斗态使用 monsterband combat）。阶段、备战/战斗、档位三者会共同决定最终播放的音频文件；按拍点相位切换。</li>' +
-      '<li>顶部 <b>「音乐羁绊 N ›」</b> 按钮打开的左侧抽屉内含 <b>作曲家 · 马尔扎哈</b> 面板：依次点击五件神秘乐器收集（五种稀有度各一件），并勾选“伤害 60,000 达标”。两项都满足后才解锁纳什男爵，届时在下方弈子库选择纳什男爵即可加入一怪乐团；未解锁时纳什男爵卡片锁定、不可加入。点“重置”会清空收集进度并让在阵的纳什男爵下场。</li>' +
+      '<li>S19 还有 <b>备战 / 战斗</b> 开关：备战时使用较平静的 prep 分层，战斗时使用能量更高的 battle 分层（纳什男爵战斗态使用 monsterband combat）。阶段、备战/战斗、档位三者会共同决定最终播放的音频文件；按拍点相位切换。</li>' +
+      '<li>顶部 <b>「音乐羁绊 已激活/全部 ›」</b> 按钮和左侧抽屉标题都会显示已激活数量与全部音乐羁绊总数；抽屉只列出当前在阵弈子提供的羁绊。S19 作曲家界面已移除，结算条件默认全部满足：<b>纳什男爵开局即可在下方弈子库选择</b>，无需收集乐器或勾选伤害；战斗态仍使用 One Monster Band 专属层。</li>' +
       '<li>底部弈子库：S19 精选 <b>16 个音乐羁绊共 48 个弈子</b>（7 个多人音乐羁绊 + 9 个单独弈子羁绊），全部为模拟器同款 <b>162:130 商店大卡</b>（上方 79% 原画、下方 21% 费用色名称条，另有音乐羁绊、名称与费用）；点卡片加入舞台（可重复），最多 10 个；搜索 / 羁绊筛选 / 清空舞台。</li>' +
       '<li>封面来源：参照 MaomiTFT S19 模拟器卡面，全部 48 个 S19 弈子都接入了对应的原画（<code>assets/covers/s19/</code>，320×201，79% 画幅）；图片加载失败会自动回退 emoji。</li>' +
-      '<li>舞台两侧各 5 张单列竖排大卡，尺寸与下方弈子库一致：点击移除；底部「清空舞台」清空所有弈子；K/DA 卡片右上角 ★ 可切换 1★/2★/3★。7 费（纳什男爵、娑娜）使用棱彩彩虹边框与名称条。桌面宽屏下左侧羁绊/作曲家面板收在顶部「音乐羁绊 N ›」抽屉，≤1280px 时直接排在音频台上方。</li>' +
+      '<li>舞台两侧各 5 张单列竖排大卡，尺寸与下方弈子库一致：点击移除；底部「清空舞台」清空所有弈子；K/DA 卡片右上角 ★ 可切换 1★/2★/3★。7 费（纳什男爵、娑娜）使用棱彩彩虹边框与名称条。桌面宽屏下左侧羁绊面板收在顶部「音乐羁绊 已激活/全部 ›」抽屉，≤1280px 时直接排在音频台上方。</li>' +
       '</ul><h3>S19 音乐规则</h3><ul>' +
       '<li>三层：Top 主旋律 / Chord 和声 / Bottom 低音·节奏；每层由已激活且提供该层的羁绊中权重最高者出任。<b>Base 主题曲只在没有任何激活音乐羁绊时播放</b>；有羁绊激活后 Base 整体让位，未覆盖的层保持静音（不再由 Base 垫底）。</li>' +
       '<li>多人门槛：高能流行 2/3/4/5、K/DA 3/5/7/10/13/15、心之钢 1/3/5/7、五杀摇滚 3/5/7、真实伤害 3/5、国风 2/3/4、电子舞曲 2。单独弈子羁绊（1 人档）：8比特（厄运小姐）、哥特（婕莉）、探戈（崔斯特）、迪斯科（努努和威朗普）、制作人（娑娜）、乡村音乐（阿利斯塔）、情绪摇滚（阿木木）、一怪乐团（纳什男爵）、合成电音（盖伦）；它们会优先占住自己提供的层。</li>' +
@@ -1974,10 +1964,10 @@ function shopCardHtml(c) {
       '<li>大羁绊（K/DA、心之钢、五杀摇滚、真实伤害）按官方激活档位提高在音乐中的占比；本预览的权重/音量倍率与 S10 相同（权重 1.0/1.5/2.2/3.0，音量 1.00/1.10/1.20/1.32），精确配比官方未公开。</li>' +
       '<li>中间的四轨音频时间线显示真实分轨波形（离线峰值）+ 时间标尺 + 播放头 + 轨道头增益；顶部占比条展示所有已激活音乐羁绊的权重份额。</li>' +
       '</ul><h3>S19 预览限制</h3><ul>' +
-      '<li>只实装 16 个音乐羁绊 / 48 个精选弈子（其他 S19 音乐羁绊与 94 个完整弈子名单未实装）；除作曲家 → 纳什男爵外，未实装其他弈子的解锁任务与费用/职业。单独弈子羁绊中：乡村音乐/情绪摇滚只提供和声层，一怪乐团提供低音层（解锁后<b>战斗态</b>改用专属 <code>baron_monsterband_act1_combat_gold_a</code> / Act2 版；备战态用原版 bottom），合成电音只提供主旋律层，其余层保持静音。</li>' +
+      '<li>只实装 16 个音乐羁绊 / 48 个精选弈子（其他 S19 音乐羁绊与 94 个完整弈子名单未实装）；纳什男爵默认解锁（作曲家条件视为全部满足），未实装其他弈子的解锁任务与费用/职业。单独弈子羁绊中：乡村音乐/情绪摇滚只提供和声层，一怪乐团提供低音层（<b>战斗态</b>改用专属 <code>baron_monsterband_act1_combat_gold_a</code> / Act2 版；备战态用原版 bottom），合成电音只提供主旋律层，其余层保持静音。</li>' +
       '<li>阶段与档位：<b>Act1 = 阶段 1–3，Act2 = 阶段 4+</b>。InvenGlobal 采访确认 S19 会随羁绊档位升级改变编曲，并区分备战/战斗；音频资源按 Act1/Act2 命名。公开资料未给出“Act1→Act2 正好在 4 阶段切换”的明确阈值，本页按用户指出的分界与资源结构模拟。全部变体统一使用 <b>94 BPM、前 23 小节（58.72s）循环</b>，这样不同档位/Act 的波形长度不同也能同步；不再使用早期版本的 33–80 小节窗口。</li>' +
       '<li>Base 在音源里只有 bottom 文件（没有 base chord/top）；按官方口径 Base 只在没有任何激活音乐羁绊时整首播放，不作为缺层填充。</li>' +
-      '<li>已实装 S19：Act1/Act2 两阶段、备战/战斗两态、多档乐队的 Bronze/Silver/Gold 档位音轨、K/DA 总星级、作曲家 → 纳什男爵解锁、一怪乐团战斗态专属 One Monster Band 层。官方音源只有“原版 bottom”与“monsterband”两个版本，<b>没有按每件乐器拆分的 5 条音轨</b>，所以一怪乐团是“集齐前锁定 / 集齐后战斗态切换专属层”，不是逐件乐器叠加五层；未实装其他 D 牌/解锁等玩法。</li>' +
+      '<li>已实装 S19：Act1/Act2 两阶段、备战/战斗两态、多档乐队的 Bronze/Silver/Gold 档位音轨、K/DA 总星级、纳什男爵默认解锁、一怪乐团战斗态专属 One Monster Band 层。官方音源只有“原版 bottom”与“monsterband”两个版本，<b>没有按每件乐器拆分的 5 条音轨</b>，所以一怪乐团是“默认可选 / 战斗态切换专属层”，不是逐件乐器叠加五层；未实装其他 D 牌/解锁等玩法。</li>' +
       '<li>音源：Filarh/tft-remix-stems 的 set19 Act1/Act2 × Bronze/Silver/Gold 分层 + baron monsterband combat（本页用到 260 条）；羁绊/弈子名单来自官方 S19 概览（2026-11-17），非商用粉丝资源。</li>' +
       '</ul><div class="closeRow"><button class="btn primary" id="helpClose2">知道了</button></div>';
     $('helpClose2').addEventListener('click', () => $('help').classList.add('hidden'));
