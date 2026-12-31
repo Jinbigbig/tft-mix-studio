@@ -175,7 +175,9 @@ button { color: inherit; }
 .panelBtn:hover { color: var(--label); }
 .panelBtn .panelChevron { color: var(--label-3); font-size: 1.15em; line-height: 1; }
 .drawerBackdrop { display: none; }
-.drawerBar { display: none; }
+.sideMeta { display: inline-flex; align-items: center; gap: 8px; }
+.drawerClose { display: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--fill-2); color: var(--label); font-size: 20px; line-height: 1; cursor: pointer; align-items: center; justify-content: center; }
+.drawerClose:hover { background: var(--fill); }
 .spacer { flex: 1; min-width: 4px; }
 .helpBtn { min-height: 40px; padding: 0 14px; border-radius: var(--radius-pill); background: var(--fill-2); color: var(--accent-text); font-size: var(--text-footnote); font-weight: 600; }
 .iconbtn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fill-2); color: var(--label); font-size: var(--text-headline); }
@@ -185,7 +187,7 @@ main.stage { flex: 1; min-height: 0; width: 100%; max-width: 1680px; margin: 0 a
 aside.left { min-height: 0; display: flex; flex-direction: column; gap: 12px; }
 .panel { min-height: 0; background: var(--bg-cell); border: 0.5px solid var(--separator); border-radius: var(--radius-lg); padding: 16px; overflow: hidden; }
 .traitsPanel { flex: 1; display: flex; flex-direction: column; }
-.sideHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; color: var(--label-2); font-size: var(--text-footnote); }
+.sideHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; color: var(--label-2); font-size: var(--text-footnote); }
 .sideHead b { color: var(--label); font-size: var(--text-headline); font-weight: 600; letter-spacing: -0.01em; }
 #traitList { flex: 1; min-height: 0; overflow-y: auto; padding-right: 2px; scrollbar-width: thin; }
 .traitRow { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 5px 8px; margin-bottom: 2px; border-radius: var(--radius-sm); font-size: var(--text-footnote); color: var(--label); }
@@ -398,10 +400,7 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
   aside.left { position: fixed; left: 0; top: 0; bottom: 0; width: 320px; max-width: 88vw; z-index: 96; margin: 0; padding: 18px 16px 22px; background: var(--bg-grouped); border-right: 0.5px solid var(--separator); box-shadow: 24px 0 60px rgba(0,0,0,.28); overflow-y: auto; transform: translateX(-105%); visibility: hidden; transition: transform .22s ease, visibility .22s ease; }
   aside.left.open { transform: translateX(0); visibility: visible; }
   .drawerBackdrop:not(.hidden) { display: block; position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,.38); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
-  .drawerBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 2px; }
-  .drawerBar b { color: var(--label); font-size: var(--text-headline); font-weight: 600; }
-  .drawerClose { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--fill-2); color: var(--label); font-size: 20px; line-height: 1; cursor: pointer; }
-  .drawerClose:hover { background: var(--fill); }
+  .drawerClose { display: inline-flex; }
   .panelBtn { display: inline-flex; align-items: baseline; gap: 4px; }
 }
 @media (min-width: 1401px) {
@@ -485,9 +484,8 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
 
   <main class="stage">
     <aside class="left">
-      <div class="drawerBar"><b>音乐羁绊</b><button class="drawerClose" id="panelClose" type="button" aria-label="关闭面板">×</button></div>
       <div class="panel traitsPanel">
-        <div class="sideHead"><b>音乐羁绊</b><span id="traitSummary">已激活 0 / 共 0</span></div>
+        <div class="sideHead"><b>音乐羁绊</b><span class="sideMeta"><span id="traitSummary">已激活 0 / 共 0</span><button class="drawerClose" id="panelClose" type="button" aria-label="关闭面板">×</button></span></div>
         <div id="traitList"></div>
       </div>
     </aside>
