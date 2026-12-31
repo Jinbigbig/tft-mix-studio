@@ -534,7 +534,7 @@ footer.picker { flex: 0 0 auto; width: calc(100% - 40px); max-width: 1640px; mar
             </div>
             <div class="mixCh master" data-ch="master">
               <div class="mixHead"><b>MASTER</b><span class="mixDb" id="masterDb">0.0 dB</span></div>
-              <div class="mixRow"><input id="masterFader" type="range" min="0" max="100" step="1" value="100" aria-label="总音量"><span class="mixMeter"><i data-meter="master"></i></span></div>
+              <div class="mixRow"><input class="mixFader" id="masterFader" type="range" min="0" max="100" step="1" value="100" aria-label="总音量"><span class="mixMeter"><i data-meter="master"></i></span></div>
             </div>
             <button class="mixReset" id="mixReset" title="复位全部推子、静音与独奏">复位</button>
           </div>
@@ -1831,7 +1831,7 @@ function shopCardHtml(c) {
       renderMixer(); renderTrackHeads();
       blip(act === 'solo' ? 880 : 480, 0.05);
     }));
-    mixerEl.querySelectorAll('.mixFader').forEach(inp => inp.addEventListener('input', () => {
+    mixerEl.querySelectorAll('.mixFader[data-id]').forEach(inp => inp.addEventListener('input', () => {
       S.mixer.vol[inp.dataset.id] = Number(inp.value) / 100;
       if (Audio.playing) Audio.applyMix();
       renderMixer(); renderTrackHeads();
